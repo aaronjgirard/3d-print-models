@@ -6,8 +6,8 @@ under short names.
 
 Marbleworks STLs are read straight from the Thingiverse zips and renamed with
 config/marbleworks_names.json; their images, README and LICENSE go to the ref
-folder. Tubes are copied from the project root with the "tubes" table in
-config/project.json. Existing outputs are kept unless --force.
+folder. Tubes are copied from the tubes folder (dirs.tube_src) with the "tubes"
+table in config/project.json. Existing outputs are kept unless --force.
 
 Usage:
     python src/import_parts.py ZIP [ZIP ...] [--cfg config/project.json]
@@ -125,7 +125,7 @@ def main():
     done = import_marbleworks(a.zips, names, dirs['marbleworks'], dirs['ref'], a.force)
     print(f'marbleworks: {len(done)} STLs in {dirs["marbleworks"]}')
     write_name_table(names, os.path.join(dirs['ref'], 'names.md'))
-    tubes = import_tubes(cfg['tubes'], root, dirs['tubes'], a.force)
+    tubes = import_tubes(cfg['tubes'], dirs['tube_src'], dirs['tubes'], a.force)
     print(f'tubes      : {len(tubes)} STLs in {dirs["tubes"]}')
 
 

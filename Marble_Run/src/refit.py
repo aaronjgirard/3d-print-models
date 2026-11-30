@@ -8,9 +8,11 @@ to a measured span, heights are scaled from the source pitch to tube_pitch, and 
 sockets and plugs are swapped for the fit-ladder connector. Options per piece or
 post make undersides print without supports: a 45 deg keel under the track, a cone
 ceiling in a socket nothing passes through, and a 45 deg pointed top on a window.
+A post can also lose a level the source has (src_levels): that half is cut away
+and the track beside it is moved clear of the tower (src/trim.py).
 
 Usage:
-    python src/refit.py [--pieces twopost_1loop clicky_5_half] [--span long] [--out stl/custom]
+    python src/refit.py [--pieces twopost_1loop clicky_5_half] [--span long] [--out DIR] [--png]
 '''
 import argparse
 import os
@@ -23,7 +25,8 @@ from scipy import ndimage
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parts import POST_OD, POST_ID, PLUG_ID, PLUG_LEN, SHOULDER, Piece, cyl, union, add_plug
-from project import load_cfg, out_dirs
+from project import load_cfg, out_dirs, piece_dir, prev_dir, stl_path
+import trim
 
 
 def span_map(s, s0, s1, ds, blend):
@@ -257,7 +260,7 @@ def gable(x, y, direction, zp, drop, notch, depth, r):
     return place(above), place(below)
 
 
-def ceiling(m, x, y, z_sock, src_id, cc):
+def ceiling(m, x, y, z_sock, src_id, cc, part=False):
     '''
     45 deg cone ceiling over a socket nothing passes through, from the socket wall at
     z_sock to a point on the axis: solid above the cone up to the underside that was
@@ -269,6 +272,8 @@ def ceiling(m, x, y, z_sock, src_id, cc):
         z_sock (float):    height where the cone leaves the socket wall
         src_id (float):    bore of the source piece
         cc     (dict):     "ceiling" block of the config
+        part   (bool):     the floor sits too low for the whole cone: keep the cone only where
+                           it stays under the old underside, which is left as it is elsewhere
 
     Returns:
         tuple: (fill, cut) manifolds: add the fill, then remove the cut
@@ -293,10 +298,13 @@ def ceiling(m, x, y, z_sock, src_id, cc):
     zl     = zl[near]
     cone   = z_sock + ri - rr
     left   = (zt - np.maximum(cone, zl))[ok & np.isfinite(zt)]
-    if left.min() < cc['floor']:
+    if left.min() < cc['floor'] and not part:
         raise ValueError(f'cone ceiling would leave only {left.min():.2f} mm of floor')
     fill   = slab(g + x, g + y, np.minimum(cone, zl) - 0.5, zl + cc['embed']) ^ cyl(4 * rw, rw, x, y, z_sock - 2)
-    return fill, Manifold.cylinder(ri, ri, 0).translate((x, y, z_sock))
+    cut    = Manifold.cylinder(ri, ri, 0).translate((x, y, z_sock))
+    if part:
+        cut = cut ^ slab(g + x, g + y, np.full(zl.shape, z_sock - 1.0), zl)
+    return fill, cut
 
 
 def keel(m, pa, u, span, r_post, kc):
@@ -365,11 +373,30 @@ def refit(path, piece, span, pitch, rf):
     m      = warp(load_body(path), pa, pb, span, zs, rf['rigid'], rf['blend'])
     posts  = [dict(p, xy=tuple(q), z0=p['levels'][0] * pitch, z1=p['levels'][1] * pitch)
               for p, q in zip(piece['posts'], (pa, pa + u * span))]
+    ## a post with fewer levels than the source: that half is cut away, the track beside it pushed clear and closed
+    cl     = rf['clear']
+    halves = []
+    for p in posts:
+        sl   = p.get('src_levels', p['levels'])
+        p['cut'] = [k for k, on in (('below', sl[0] < p['levels'][0]), ('above', sl[1] > p['levels'][1])) if on]
+        halves += [(p, k, p['z0'] if k == 'below' else p['z1'], (sl[0] if k == 'below' else sl[1]) * pitch) for k in p['cut']]
+    frees  = []
+    if halves:
+        tm    = to_tm(m)
+        feet  = [trim.footprint(tm, np.array(p['xy']), k, zc, zf, r_post, cl) for p, k, zc, zf in halves]
+        frees = [f for f in feet if f]
+        m     = trim.push_off(m, frees, cl)
+        ends  = [dict(side=k, c=np.array(p['xy']), z_cut=zc) for p, k, zc, _ in halves]
+        m     = m - union([trim.cutter(e, r_post, cl, -1.0 if e['side'] == 'below' else zf + 3 * PLUG_LEN)
+                           for e, (_, _, _, zf) in zip(ends, halves)])
+        if frees:
+            m = m + union([trim.pad(f, r_post, cl) for f in frees])
     cuts, adds = [], []
     for p in posts:
         dead = p.get('ceiling', False)
+        open_top = not p['slot_depth'] and 'above' not in p['cut']
         c, a = connector(*p['xy'], p['z0'], p['z1'], p['slot'], rf['src_socket'], rf['socket_len'],
-                         lead=not dead, relief=None if p['slot_depth'] else rf['open_half'])
+                         lead=not dead, relief=rf['open_half'] if open_top else None)
         cuts.append(c)
         adds.append(a)
     m = m - union(cuts)
@@ -395,13 +422,15 @@ def refit(path, piece, span, pitch, rf):
     m = m + union(fills + adds)
     for p in posts:
         if p.get('ceiling', False):
-            fill, cut = ceiling(m, *p['xy'], p['z0'] + rf['socket_len'], rf['src_socket'], rf['ceiling'])
+            fill, cut = ceiling(m, *p['xy'], p['z0'] + rf['socket_len'], rf['src_socket'], rf['ceiling'], part=p['ceiling'] == 'part')
             m = m + fill - cut
     if piece.get('keel', False):
         m = m + keel(m, pa, u, span, r_post, rf['keel'])
     ## drop slivers left where the cuts meet the source surface
     m = max(m.decompose(), key=lambda p: p.volume())
-    return m, dict(posts=[tuple(np.round(p['xy'], 2)) for p in posts], span=span, pitch=pitch)
+    return m, dict(posts=[tuple(np.round(p['xy'], 2)) for p in posts], span=span, pitch=pitch,
+                   levels=[p['levels'] for p in posts], cut=[p['cut'] for p in posts],
+                   feet=[(f['c'], f['side'], f['th0'], float(f['zs'][f['mask'].any(axis=1)].mean())) for f in frees])
 
 
 def save(m, path):
@@ -425,6 +454,60 @@ def save(m, path):
     return t
 
 
+def render(png, t, info, cfg, name):
+    '''
+    Picture of a refit piece on its tubes: four general views and, for each post half that
+    was cut away, the track beside the tube standing there and the rebuilt wall without it.
+
+    Args:
+        png  (str):             file to write
+        t    (trimesh.Trimesh): the piece
+        info (dict):            post axes, levels and footprints from refit()
+        cfg  (dict):            project config
+        name (str):             piece name for the heading
+    '''
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from plinko2 import shots, crop
+    P      = info['pitch']
+    pa, pb = (np.array(q, float) for q in info['posts'])
+    u      = np.r_[(pb - pa) / np.linalg.norm(pb - pa), 0]
+    n, up  = np.array((-u[1], u[0], 0)), np.array((0, 0, 1.0))
+    tube   = trimesh.load(stl_path('tube_1_v2', cfg))
+    top    = max(lv[1] for lv in info['levels'])
+    tubes  = []
+    for c, lv in zip((pa, pb), info['levels']):
+        for k in list(range(lv[0])) + list(range(lv[1], top)):
+            q = tube.copy()
+            q.apply_translation((c[0], c[1], k * P))
+            tubes.append((q, '#9aa0a6', False))
+    pc     = [(t, '#d9822b', True)]
+    ims    = shots(pc + tubes, [(-n + 0.55 * up, up), (n + 0.55 * up, up), (up, tuple(-n)), (-n, up)], px=(1500, 1100))
+    ttl    = ['front, on its tubes', 'back', 'from above', 'side']
+    for c, side, th0, z in info['feet']:
+        d   = np.array((np.cos(np.radians(th0)), np.sin(np.radians(th0)), 0))
+        tg  = np.array((-d[1], d[0], 0))
+        foc = np.r_[c, z] + 12 * d
+        sg  = -1.0 if side == 'below' else 1.0
+        ims += shots(pc + tubes, [(0.2 * d + tg + 0.9 * up, up, foc, 38)], px=(1300, 1100))
+        ims += shots(pc, [(-d + 0.5 * tg + 0.55 * sg * up, up, foc, 38)], px=(1300, 1100))
+        ttl += [f"track beside the tube {'under' if side == 'below' else 'on'} the post", 'the same without the tube, seen from the tower']
+    nr     = (len(ims) + 3) // 4
+    fig, ax = plt.subplots(nr, 4, figsize=(34, 8.2 * nr), squeeze=False)
+    for a in ax.ravel():
+        a.set_axis_off()
+    for a, im, s in zip(ax.ravel(), ims, ttl):
+        a.imshow(crop(im))
+        a.set_title(s, fontsize=18)
+    ext    = t.extents
+    lv     = ', '.join(f'post {i + 1} levels {a} to {b}' for i, (a, b) in enumerate(info['levels']))
+    fig.suptitle(f"{name}: posts {info['span']:.1f} mm apart, {lv}; {ext[0]:.1f} x {ext[1]:.1f} x {ext[2]:.1f} mm, {t.volume / 1000:.1f} cm3", fontsize=22)
+    fig.tight_layout(rect=(0, 0, 1, 0.96))
+    fig.savefig(png, dpi=50, facecolor='white')
+    plt.close(fig)
+
+
 def main():
     cfg  = load_cfg()
     dirs = out_dirs(cfg)
@@ -433,17 +516,24 @@ def main():
     ap.add_argument('--pieces', nargs='+', default=list(rf['pieces']))        # imported piece names
     ap.add_argument('--span'  , default='long', choices=[k for k in cfg['spans'] if not k.startswith('_')])
     ap.add_argument('--src'   , default=dirs['marbleworks'])                  # imported STLs
-    ap.add_argument('--out'   , default=dirs['custom'])                       # printable STLs
+    ap.add_argument('--out'   , default=None)                                 # printable STLs, default each piece's folder in the config
+    ap.add_argument('--png'   , action='store_true')                          # picture of each piece on its tubes, in its preview folder
     a = ap.parse_args()
     sp = cfg['spans'][a.span]
     if 'centre' not in sp:
         ap.error(f'span "{a.span}" has no centre spacing in the config yet')
     for name in a.pieces:
-        m, info = refit(os.path.join(a.src, name + '.stl'), rf['pieces'][name], sp['centre'], cfg['tube_pitch'], rf)
+        span    = sp[rf['pieces'][name].get('span', 'centre')]
+        m, info = refit(os.path.join(a.src, name + '.stl'), rf['pieces'][name], span, cfg['tube_pitch'], rf)
         k = name + sp['suffix']
-        t = save(m, f'{a.out}/{k}.stl')
+        t = save(m, f'{a.out or piece_dir(k, cfg)}/{k}.stl')
         print(k, 'watertight', t.is_watertight, 'bodies', len(t.split(only_watertight=False)),
-              'extents', np.round(t.extents, 1), 'vol cm3', round(t.volume / 1000, 1), info)
+              'extents', np.round(t.extents, 1), 'vol cm3', round(t.volume / 1000, 1),
+              {q: info[q] for q in ('posts', 'span', 'pitch', 'levels', 'cut')})
+        if a.png:
+            png = os.path.join(prev_dir(k, cfg), k + '.png')
+            render(png, t, info, cfg, k)
+            print('wrote', png)
 
 
 if __name__ == '__main__':

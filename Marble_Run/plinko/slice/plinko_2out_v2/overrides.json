@@ -1,0 +1,29 @@
+{
+    "_note": "plinko_2out_v2 in Hyper PLA+ blue (Aaron 2026-11-28). Base: the config block of tubes_2x3_4x2_matte_PLA_0.20mm_4h50m.gcode (tube plugs and sockets fit the set), via cli_slice/presets_from_gcode.py. Filament values from epitrochoid_3tube_hyperred_PLA_0.28mm_6h55m.gcode (the only filament keys that differ). One tree, from the bed, under the raised inlet post ring, branch diameter 8 (2) and diameter angle 10 (5) so its trunk stays thick (2 and 5 gave 9 mm at 50 mm up under the inlet on two tubes; on three tubes 8 and 10 give 26 mm at its thinnest); no brim (the piece is 213.4 mm long on a 220 mm bed); 3 walls so the 2.4 mm tray walls are solid perimeters; 1 mm travel lift",
+    "process": {
+        "name"                             : "0.20mm Plinko @Sovol SV06 ACE",
+        "print_settings_id"                : "0.20mm Plinko @Sovol SV06 ACE",
+        "wall_loops"                       : "3",
+        "enable_support"                   : "1",
+        "support_type"                     : "tree(auto)",
+        "support_style"                    : "organic",
+        "support_threshold_angle"          : "30",
+        "support_on_build_plate_only"      : "1",
+        "tree_support_branch_diameter_organic" : "8",
+        "tree_support_branch_diameter_angle"   : "10",
+        "independent_support_layer_height" : "1",
+        "brim_type"                        : "no_brim",
+        "skirt_loops"                      : "0",
+        "curr_bed_type"                    : "High Temp Plate"
+    },
+    "machine": {
+        "z_hop" : ["1"]
+    },
+    "filament": {
+        "name"                          : "Hyper PLA+ Blue @Sovol SV06 ACE",
+        "filament_settings_id"          : ["Hyper PLA+ Blue @Sovol SV06 ACE"],
+        "nozzle_temperature"            : ["220"],
+        "filament_max_volumetric_speed" : ["18"],
+        "filament_colour"               : ["#1E63C6"]
+    }
+}

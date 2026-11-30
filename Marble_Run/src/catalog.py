@@ -29,7 +29,7 @@ import trimesh
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from project import load_cfg, out_dirs, root
+from project import load_cfg, out_dirs, stl_path, root
 
 groups = [
     ('marbleworks', 'Marbleworks Marble Mazes (Pyrce007, CC BY)', '#4a7fc1'),
@@ -89,10 +89,14 @@ def collect(cfg, names):
     nat    = lambda f: [int(t) if t.isdigit() else t for t in re.split(r'(\d+)', f)]
     items  = []
     for key, _, _ in groups:
-        fs = sorted((f for f in os.listdir(dirs[key]) if f.lower().endswith('.stl')), key=lambda f: nat(os.path.splitext(f)[0]))
-        for f in fs:
+        ps = [os.path.join(dirs[key], f) for f in os.listdir(dirs[key]) if f.lower().endswith('.stl')]
+        if key == 'custom':
+            ## pieces with a folder of their own
+            ps += [p for p in (stl_path(n, cfg) for n in cfg.get('pieces', {}) if not n.startswith('_')) if os.path.exists(p)]
+        for p in sorted(ps, key=lambda p: nat(os.path.splitext(os.path.basename(p))[0])):
+            f    = os.path.basename(p)
             stem = os.path.splitext(f)[0]
-            items.append((key, os.path.join(dirs[key], f), titles.get(stem, stem), f))
+            items.append((key, p, titles.get(stem, stem), f))
     return items
 
 

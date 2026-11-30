@@ -5,13 +5,13 @@ sloped away from the post, slot open from floor to shoulder, bore-wide at the po
 larger bottom curve at the far end, rounded rim with inward lip, flared base.
 
 Usage:
-    python src/bucket_v2.py [--out stl/custom] [--prev preview] [--post_h 47.3] [--w 145.4] [--tilt 6] [--r_end 45] [--fil_rise 25]
+    python src/bucket_v2.py [--out bucket_side2] [--prev bucket_side2/preview] [--post_h 47.3] [--w 145.4] [--tilt 6] [--r_end 45] [--fil_rise 25]
 """
 import argparse, os, sys, numpy as np, trimesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from stand import (Manifold, CrossSection, SEG, POST_OD, POST_ID, MALE_OD, MALE_ID, MALE_LEN,
                    MARBLE, cyl, box, bowl_cavity, post, export)
-from project import load_cfg, out_dirs
+from project import load_cfg, piece_dir, prev_dir
 
 def rrect_slab(hx, hy, rc, z0, z1):
     """Rounded-rectangle slab, half sizes hx, hy, vertical corner radius rc."""
@@ -126,19 +126,18 @@ def side_bucket_v2(w=145.4, d=90, H=50, R=30, r_end=45, wall=4.0, post_h=70.0,
 
 def main():
     cfg  = load_cfg()
-    dirs = out_dirs(cfg)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out" , default=dirs["custom"])     # printable STLs
-    ap.add_argument("--prev", default=dirs["preview"])    # cut-aways and marbles
+    ap.add_argument("--out" , default=None)               # printable STLs, default the piece folder in the config
+    ap.add_argument("--prev", default=None)               # cut-aways and marbles, default its preview folder
     ap.add_argument("--post_h", type=float, default=cfg["tube_pitch"])  # [mm] post body height, plug on top
     ap.add_argument("--w"     , type=float, default=145.4)              # [mm] cavity length along x, 200 overall
     ap.add_argument("--tilt"  , type=float, default=6.0)                # [mm] floor rise at the post end
     ap.add_argument("--r_end" , type=float, default=45.0)               # [mm] bottom radius at the far end
     ap.add_argument("--fil_rise", type=float, default=25.0)             # [mm] height of the post fillet on the back wall
     a = ap.parse_args()
-    out, prev = a.out, a.prev
-    m, info = side_bucket_v2(w=a.w, post_h=a.post_h, tilt=a.tilt, r_end=a.r_end, fil_rise=a.fil_rise)
     k = "bucket_side2"
+    out, prev = a.out or piece_dir(k, cfg), a.prev or prev_dir(k, cfg)
+    m, info = side_bucket_v2(w=a.w, post_h=a.post_h, tilt=a.tilt, r_end=a.r_end, fil_rise=a.fil_rise)
     t = export(m, f"{out}/{k}.stl")
     tc = export(m.trim_by_plane((0, 1, 0), 0.0), f"{prev}/{k}_cut.stl")
     cap = (np.abs(tc.triangles_center[:, 1]) < 0.01) & (tc.face_normals[:, 1] < -0.99)

@@ -1,0 +1,41 @@
+{
+    "_note": "plinko_2tube_tubes plate in Hyper PLA+ blue (Aaron 2026-11-28): plinko_2out_v2_2tube at 45 deg with three tube_3_v2, laid out by src/plate.py. Same as slice/plinko_2out_v2 except a brim on every object (Aaron: \"add a brim to the piece too\"): outer only, 5 mm, no gap, as on the 2026-11-24 tube plate; the plinko's own 8 mm is a per-object setting in the Orca project made by src/plate.py. The plinko stands on two thin post rings and the divider wall; turned 45 deg it is 185 x 185, so the brim fits",
+    "process": {
+        "name": "0.20mm Plinko brim @Sovol SV06 ACE",
+        "print_settings_id": "0.20mm Plinko brim @Sovol SV06 ACE",
+        "wall_loops": "3",
+        "enable_support": "1",
+        "support_type": "tree(auto)",
+        "support_style": "organic",
+        "support_threshold_angle": "30",
+        "support_on_build_plate_only": "1",
+        "tree_support_branch_diameter_organic": "8",
+        "tree_support_branch_diameter_angle": "10",
+        "independent_support_layer_height": "1",
+        "brim_type": "outer_only",
+        "skirt_loops": "0",
+        "curr_bed_type": "High Temp Plate",
+        "brim_width": "5",
+        "brim_object_gap": "0"
+    },
+    "machine": {
+        "z_hop": [
+            "1"
+        ]
+    },
+    "filament": {
+        "name": "Hyper PLA+ Blue @Sovol SV06 ACE",
+        "filament_settings_id": [
+            "Hyper PLA+ Blue @Sovol SV06 ACE"
+        ],
+        "nozzle_temperature": [
+            "220"
+        ],
+        "filament_max_volumetric_speed": [
+            "18"
+        ],
+        "filament_colour": [
+            "#1E63C6"
+        ]
+    }
+}

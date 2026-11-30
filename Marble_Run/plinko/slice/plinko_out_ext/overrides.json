@@ -1,0 +1,24 @@
+{
+    "_note": "plinko_out_ext in Hyper PLA+ blue (Aaron 2026-11-29: \"keep it BLUE HyperPLA+\"). Same as slice/plinko_2out_v2 (base: the config block of tubes/tubes_2x3_4x2_matte_PLA_0.20mm_4h50m.gcode, whose plugs and sockets fit the set, via cli_slice/presets_from_gcode.py; Hyper PLA+ blue filament values) except: no supports (nothing on the piece starts in the air and nothing underneath is flatter than 45 deg), and an outer brim, 5 mm, no gap, as on the tube plates that printed (the piece is 142.4 mm long, so it fits). 3 walls so the 2.4 mm trough walls are solid perimeters; 1 mm travel lift",
+    "process": {
+        "name"              : "0.20mm Plinko ext @Sovol SV06 ACE",
+        "print_settings_id" : "0.20mm Plinko ext @Sovol SV06 ACE",
+        "wall_loops"        : "3",
+        "enable_support"    : "0",
+        "brim_type"         : "outer_only",
+        "brim_width"        : "5",
+        "brim_object_gap"   : "0",
+        "skirt_loops"       : "0",
+        "curr_bed_type"     : "High Temp Plate"
+    },
+    "machine": {
+        "z_hop" : ["1"]
+    },
+    "filament": {
+        "name"                          : "Hyper PLA+ Blue @Sovol SV06 ACE",
+        "filament_settings_id"          : ["Hyper PLA+ Blue @Sovol SV06 ACE"],
+        "nozzle_temperature"            : ["220"],
+        "filament_max_volumetric_speed" : ["18"],
+        "filament_colour"               : ["#1E63C6"]
+    }
+}

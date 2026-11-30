@@ -1,0 +1,41 @@
+{
+    "_note": "plinko_2out_v2_1tube in Hyper PLA+ blue (Aaron 2026-11-28). Same as slice/plinko_2out_v2 except the tree branches lean at 45 deg (Aaron: \"couldn't the trees run at 45deg\" so the space under the inlet end of the tray stays empty): branch angle 45 (40), preferred branch angle 45 (25), diameter angle 5 (10). The tray is 17.7 deg, so its whole underside needs trees; with these about 6% of the support sits below the 45 deg line from the tray's inlet end (16% with the plinko_2out_v2 settings), 12 trunks 11 to 14 mm across, 171 g and 7 h 20 min instead of 230 g and 9 h 43 min",
+    "process": {
+        "name": "0.20mm Plinko 45 @Sovol SV06 ACE",
+        "print_settings_id": "0.20mm Plinko 45 @Sovol SV06 ACE",
+        "wall_loops": "3",
+        "enable_support": "1",
+        "support_type": "tree(auto)",
+        "support_style": "organic",
+        "support_threshold_angle": "30",
+        "support_on_build_plate_only": "1",
+        "tree_support_branch_diameter_organic": "8",
+        "tree_support_branch_diameter_angle": "5",
+        "independent_support_layer_height": "1",
+        "brim_type": "no_brim",
+        "skirt_loops": "0",
+        "curr_bed_type": "High Temp Plate",
+        "tree_support_branch_angle_organic": "45",
+        "tree_support_angle_slow": "45"
+    },
+    "machine": {
+        "z_hop": [
+            "1"
+        ]
+    },
+    "filament": {
+        "name": "Hyper PLA+ Blue @Sovol SV06 ACE",
+        "filament_settings_id": [
+            "Hyper PLA+ Blue @Sovol SV06 ACE"
+        ],
+        "nozzle_temperature": [
+            "220"
+        ],
+        "filament_max_volumetric_speed": [
+            "18"
+        ],
+        "filament_colour": [
+            "#1E63C6"
+        ]
+    }
+}

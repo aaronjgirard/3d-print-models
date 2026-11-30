@@ -10,7 +10,7 @@ post needs support. Both windows are open to the top: from their widest point
 the sides run straight up through the shoulder and the plug, which is a C ring.
 
 Usage:
-    python src/cascade.py [--span 183.8] [--out stl/custom] [--prev preview] [--name cascade_l]
+    python src/cascade.py [--span 183.8] [--out cascade_l] [--prev cascade_l/preview] [--name cascade_l]
 '''
 import argparse
 import os
@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rounds import slot_cutter
 from parts import POST_OD, POST_ID, PLUG_OD, PLUG_ID, PLUG_LEN, PLUG_SLOT_R, SHOULDER, SOCKET, MARBLE, CH_R, CH_WALL, CH_H
 from parts import Piece, cyl, box, union, export
-from project import load_cfg, out_dirs
+from project import load_cfg, piece_dir, prev_dir
 
 RO = CH_R + CH_WALL     # [mm] outer radius of the channel round
 
@@ -290,12 +290,11 @@ def cascade(par):
 
 def main():
     cfg  = load_cfg()
-    dirs = out_dirs(cfg)
     par  = dict(cfg['cascade'])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--span', type=float, default=par['span'])    # [mm] post centre to centre
-    ap.add_argument('--out' , default=dirs['custom'])            # printable STL
-    ap.add_argument('--prev', default=dirs['preview'])           # marbles
+    ap.add_argument('--out' , default=None)                      # printable STL, default the piece folder in the config
+    ap.add_argument('--prev', default=None)                      # marbles, default its preview folder
     ap.add_argument('--name', default='cascade_l')
     ap.add_argument('--rib' , type=float, default=0.0)           # [mm] margin around plate openings, 0 = none
     ap.add_argument('--wedge', action='store_true')              # full wedge openings instead of triangles
@@ -306,6 +305,7 @@ def main():
     ap.add_argument('--low_strip', type=float, default=None)     # [mm] plate left above the lowest ramp's shelf corner
     ap.add_argument('--pillar_r', type=float, default=None)      # [mm] width of the plate pillar beside the receive post
     a = ap.parse_args()
+    a.out, a.prev = a.out or piece_dir(a.name, cfg), a.prev or prev_dir(a.name, cfg)
     par.update(span=a.span, pitch=cfg['tube_pitch'], rib=a.rib, wedge=a.wedge, rib_lo=a.rib_lo, pillar_x=a.pillar_x, win_w_e=a.win_w_e, win_top=a.win_top, low_strip=a.low_strip, pillar_r=a.pillar_r)
     m, mb, info = cascade(par)
     t = export(m, os.path.join(a.out, a.name + '.stl'))

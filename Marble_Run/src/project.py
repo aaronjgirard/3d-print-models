@@ -35,3 +35,48 @@ def out_dirs(cfg=None):
     for d in dirs.values():
         os.makedirs(d, exist_ok=True)
     return dirs
+
+
+def piece_dir(name, cfg=None):
+    '''
+    Folder a piece's printable STL goes to, created if missing: its own folder
+    when it is listed under "pieces" in the config, else the shared custom folder.
+
+    Args:
+        name (str): piece (STL) name
+        cfg  (dict): project config
+
+    Returns:
+        str: absolute path
+    '''
+    cfg = cfg or load_cfg()
+    own = cfg.get('pieces', {}).get(name)
+    d   = os.path.join(root, own or cfg['dirs']['custom'])
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def prev_dir(name, cfg=None):
+    '''
+    Folder a piece's preview files go to, created if missing: the preview
+    subfolder of its own folder, else the shared preview folder.
+
+    Args:
+        name (str): piece (STL) name
+        cfg  (dict): project config
+
+    Returns:
+        str: absolute path
+    '''
+    cfg = cfg or load_cfg()
+    own = cfg.get('pieces', {}).get(name)
+    d   = os.path.join(root, own, 'preview') if own else os.path.join(root, cfg['dirs']['preview'])
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def stl_path(name, cfg=None):
+    '''
+    Path of a piece's printable STL.
+    '''
+    return os.path.join(piece_dir(name, cfg), name + '.stl')

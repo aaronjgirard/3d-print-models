@@ -435,7 +435,7 @@ def add_struts(xs, ys, D, U, Z, below, q, anc, k):
 def main():
     cfg = load_cfg()
     ap  = argparse.ArgumentParser()
-    ap.add_argument('--out', default=os.path.join(root, 'Epitrochoid_keel_only.stl'))
+    ap.add_argument('--out', default=os.path.join(root, os.path.dirname(cfg['epi_keel']['base']), 'Epitrochoid_keel_only.stl'))
     a   = ap.parse_args()
     m, info = build(cfg)
     print(info)
