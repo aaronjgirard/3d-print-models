@@ -1,0 +1,31 @@
+{
+    "process": {
+        "wall_loops"               : "3",
+        "top_shell_layers"         : "4",
+        "bottom_shell_layers"      : "3",
+        "top_surface_pattern"      : "monotonicline",
+        "elefant_foot_compensation": "0.15",
+        "xy_hole_compensation"     : "0",
+        "xy_contour_compensation"  : "0",
+        "precise_outer_wall"       : "1",
+        "wall_generator"           : "classic",
+        "wall_sequence"            : "inner wall/outer wall",
+        "top_solid_infill_flow_ratio": "1",
+        "outer_wall_speed"         : ["200"],
+        "skirt_loops"              : "1",
+        "brim_type"                : "auto_brim",
+        "enable_support"           : "0",
+        "curr_bed_type"            : "High Temp Plate"
+    },
+    "filament": {
+        "nozzle_temperature_initial_layer": ["220"],
+        "nozzle_temperature"              : ["210"],
+        "filament_max_volumetric_speed"   : ["18"],
+        "fan_min_speed"                   : ["80"],
+        "fan_max_speed"                   : ["100"]
+    },
+    "machine": {
+        "machine_end_gcode"  : "G90\nG1 Z{min(max_layer_z + 20, max_print_height)} F600\nG1 X0 Y{print_bed_max[1]} F6000\nEND_PRINT\n",
+        "layer_change_gcode" : "SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]\nSET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}\n"
+    }
+}
