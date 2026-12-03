@@ -10,7 +10,7 @@ The enforcer box covers only the slot roof, and support_type normal(manual) keep
 Usage:
     python -I build_fix_plate.py --out secret_drawers_fixbadprinton1.3mf --x0 10
 
-Needs trimesh and numpy (conda env marble-run).
+Needs trimesh and numpy (conda env 3d-print-models).
 '''
 import argparse
 import json

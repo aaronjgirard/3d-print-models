@@ -6,7 +6,7 @@ Build the secret drawers OrcaSlicer project: accent floor liners plus a multi-pl
 Usage:
     python -I build_project.py --src extracted --out secret_drawers.3mf --liner_dir liners
 
-Needs trimesh, shapely, numpy and mapbox_earcut (conda env marble-run).
+Needs trimesh, shapely, numpy and mapbox_earcut (conda env 3d-print-models).
 '''
 import argparse
 import json

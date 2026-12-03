@@ -23,9 +23,9 @@ Updated 2026-11-24 14:53 MST
 ## Rebuild
 ```bash
 ../biserica_neagra_3dprint/.venv/bin/python make_stl.py           # --scale 2500 for another size
-conda run -n marble-run python make_plaque.py                     # edit plaque.json to change the text or size
-conda run -n marble-run python make_stand.py                      # after make_stl.py; edit stand.json for the layout
-conda run -n marble-run python -I build_project.py
+conda run -n 3d-print-models python make_plaque.py                # edit plaque.json to change the text or size
+conda run -n 3d-print-models python make_stand.py                 # after make_stl.py; edit stand.json for the layout
+conda run -n 3d-print-models python -I build_project.py
 ../cli_slice/slice.sh relief oumuamua.3mf 1 out                    # plates 1, 2, 3
 ```
 Sliced 2026-11-23 (Klipper estimates with margin):

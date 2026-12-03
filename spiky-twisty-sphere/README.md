@@ -172,7 +172,7 @@ The picture shows a side view, a vertical cut through the axis, a plan view and 
 ## Rebuild
 
 ```
-conda activate marble-run                           # numpy, trimesh, shapely, scipy, matplotlib
+conda activate 3d-print-models                      # numpy, trimesh, shapely, scipy, matplotlib
 python slice/fetch_profiles.py slice/stock          # stock SV06 ACE presets, flattened
 python slice/make_presets.py                        # machine.json, process.json, filament.json
 python slice/plate.py                               # plate 3MF, then out/*.gcode and out/*.3mf

@@ -43,7 +43,7 @@ notes below are in the piece's folder.
 ## Environment and builds
 
 ```bash
-conda activate marble-run                      # python 3.12, manifold3d, trimesh, matplotlib, scipy
+conda activate 3d-print-models                 # python 3.12, manifold3d, trimesh, matplotlib, scipy
 python src/build.py                            # all generated pieces (about 5 s)
 python src/build.py pieces                     # one script: stand | bucket_v2 | pieces | tubes | refit | cascade
 python src/import_parts.py ZIP1 ZIP2           # re-import the Marbleworks zips and tubes (--force to overwrite)
