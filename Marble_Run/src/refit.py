@@ -9,7 +9,9 @@ sockets and plugs are swapped for the fit-ladder connector. Options per piece or
 post make undersides print without supports: a 45 deg keel under the track, a cone
 ceiling in a socket nothing passes through, and a 45 deg pointed top on a window.
 A post can also lose a level the source has (src_levels): that half is cut away
-and the track beside it is moved clear of the tower (src/trim.py).
+and the track beside it is moved clear of the tower (src/trim.py). A piece can
+also keep only the posts of the source and have its track made anew from a
+formula, one channel swept along a smooth line at one slope (track, src/sweep.py).
 
 Usage:
     python src/refit.py [--pieces twopost_1loop clicky_5_half] [--span long] [--out DIR] [--png]
@@ -26,6 +28,7 @@ from scipy import ndimage
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parts import POST_OD, POST_ID, PLUG_ID, PLUG_LEN, SHOULDER, Piece, cyl, union, add_plug
 from project import load_cfg, out_dirs, piece_dir, prev_dir, stl_path
+import sweep
 import trim
 
 
@@ -370,16 +373,24 @@ def refit(path, piece, span, pitch, rf):
     u      = (pb - pa) / np.linalg.norm(pb - pa)
     zs     = pitch / rf['src_pitch']
     r_post = rf['src_od'] / 2
-    m      = warp(load_body(path), pa, pb, span, zs, rf['rigid'], rf['blend'])
-    posts  = [dict(p, xy=tuple(q), z0=p['levels'][0] * pitch, z1=p['levels'][1] * pitch)
-              for p, q in zip(piece['posts'], (pa, pa + u * span))]
+    dist   = np.linalg.norm(pb - pa)
+    posts  = [dict(p, xy=tuple(q), src=tuple(c), z0=p['levels'][0] * pitch, z1=p['levels'][1] * pitch)
+              for p, q, c in zip(piece['posts'], (pa, pa + u * span), (pa, pb))]
+    for p in posts:
+        sl   = p.get('src_levels', p['levels'])
+        p['cut'] = [k for k, on in (('below', sl[0] < p['levels'][0]), ('above', sl[1] > p['levels'][1])) if on]
+    made   = None
+    if 'track' in piece:
+        ## only the posts of the source are kept: the track is swept anew along its formula
+        m, made = sweep.track(warp(load_body(path), pa, pb, dist, zs, rf['rigid'], rf['blend']), piece, posts, pa, u, span, rf)
+    else:
+        m = warp(load_body(path), pa, pb, span, zs, rf['rigid'], rf['blend'])
     ## a post with fewer levels than the source: that half is cut away, the track beside it pushed clear and closed
     cl     = rf['clear']
     halves = []
     for p in posts:
         sl   = p.get('src_levels', p['levels'])
-        p['cut'] = [k for k, on in (('below', sl[0] < p['levels'][0]), ('above', sl[1] > p['levels'][1])) if on]
-        halves += [(p, k, p['z0'] if k == 'below' else p['z1'], (sl[0] if k == 'below' else sl[1]) * pitch) for k in p['cut']]
+        halves += [(p, k, p['z0'] if k == 'below' else p['z1'], (sl[0] if k == 'below' else sl[1]) * pitch) for k in p['cut'] if made is None]
     frees  = []
     if halves:
         tm    = to_tm(m)
@@ -420,6 +431,9 @@ def refit(path, piece, span, pitch, rf):
             _, below = gable(*p['xy'], d, p['z1'] + rise, 0.0, half_w, depth, r_post + 1)
             m = m - (below ^ cyl(cap - (p['z1'] + rise - depth), r_post + 1, *p['xy'], p['z1'] + rise - depth) - cyl(depth + 1, POST_ID / 2 - 2.5, *p['xy'], p['z1'] + rise - depth - 0.5))
     m = m + union(fills + adds)
+    if made:
+        ## over a swept channel the opening in a post runs straight to the top where nothing is above it, else ends in a 45 deg point
+        m = m - made['roof']
     for p in posts:
         if p.get('ceiling', False):
             fill, cut = ceiling(m, *p['xy'], p['z0'] + rf['socket_len'], rf['src_socket'], rf['ceiling'], part=p['ceiling'] == 'part')
@@ -430,7 +444,8 @@ def refit(path, piece, span, pitch, rf):
     m = max(m.decompose(), key=lambda p: p.volume())
     return m, dict(posts=[tuple(np.round(p['xy'], 2)) for p in posts], span=span, pitch=pitch,
                    levels=[p['levels'] for p in posts], cut=[p['cut'] for p in posts],
-                   feet=[(f['c'], f['side'], f['th0'], float(f['zs'][f['mask'].any(axis=1)].mean())) for f in frees])
+                   track=made,
+                   feet=made['feet'] if made else [(f['c'], f['side'], f['th0'], float(f['zs'][f['mask'].any(axis=1)].mean())) for f in frees])
 
 
 def save(m, path):
@@ -450,6 +465,10 @@ def save(m, path):
     f = t.faces
     t.update_faces((f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2]))
     t.remove_unreferenced_vertices()
+    ## a sliver can also come out as loose faces of no size beside the piece: keep the piece
+    parts = t.split(only_watertight=False)
+    if len(parts) > 1:
+        t = max(parts, key=lambda b: len(b.faces))
     t.export(path)
     return t
 
@@ -502,7 +521,8 @@ def render(png, t, info, cfg, name):
         a.set_title(s, fontsize=18)
     ext    = t.extents
     lv     = ', '.join(f'post {i + 1} levels {a} to {b}' for i, (a, b) in enumerate(info['levels']))
-    fig.suptitle(f"{name}: posts {info['span']:.1f} mm apart, {lv}; {ext[0]:.1f} x {ext[1]:.1f} x {ext[2]:.1f} mm, {t.volume / 1000:.1f} cm3", fontsize=22)
+    gr     = f"; floor at {info['track']['slope']:.1f} deg over {info['track']['length']:.0f} mm" if info.get('track') else ''
+    fig.suptitle(f"{name}: posts {info['span']:.1f} mm apart, {lv}; {ext[0]:.1f} x {ext[1]:.1f} x {ext[2]:.1f} mm, {t.volume / 1000:.1f} cm3{gr}", fontsize=22)
     fig.tight_layout(rect=(0, 0, 1, 0.96))
     fig.savefig(png, dpi=50, facecolor='white')
     plt.close(fig)
@@ -529,7 +549,7 @@ def main():
         t = save(m, f'{a.out or piece_dir(k, cfg)}/{k}.stl')
         print(k, 'watertight', t.is_watertight, 'bodies', len(t.split(only_watertight=False)),
               'extents', np.round(t.extents, 1), 'vol cm3', round(t.volume / 1000, 1),
-              {q: info[q] for q in ('posts', 'span', 'pitch', 'levels', 'cut')})
+              {q: info[q] for q in ('posts', 'span', 'pitch', 'levels', 'cut')}, {k: q for k, q in (info['track'] or {}).items() if k not in ('feet', 'roof')})
         if a.png:
             png = os.path.join(prev_dir(k, cfg), k + '.png')
             render(png, t, info, cfg, k)

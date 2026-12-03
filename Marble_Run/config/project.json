@@ -21,7 +21,8 @@
         "plinko_2out_v2"       : "plinko",
         "plinko_2out_v2_1tube" : "plinko",
         "plinko_2out_v2_2tube" : "plinko",
-        "plinko_out_ext"       : "plinko"
+        "plinko_out_ext"       : "plinko",
+        "dual_plug"            : "tubes"
     },
     "tubes": {
         "tube_single.stl" : "tube_1.stl",
@@ -56,7 +57,28 @@
         "twopost_1loop_l" : "Two Posts One Loop, long span",
         "clicky_5_half_l" : "Clicky Ramp 5 Step, long span",
         "cascade_l"       : "Switchback Cascade, long span",
-        "liss_pretzel_l"  : "Lissajous Pretzel, long span, one-tube posts"
+        "liss_pretzel_l"  : "Lissajous Pretzel, long span, one-tube posts",
+        "fit_ladder"        : "Fit Ladder",
+        "fit_ladder_1p5"    : "Fit Ladder, step 1.5",
+        "Epitrochoid_3tube" : "Epitrochoid, 3 tubes tall, 4 loops",
+        "plinko_2out_v2_2tube" : "Plinko v2, 2 outlets, inlet on two tubes",
+        "plinko_out_ext"       : "Plinko outlet extension",
+        "dual_plug"            : "Dual plug, finishes a 112.9 mm tube at 3 tall"
+    },
+    "printed": {
+        "_note"                             : "pieces that were actually printed, shown first in ref/catalog.png under Actually printed (Aaron 2026-11-29). STL name (looked up in the piece folders and the stl folders) or path from the project root -> date of its last finished print. From the printer's job history read 2026-11-29 21:15 MST, finished jobs only, checked against the Printed section of the README; cancelled jobs are left out (the Epitrochoid keel v3 and v4, the tubes_2x3_4x2 plate with tube_4_v2). tube_1 is the first single tube with the 25.4 plug; the bucket printed 2026-11-14 is rev 3 at 184.6 mm long (--w 130), the STL here is the 200 mm one. add a line when a print finishes",
+        "tube_1"                            : "2026-11-10",
+        "fit_ladder/fit_ladder.stl"         : "2026-11-12",
+        "fit_ladder/fit_ladder_1p5.stl"     : "2026-11-13",
+        "bucket_side2"                      : "2026-11-14",
+        "clicky_5_half_l"                   : "2026-11-15",
+        "tube_1_v2"                         : "2026-11-18",
+        "tube_2_v2"                         : "2026-11-18",
+        "cascade_l"                         : "2026-11-19",
+        "epitrochoid/Epitrochoid_3tube.stl" : "2026-11-26",
+        "tube_3_v2"                         : "2026-11-28",
+        "plinko_2out_v2_2tube"              : "2026-11-28",
+        "plinko_out_ext"                    : "2026-11-29"
     },
     "connector": {
         "_note"     : "from fit_ladder.stl / fit_ladder_1p5.stl and tube_*.stl; plug_od is fit-ladder step 1.5 (steps 1/2/3 = 25.7/25.8/25.9). plug_slot_r rounds the two top corners of the split-ring gap, where each ring end meets the plug top (Aaron 2026-11-23: every plug has the gap and rounded top corners, never without)",
@@ -89,15 +111,20 @@
         "keel"       : {"reach": 16.0, "step": 0.5, "embed": 0.3, "into": 1.5},
         "clear"      : {"_note": "src/trim.py (Aaron 2026-11-29: Lissajous Pretzel with posts only one tube tall, the piece still two tubes tall). a post whose levels are fewer than its src_levels loses that half so another tube or post can stand there; a track fused to the lost half used the post wall as its own (its channel comes to the post's outer surface, measured 15.52 and 15.54 mm from the axis). r is the radius kept clear about the tower axis (a 31 mm refit post plus 0.7, a 29.6 tube plus 1.4); wall the track wall rebuilt on that cylinder; push = r + wall - 15.5 moves the track off the axis, in full out to r_full and fading to nothing at r_zero, and over ramp [shortest, longest] mm in height toward the kept half (the gap between the track's footprint on the post and the kept half, held in that range). grid is the footprint sampling [deg, mm]; step the radial steps of the new wall where its lower edge is free, each starting higher by its depth so the edge climbs at 45 deg; seam the overlap of the cut and the new wall; embed how far the 45 deg bracket onto the kept post goes into its wall",
                         "r": 16.2, "wall": 2.0, "push": 2.7, "r_full": 40.0, "r_zero": 100.0, "ramp": [3.3, 15.0], "grid": [0.5, 0.2], "step": 0.55, "seam": 0.1, "embed": 0.3},
+        "track"      : {"_note": "src/sweep.py (Aaron 2026-11-29, after three warped versions of the long Lissajous Pretzel: fat in the middle, then boxy, then welds and pinches: I want it to be smooth. Mathematical. Infinite). a piece with track keeps only the posts of the source; its track is one channel of constant round section swept along the line along = span t + sum a_k sin(2 pi k t), across = sum b_k sin(2 pi k t), t from 0 at the first post axis to 1 at the second, at one slope from the sill of the first post to the sill of the second (each read inset mm inside the post wall, under the top of the post's lifted band). the piece gives the coefficients as track.along and track.across, mm; they come from python src/sweep.py --fit <piece>, which traces the floor line of the source (trace: surface facing up with normal z above normal, sampled every edge mm and linked within link mm, a step costing its length times 1 + tilt (1 - nz), looked for from end mm inside each post's two ends, smoothed over smooth mm), stretches it to the span as the other refits are, and fits fit.terms sines each way to it while turning no tighter than fit.radius and keeping the channel fit.gap clear of clear.r about each tower (fit.ends is the part of the line at each end left out of that, fit.weight how hard the two limits count). section: inside radius r_in (source 10.2 by 10.7), wall, open to the top over open deg either side of straight up, the two lips rounded, the same everywhere and always upright. the sweep is made every step mm in lengths of chunk steps joined afterwards. posts: cut from the source at their outer radius plus skin, refined to fine mm, a post's own lift (mm, up or down, with lift_z [z0, z1, z2, z3] above its bottom: heights z1 to z2, its floor and sill, move by lift, fading to nothing at z0 and z3) adds drop. tie (Aaron 2026-11-30: reshape as smooth): where the track passes the tower over or under a post that lost a level it stays outside clear.r and is tied to the post by a strut of oval section, tie.r thick and wide times that across, from embed mm inside the post wall, rise mm from the end of the kept half, to the middle of the tube wall at[0] deg round from straight down when the post is above the tube, at[1] deg when it is below, on the side facing the post, so it never comes over the channel. strut, tube (reach steps either side) and post are run together into one soft shape, a smooth minimum of the three distances with constant soft, meshed at mesh mm; what lies outside the tube is kept and cut back by every channel space and by clear.r. keel (Aaron 2026-11-30: make it prettier while minimising, not removing, trees): under the whole track runs a keel, the two 45 deg lines that touch the tube, so slicer trees have only its ridge to hold and the underside prints clean; it is cut by the space of every channel with room mm more over the lips (Aaron 2026-11-30: give extra room for the marble where tracks overlay) under a 45 deg point, so where the track passes over itself the keel of the upper run rests on the two lips of the lower one. tried the evening before and dropped as ugly: solid 1.6 mm walls from lower runs and the bed up to the keel, then the same as thin knock-out webs with a sleeve under the floating post. lap: the channel stops lap mm short of the post bore and its space is cut lap mm past the post wall on both sides, so no two surfaces coincide. the space cut through a post wall is the channel under a 45 deg point, so what the wall keeps above the channel grows out from the wall and nothing starts in the air. where nothing is above the opening (the plug slot opens into the window and the post keeps its top) there is no point: one straight slot as wide as the channel runs up through wall, shoulder and plug, top corners rounded, the plug a C (Aaron 2026-11-29: make the tube the same as the plug here; the plug may go less far round as long as it seats in another piece; KISS)",
+                        "r_in": 10.4, "wall": 2.0, "open": 60.0, "step": 1.0, "chunk": 60, "skin": 0.05, "lap": 0.3, "fine": 3.0, "inset": 0.5,
+                        "room": 2.0, "tie": {"r": 4.0, "wide": 2.5, "soft": 2.0, "rise": 3.0, "at": [105.0, 40.0], "reach": 22, "embed": 1.0, "mesh": 0.4}, 
+                        "fit": {"terms": 5, "radius": 14.0, "gap": 0.2, "ends": 0.08, "weight": 30.0},
+                        "trace": {"normal": 0.8, "edge": 1.5, "link": 2.0, "tilt": 50.0, "end": 1.0, "smooth": 3.0}},
         "pieces"     : {
             "twopost_1loop" : {"posts": [{"xy": [-74.5, -42.5], "levels": [0, 2], "slot": 285, "slot_depth": 2.5},
                                          {"xy": [59.5, -42.5],  "levels": [0, 2], "slot": 240, "slot_depth": 7.0}]},
             "clicky_5_half" : {"keel": true,
                                "posts": [{"xy": [-64.5, -64.5], "levels": [1, 2], "slot": 0, "slot_depth": 0, "ceiling": true, "arch": [0, 2.2, 8.5, 11.8]},
                                          {"xy": [167.6, -64.5], "levels": [0, 1], "slot": 0, "slot_depth": 7.5, "gable": [180, 55, 90, 12.0, 3.0]}]},
-            "liss_pretzel"  : {"span": "fit",
-                               "posts": [{"xy": [-83.30, 17.05], "levels": [1, 2], "src_levels": [0, 2], "slot": 333, "slot_depth": 0, "ceiling": "part"},
-                                         {"xy": [10.92, -78.27], "levels": [0, 1], "src_levels": [0, 2], "slot": 154.5, "slot_depth": 0}]}
+            "liss_pretzel"  : {"span": "fit", "track": {"along": [86.61, -3.37, -14.46, 8.23, -1.37], "across": [-2.26, 29.52, -14.2, 2.53, 1.88]},
+                               "posts": [{"xy": [-83.30, 17.05], "levels": [1, 2], "src_levels": [0, 2], "slot": 333, "slot_depth": 0, "ceiling": "part", "lift": 3.0, "lift_z": [3.0, 19.0, 36.7, 47.3]},
+                                         {"xy": [10.92, -78.27], "levels": [0, 1], "src_levels": [0, 2], "slot": 154.5, "slot_depth": 0, "lift": -1.8, "lift_z": [1.0, 16.5, 24.0, 37.0]}]}
         }
     },
     "cascade": {
@@ -216,6 +243,13 @@
         "web"        : 2.4,
         "on"         : {"stl": "plinko_2out_v2_2tube", "levels": 2}
     },
+    "dual_plug": {
+        "_note"      : "src/dual_plug.py (Aaron 2026-11-29: two tube_3_v2 from the matte rainbow tube plate cancelled 2026-11-24 are 112.9 mm tall and have no plug; a piece with a plug on both ends, glued into the open top, makes each one three tubes tall for good). have: measured height of the short tube; tubes: pitches the finished tube stands; the body between the two plugs is tubes * tube_pitch - have (29.0). The top plug is the connector plug. The glue plug goes down into the bore, glue_len long (longer than a plug's 11: it never comes out, and the bore runs straight through a tube), with a lead mm 45 deg lead-in on its tip rim. The piece prints glue plug down, so the ledge over that plug is a 45 deg cone that meets the tube's rim at the bore (it leaves a V groove around the joint, the tube wall thick and as high), and the closed end of that plug's gap is a 45 deg point. The bore is plug_id straight through",
+        "have"       : 112.9,
+        "tubes"      : 3,
+        "glue_len"   : 16.0,
+        "lead"       : 0.6
+    },
     "plates": {
         "_note": "src/plate.py. One OrcaSlicer plate per entry, its presets, placed STLs and project in dir: each item is a piece's STL turned rot deg about z and moved so the middle of its plan bounding box sits at 'at' on the bed; keep lists circles [x, y, r] in the piece's own plan coordinates that must stay clear too (support trees). Checks: footprints plus brim stay margin inside the bed and gap apart (brim is for the check; the slice brim comes from the presets); settings are set on that item's object in the Orca project (per-object settings, e.g. its own brim_width)",
         "plinko_2tube_tubes": {
@@ -230,6 +264,29 @@
                 {"stl": "tube_3_v2",            "rot":  0.0, "at": [161.0,  28.0]},
                 {"stl": "tube_3_v2",            "rot":  0.0, "at": [192.0,  59.0]},
                 {"stl": "tube_3_v2",            "rot":  0.0, "at": [ 36.0, 184.0]}
+            ]
+        },
+        "liss_pretzel_l": {
+            "_note" : "Aaron 2026-11-30: the long Lissajous Pretzel alone, as built (its posts already lie on the bed diagonal), 8 mm brim. Open the project, not the STL: the presets with trees come with it",
+            "dir"   : "liss_pretzel_l/slice",
+            "bed"   : [220.0, 220.0],
+            "margin": 8.0,
+            "gap"   : 3.0,
+            "brim"  : 8.0,
+            "items" : [
+                {"stl": "liss_pretzel_l", "rot": 0.0, "at": [110.0, 110.0]}
+            ]
+        },
+        "dual_plug_x2": {
+            "_note" : "Aaron 2026-11-29: the two dual_plug for the two 112.9 mm tubes, one plate. Side by side in the middle of the bed, 44 apart, gaps toward +x, 5 mm brims as on the tube plates",
+            "dir"   : "tubes/slice/dual_plug_x2",
+            "bed"   : [220.0, 220.0],
+            "margin": 8.0,
+            "gap"   : 3.0,
+            "brim"  : 5.0,
+            "items" : [
+                {"stl": "dual_plug", "rot": 0.0, "at": [ 88.0, 110.0]},
+                {"stl": "dual_plug", "rot": 0.0, "at": [132.0, 110.0]}
             ]
         }
     }

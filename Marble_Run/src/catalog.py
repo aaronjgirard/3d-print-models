@@ -8,7 +8,9 @@ Marbleworks titles come from the original names in
 config/marbleworks_names.json; tube and generated-piece titles from "titles"
 in config/project.json, which also override Marbleworks titles. All pieces
 are drawn at one scale. Tiles are cached in --tiles and only re-rendered when
-the STL is newer.
+the STL is newer. The first section, "Actually printed", repeats the pieces
+listed under "printed" in config/project.json with the date of their last
+finished print.
 
 Usage:
     python src/catalog.py [--out ref/catalog.png] [--tiles ref/tiles]
@@ -32,6 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from project import load_cfg, out_dirs, stl_path, root
 
 groups = [
+    ('printed'    , 'Actually printed'                          , '#3f8f5f'),
     ('marbleworks', 'Marbleworks Marble Mazes (Pyrce007, CC BY)', '#4a7fc1'),
     ('tubes'      , 'Tubes'                                     , '#8a8f98'),
     ('custom'     , 'Generated pieces'                          , '#d9822b'),
@@ -79,30 +82,59 @@ def render_tile(job):
     return png
 
 
+def find_stl(name, cfg, dirs):
+    '''
+    STL of a piece named under "printed": a path ending in .stl is taken from the
+    project root, a bare name is looked up in the piece folders and the stl folders.
+
+    Args:
+        name (str):  STL name or path
+        cfg  (dict): project config
+        dirs (dict): folders from out_dirs()
+
+    Returns:
+        str: absolute path
+    '''
+    if name.lower().endswith('.stl'):
+        return os.path.join(root, name)
+    for p in [stl_path(name, cfg)] + [os.path.join(dirs[k], name + '.stl') for k in ('tubes', 'custom', 'marbleworks')]:
+        if os.path.exists(p):
+            return p
+    raise FileNotFoundError(f'printed piece "{name}" has no STL in the project')
+
+
 def collect(cfg, names):
     '''
-    List (group, stl path, title, file name) for every STL in the project.
+    List (group, stl path, title, file name, note) for every STL in the project. The
+    printed pieces come in the order of the config, with the date of their last print
+    as the note.
     '''
     dirs   = out_dirs(cfg)
     titles = {v: mw_title(k) for k, v in names.items()}
     titles.update(cfg['titles'])
     nat    = lambda f: [int(t) if t.isdigit() else t for t in re.split(r'(\d+)', f)]
+    stem   = lambda p: os.path.splitext(os.path.basename(p))[0]
     items  = []
+    for n, when in cfg.get('printed', {}).items():
+        if not n.startswith('_'):
+            p = find_stl(n, cfg, dirs)
+            items.append(('printed', p, titles.get(stem(p), stem(p)), os.path.basename(p), f'printed {when}'))
     for key, _, _ in groups:
+        if key not in dirs:
+            continue
         ps = [os.path.join(dirs[key], f) for f in os.listdir(dirs[key]) if f.lower().endswith('.stl')]
         if key == 'custom':
             ## pieces with a folder of their own
             ps += [p for p in (stl_path(n, cfg) for n in cfg.get('pieces', {}) if not n.startswith('_')) if os.path.exists(p)]
-        for p in sorted(ps, key=lambda p: nat(os.path.splitext(os.path.basename(p))[0])):
-            f    = os.path.basename(p)
-            stem = os.path.splitext(f)[0]
-            items.append((key, p, titles.get(stem, stem), f))
+        for p in sorted(ps, key=lambda p: nat(stem(p))):
+            items.append((key, p, titles.get(stem(p), stem(p)), os.path.basename(p), ''))
     return items
 
 
 def sheet(items, tiles, out, ncol, tile_in=2.2, scale=None):
     '''
-    Lay the rendered tiles out by group with titles and file names below each.
+    Lay the rendered tiles out by group with titles and file names below each,
+    and a third line where a piece carries a note.
     '''
     rows = []
     for key, head, color in groups:
@@ -113,7 +145,9 @@ def sheet(items, tiles, out, ncol, tile_in=2.2, scale=None):
         for i in range(0, len(grp), ncol):
             rows.append(('tiles', grp[i:i + ncol], color))
     hh, th = 0.45, tile_in + 0.55                  # [in] heading row, tile row incl. labels
-    H      = sum(hh if r[0] == 'head' else th for r in rows) + 0.6
+    nh     = 0.17                                  # [in] added to a tile row that carries notes
+    tall   = lambda r: th + (nh if any(it[4] for it in r[1]) else 0)
+    H      = sum(hh if r[0] == 'head' else tall(r) for r in rows) + 0.6
     W      = ncol * tile_in + 0.4
     fig    = plt.figure(figsize=(W, H), dpi=150)
     fig.text(0.5, 1 - 0.3 / H, 'Marble Run pieces', ha='center', va='center', fontsize=18, weight='bold')
@@ -127,15 +161,18 @@ def sheet(items, tiles, out, ncol, tile_in=2.2, scale=None):
             fig.text(0.2 / W, (y + 0.12) / H, r[1], fontsize=13, weight='bold', color=r[2])
             fig.add_artist(plt.Line2D([0.2 / W, 1 - 0.2 / W], [(y + 0.05) / H] * 2, color=r[2], lw=1.2))
             continue
-        y -= th
-        for j, (key, stl, title, fname) in enumerate(r[1]):
+        ex = tall(r) - th
+        y -= tall(r)
+        for j, (key, stl, title, fname, note) in enumerate(r[1]):
             x0 = (0.2 + j * tile_in) / W
-            ax = fig.add_axes([x0, (y + 0.55) / H, tile_in / W, tile_in / H])
-            ax.imshow(plt.imread(tiles[stl]))
+            ax = fig.add_axes([x0, (y + ex + 0.55) / H, tile_in / W, tile_in / H])
+            ax.imshow(plt.imread(tiles[key, stl]))
             ax.set_axis_off()
             xc = x0 + tile_in / 2 / W
-            fig.text(xc, (y + 0.38) / H, title, ha='center', va='center', fontsize=7.5, weight='bold', wrap=True)
-            fig.text(xc, (y + 0.17) / H, fname, ha='center', va='center', fontsize=7, family='monospace', color='#555555')
+            fig.text(xc, (y + ex + 0.38) / H, title, ha='center', va='center', fontsize=7.5, weight='bold', wrap=True)
+            fig.text(xc, (y + ex + 0.17) / H, fname, ha='center', va='center', fontsize=7, family='monospace', color='#555555')
+            if note:
+                fig.text(xc, (y + 0.17) / H, note, ha='center', va='center', fontsize=7, color=r[2])
     fig.savefig(out, dpi=150, facecolor='white')
     plt.close(fig)
 
@@ -154,14 +191,13 @@ def main():
     items = collect(cfg, names)
     os.makedirs(a.tiles, exist_ok=True)
     color = {k: c for k, _, c in groups}
-    h     = 0.5 * max(trimesh.load(stl).extents.max() for _, stl, _, _ in items)
-    jobs  = [(stl, os.path.join(a.tiles, f'{key}_{os.path.splitext(f)[0]}.png'), color[key], a.px, h)
-             for key, stl, _, f in items]
+    h     = 0.5 * max(trimesh.load(it[1]).extents.max() for it in items)
+    jobs  = [(it[1], os.path.join(a.tiles, f'{it[0]}_{os.path.splitext(it[3])[0]}.png'), color[it[0]], a.px, h) for it in items]
     with Pool(a.jobs) as p:
         pngs = p.map(render_tile, jobs)
-    tiles = {j[0]: png for j, png in zip(jobs, pngs)}
+    tiles = {(it[0], it[1]): png for it, png in zip(items, pngs)}
     sheet(items, tiles, a.out, a.ncol, scale=2 * h)
-    print(f'wrote {a.out}: {len(items)} pieces')
+    print(f"wrote {a.out}: {len({it[1] for it in items})} pieces, {sum(it[0] == 'printed' for it in items)} of them printed")
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 # Marble Run
 
-Updated 2026-11-29 19:48 MST (plinko_out_ext sent and started, saved bed mesh loaded, no probe; 2026-11-29 17:10 MST: liss_pretzel_l: Pyrce007's Lissajous Pretzel at the 184.8 span with each post one tube tall, the inlet post one level up, tracks moved clear of the freed tower halves; 2026-11-29 16:46 MST: plinko_out_ext: the solid block under the trough replaced by a 45 deg keel on a web, re-sliced, 1 h 29 min, 41.3 g; 2026-11-29 16:39 MST: plinko_out_ext sliced in Hyper PLA+ blue, 1 h 27 min, opened in the OrcaSlicer preview; 2026-11-29 16:32 MST: one folder per piece made so far, files moved into them; new two-post pieces 184.8 between posts, 1 mm longer; plinko_out_ext: outlet extension for the plinko, one tube tall, posts 112.8 apart; 2026-11-28 16:50 MST: plinko_2tube_tubes plate: 8 mm brim on the plinko, 5 mm on the tubes, per-object in an Orca project; 16:18 MST: plinko_2out_v2_2tube at 45 deg with three tube_3_v2, brims on all, sliced; 11:13 MST: plinko_2out_v2, all three heights: the two corners beside the inlet removed, side walls funnel out at 45 deg; 1tube trees lean at 45 deg; all re-sliced; 10:59 MST: plinko_2out_v2_1tube and _2tube: the same plinko with the inlet on one or two tubes, sliced; 09:56 MST: plinko_2out_v2: inlet on three tubes 183.8 from the outlets, outlets 72 apart, sliced in Hyper PLA+ blue; 2026-11-26 00:45 MST: Epitrochoid 3 tubes tall, 4 loops, Orca tree supports, exit window needs no tree; 2026-11-25 11:34 MST: keel_v4 anchored; 09:56 MST: keel_v3 plug 25.75 / 21.6; 09:55 MST: 45 deg keel, tall trees dropped, top post reworked)
+Updated 2026-11-30 01:01 MST (liss_pretzel_l re-sliced for least mass: support threshold 25, so the keel carries itself and one tree is left, under the inlet post; 101 g and 3 h 52 min where the 00:50 MST slice was 128 g and 5 h 14 min; 2026-11-30 00:50 MST: liss_pretzel_l sliced with its own presets, trees on and an 8 mm brim, as an Orca project: open `liss_pretzel_l/slice/liss_pretzel_l.3mf`, not the STL, which takes whatever profile Orca has loaded; 2026-11-30 00:43 MST: liss_pretzel_l, as Aaron settled it: the keel stays, the two ties to the posts are smooth blended struts instead of faceted wedges, and the cut-out where the upper run rests on the lower one has 2 mm more room for the marble; 128 g and 5 h 13 min on slicer trees; 2026-11-30 00:22 MST: liss_pretzel_l: webs, wall and sleeve removed; the piece is the clean tube with a 45 deg keel under it, printed on slicer trees: 127 g and 5 h 09 min, against 139 g and 6 h 02 min for the round tube; 2026-11-29 23:35 MST: liss_pretzel_l: the walls under the track are now thin knock-out webs, not part of the piece: 0.9 mm sheets that stop 0.25 mm under the keel point, and a sleeve under the floating inlet post; slice with the slicer's supports off: 110 g and 4 h 31 min, against 139 g and 6 h 02 min on slicer trees; 2026-11-29 23:21 MST: liss_pretzel_l: a 45 deg keel under the whole track on a thin web, the upper half of the track carried from the sides of the lower half at 45 deg or steeper, the lower half from the bed; no midair islands, underside flatter than 45 deg down from 11,100 to 1,270 mm2, so slicer support is wanted only under the inlet post's bottom ring; 120.0 cm3; 2026-11-29 23:07 MST: liss_pretzel_l: at the inlet post the opening over the channel is one straight slot, 18 mm wide like the channel, up through wall, shoulder and plug; the plug is a C that goes 271 deg round; no overhang there; 2026-11-29 23:03 MST: liss_pretzel_l: the opening over the channel at the inlet post is one 45 deg point all the way up, cut on through the shoulder and the base of the plug, so the ring ends there no longer have a flat underside; room over the marble there 4.7 mm; 2026-11-29 22:59 MST: `dual_plug`: picture of the joint and its V groove, `tubes/preview/dual_plug_joint.png`; 2026-11-29 22:58 MST: liss_pretzel_l: the speck at the top of the inlet window is gone, the channel opening in each post wall now ends in a 45 deg point; no midair islands; 2026-11-29 22:40 MST: liss_pretzel_l: the track is now made from a formula, one round channel swept along a five-term sine line at one slope, 5.8 deg, 19.8 mm wide everywhere; only the posts are still Pyrce007's mesh; `src/sweep.py` replaces `src/grade.py`; the warped versions of 21:12, 22:05 and 22:18 MST below are dropped; catalog regenerated; 2026-11-29 22:30 MST: `dual_plug_x2` plate: two `dual_plug` sliced in Hyper PLA+ blue, 53 min, 23.1 g, sent and started 22:29 MST; 2026-11-29 22:18 MST: liss_pretzel_l: smooth again and no fat middle: the floor line is stretched as in the first build and the source cross sections are set along it, `sweep` in the config, `grade.lengthen`; channel 19.7 to 23.4 mm where the crossing was 34.4; the 22:05 MST version below had an even channel but boxy lobes and is dropped; catalog regenerated; 2026-11-29 22:15 MST: `dual_plug`: a plug on both ends, to glue into the two 112.9 mm tubes from the tube plate cancelled 2026-11-24 and make them three tubes tall, `src/dual_plug.py`; 2026-11-29 22:05 MST: liss_pretzel_l: the fat middle is gone, the channel is 19.4 to 23.1 mm wide where the crossing was 34.4; the extra span is now let into the four legs of the track cross section by cross section, `stretch` in the config, `src/grade.py`; catalog regenerated; 2026-11-29 21:20 MST: `ref/catalog.png`: new first section "Actually printed", the 12 pieces with a finished print and the date of the last one, from `printed` in the config; 2026-11-29 21:12 MST: liss_pretzel_l regraded: the track at one slope, 5.8 deg all the way where the flat runs were at 2.2, with 4.8 mm more drop taken from the two posts, `src/grade.py`; `ref/catalog.png` regenerated, 70 pieces; 2026-11-29 19:48 MST: plinko_out_ext sent and started, saved bed mesh loaded, no probe; 2026-11-29 17:10 MST: liss_pretzel_l: Pyrce007's Lissajous Pretzel at the 184.8 span with each post one tube tall, the inlet post one level up, tracks moved clear of the freed tower halves; 2026-11-29 16:46 MST: plinko_out_ext: the solid block under the trough replaced by a 45 deg keel on a web, re-sliced, 1 h 29 min, 41.3 g; 2026-11-29 16:39 MST: plinko_out_ext sliced in Hyper PLA+ blue, 1 h 27 min, opened in the OrcaSlicer preview; 2026-11-29 16:32 MST: one folder per piece made so far, files moved into them; new two-post pieces 184.8 between posts, 1 mm longer; plinko_out_ext: outlet extension for the plinko, one tube tall, posts 112.8 apart; 2026-11-28 16:50 MST: plinko_2tube_tubes plate: 8 mm brim on the plinko, 5 mm on the tubes, per-object in an Orca project; 16:18 MST: plinko_2out_v2_2tube at 45 deg with three tube_3_v2, brims on all, sliced; 11:13 MST: plinko_2out_v2, all three heights: the two corners beside the inlet removed, side walls funnel out at 45 deg; 1tube trees lean at 45 deg; all re-sliced; 10:59 MST: plinko_2out_v2_1tube and _2tube: the same plinko with the inlet on one or two tubes, sliced; 09:56 MST: plinko_2out_v2: inlet on three tubes 183.8 from the outlets, outlets 72 apart, sliced in Hyper PLA+ blue; 2026-11-26 00:45 MST: Epitrochoid 3 tubes tall, 4 loops, Orca tree supports, exit window needs no tree; 2026-11-25 11:34 MST: keel_v4 anchored; 09:56 MST: keel_v3 plug 25.75 / 21.6; 09:55 MST: 45 deg keel, tall trees dropped, top post reworked)
 
 Marbleworks-compatible marble run pieces for the SV06 ACE: the Pyrce007
 Marbleworks Marble Mazes set, the 1 to 4 pitch tubes designed here, and
@@ -8,7 +8,7 @@ generated pieces (buckets, racing finish, peg trays, cascade, merges).
 Units are mm, z up.
 
 ## License
-The generated pieces, tubes and scripts are Apache-2.0 (root `LICENSE`). The Pyrce007 pieces in `stl/marbleworks/` and `ref/marbleworks/` are [Marbleworks Marble Mazes by Pyrce007](https://www.thingiverse.com/thing:4202442), CC BY (`ref/marbleworks/LICENSE.txt`), renamed only. `twopost_1loop_l/twopost_1loop_l.stl`, `clicky_5_half_l/clicky_5_half_l.stl` and `liss_pretzel_l/liss_pretzel_l.stl` are remixes of his `twopost_1loop`, `clicky_5_half` and `liss_pretzel`: they stay CC BY with credit to Pyrce007, and the changes made by `src/refit.py` and `src/trim.py` are Apache-2.0. The `epitrochoid/Epitrochoid_*` files are remixes of his `epi_725` (Epitrochoid 7-2-5): CC BY with credit to Pyrce007; the changes (refit, trees, keel, top post) are Apache-2.0.
+The generated pieces, tubes and scripts are Apache-2.0 (root `LICENSE`). The Pyrce007 pieces in `stl/marbleworks/` and `ref/marbleworks/` are [Marbleworks Marble Mazes by Pyrce007](https://www.thingiverse.com/thing:4202442), CC BY (`ref/marbleworks/LICENSE.txt`), renamed only. `twopost_1loop_l/twopost_1loop_l.stl`, `clicky_5_half_l/clicky_5_half_l.stl` and `liss_pretzel_l/liss_pretzel_l.stl` are remixes of his `twopost_1loop`, `clicky_5_half` and `liss_pretzel`: they stay CC BY with credit to Pyrce007, and the changes made by `src/refit.py`, `src/trim.py` and `src/sweep.py` are Apache-2.0. The `epitrochoid/Epitrochoid_*` files are remixes of his `epi_725` (Epitrochoid 7-2-5): CC BY with credit to Pyrce007; the changes (refit, trees, keel, top post) are Apache-2.0.
 
 ## Layout
 
@@ -19,7 +19,7 @@ The generated pieces, tubes and scripts are Apache-2.0 (root `LICENSE`). The Pyr
 | `stl/custom/` | generated pieces not made yet, printable |
 | `preview/` | their cut-aways and marble spheres for viewing only, do not print |
 | `ref/marbleworks/` | Pyrce007 README, LICENSE, images, `names.md` (short name to original name) |
-| `ref/catalog.png` | picture sheet of every piece with name and file name (`python src/catalog.py`) |
+| `ref/catalog.png` | picture sheet of every piece with name and file name (`python src/catalog.py`); its first section, "Actually printed", repeats the pieces listed under `printed` in `config/project.json` with the date of their last finished print (add a line there when a print finishes) |
 | `src/` | generator and import scripts |
 | `config/` | `project.json` (folders, tube names, span variants, refit pieces), `marbleworks_names.json` |
 
@@ -31,7 +31,7 @@ notes below are in the piece's folder.
 | folder | piece |
 |---|---|
 | `fit_ladder/` | plug fit ladders and `fit_ladder_step.py` |
-| `tubes/` | `tube_1_v2` .. `tube_4_v2`, the first tubes (`tube_single` .. `tube_quad`, `tubes_plate`) and the tube plates |
+| `tubes/` | `tube_1_v2` .. `tube_4_v2`, `dual_plug`, the first tubes (`tube_single` .. `tube_quad`, `tubes_plate`) and the tube plates |
 | `bucket_side2/` | side bucket rev 3 |
 | `twopost_1loop_l/` | two posts, one loop, long span |
 | `clicky_5_half_l/` | clicky ramp, long span |
@@ -85,9 +85,10 @@ the finish-lane place spacing scale with it.
 | `merge_y` | `pieces.py` | two emit posts merging into one receiver |
 | `merge_opp` | `pieces.py` | two emit posts on opposite sides of one receiver |
 | `tube_1_v2` .. `tube_4_v2` | `tubes.py` | straight tubes 1 to 4 pitches tall (47.3 mm, `tube_pitch`) with the fit-ladder plug; the old `stl/tubes` have a 25.4 plug |
+| `dual_plug` | `dual_plug.py` | a plug on both ends with 29.0 mm of tube between them, 29.6 x 29.6 x 56.0: glued into a tube whose print stopped at 112.9 mm, it makes a tube three pitches tall (see "Dual plug" below) |
 | `twopost_1loop_l` | `refit.py` | Pyrce007 `twopost_1loop` refit to the long span: posts 185.8 apart, 216.8 x 95 x 105.6, both posts two levels (94.6) plus the plug |
 | `clicky_5_half_l` | `refit.py` | Pyrce007 `clicky_5_half` refit to the long span: posts 185.8 apart, 216.8 x 31 x 105.6, upper post one level up, ramp about 19.5 deg (15 as imported); 45 deg keel 5 mm deep under the ramp, cone ceiling over the raised post's socket, pointed top on the lower ramp opening, upper exit opening cut back to 45 deg with its slot open to the top, so only the raised post needs support |
-| `liss_pretzel_l` | `refit.py`, `trim.py` | Pyrce007 `liss_pretzel` refit to the fit span: posts 184.8 apart, 160.9 x 162.4 x 105.6 with the posts on the diagonal (215.8 x 115.8 along and across them), each post one tube tall: inlet post one level up (47.3 to 94.6), outlet post on the ground; see "Lissajous Pretzel" below (config `refit.clear`) |
+| `liss_pretzel_l` | `refit.py`, `sweep.py` | Pyrce007 `liss_pretzel` at the fit span, his posts and a new track: posts 184.8 apart, 160.9 x 162.4 x 105.6 with the posts on the diagonal (215.8 x 113.8 along and across them), each post one tube tall: inlet post one level up (47.3 to 94.6), outlet post on the ground; one round channel swept along a five-term sine line, 19.8 mm wide, 5.8 deg over 561 mm; see "Lissajous Pretzel" below (config `refit.track`) |
 | `cascade_l` | `cascade.py` | switchback cascade on 183.8 mm post spacing (the clicky span less 2 mm), 213.4 x 29.6 x 152.9: raised post two pitches up (bottom 94.6), low post on the bed, three ramps stacked in one plane at 5.4 deg with 31.5 mm floor-to-floor drops through holes open to the front; a back plate on the bed carries each ramp on a 45 deg shelf; raised socket under a 45 deg cone; both windows 17 wide, open to the top through the shoulder and a C plug (config `cascade`) |
 | `plinko_2out_v2` | `plinko2.py` | peg board, inlet on three tubes 183.8 from the midpoint of two outlets 72 apart (the clicky span), 213.4 x 101.6 x 200.2; see "Plinko" below (config `plinko2`) |
 | `plinko_2out_v2_1tube` | `plinko2.py` | the same plinko with the inlet on one tube, tray 17.7 deg, 213.4 x 101.6 x 105.6 (`--levels 1`) |
@@ -185,6 +186,60 @@ Staged, not sent.
 in the filament name, colour and max volumetric speed (15 mm3/s for matte, was 18); temperatures
 220 / 210, fan 80 to 100%. Orca auto-arrange: a 2 x 3 grid, 2 mm apart. Planner 4 h 36 min,
 4 h 50 min with margin (Orca says 3 h 03 min), 135.0 g, 764 layers. Sent and started 2026-11-24 00:06 MST at Aaron's request.
+
+## Dual plug for the two short tubes (`dual_plug`)
+
+2026-11-29 22:15 MST. Two `tube_3_v2` are 112.9 mm tall with no shoulder or plug (Aaron's measurement), from a
+cancelled print. `tubes/dual_plug.stl` (`src/dual_plug.py`, config `dual_plug`) has a plug on both ends: the lower one
+is glued into the top of the short tube, the body adds the missing $3 \times 47.3 - 112.9 = 29.0$ mm, and the upper one
+is the connector plug. The glued tube has its shoulder at 141.9 and its plug tip at 152.9, as `tube_3_v2` does.
+Picture with measurements: `tubes/preview/dual_plug.png`. The joint and its V groove (2026-11-29 22:58 MST, the tube
+in its lavender, the piece in the blue it is printed in): `tubes/preview/dual_plug_joint.png`.
+
+- Glue plug: the connector's split ring (OD 25.75, bore 21.6, 12.8 gap, the two corners of the gap at its tip rounded
+  r 2), 16 mm long where a plug is 11, because it never comes out and a tube's bore runs straight through; its tip rim
+  has a 0.6 mm 45 deg lead-in.
+- It prints as it stands, glue plug tip on the bed, with no support. The ledge over the glue plug is a 45 deg cone
+  1.9 mm high (a flat ledge would start in the air), so it meets the tube's rim at the bore and leaves a V groove
+  1.9 mm wide and high around the joint. The closed end of the glue plug's gap is a 45 deg point. The bore is 21.6
+  straight through, so the body wall is 4 mm.
+- Top plug: `parts.add_plug`, the same solid as the plug of `tube_3_v2` (difference 0.0 mm3).
+- Checks in the script: one watertight body, 12.6 cm3, 0 islands; flatter than 45 deg underneath 3.9 mm2, all of it
+  in the first 0.44 mm at the two rounded gap corners on the bed. Pushed home in a 112.9 mm tube it overlaps the tube
+  only as a plug does in a socket (the 25.75 ring in the 25.6 bore, 81 mm3) and nowhere past the plug's own diameter.
+- Aaron's caliper photo, 2026-11-29 22:23 MST, reads 112.9 on one of the two tubes, so `have` stays 112.9.
+
+```bash
+python src/dual_plug.py --png tubes/preview/dual_plug.png --joint tubes/preview/dual_plug_joint.png    # --have MM for a tube of another height, --tubes N
+```
+
+Slice, 2026-11-29 22:27 MST: `dual_plug_x2_hyperblue_PLA_0.20mm_53m.gcode`, two on one plate (config `plates`,
+`dual_plug_x2`: side by side at 88, 110 and 132, 110, gaps toward +x, 4.4 mm between brims), Hyper PLA+ blue, the
+spool of the last print (220 / 220, 18 mm3/s). Presets `tubes/slice/dual_plug_x2`: the `plinko_out_ext` presets under
+another name (3 walls, 10% adaptive cubic, no supports, outer brim 5 mm with no gap, z-hop 1.0). Klipper planner
+50 min 48 s, 53 min with margin (Orca says 38 min 57 s), 23.1 g for the two, 280 layers. In the G-code: no support
+and no bridge; the only overhang wall is at Z 0.45, the rounded gap corners on the bed. The glue plug's first layer
+is a C, so the outer brim also fills 4 mm inside its bore and the gap (brim lines 6.6 to 16.6 mm from the axis): peel
+that horseshoe out before gluing. Opened in the OrcaSlicer preview; sent and started 2026-11-29 22:29 MST at Aaron's
+request (he chose Hyper PLA+ blue and the normal `START_PRINT` with the bed probe).
+
+```bash
+python3 -I ../cli_slice/presets_from_gcode.py tubes/tubes_2x3_4x2_matte_PLA_0.20mm_4h50m.gcode \
+    --outdir tubes/slice/dual_plug_x2 --overrides tubes/slice/dual_plug_x2/overrides.json
+python src/plate.py --plate dual_plug_x2                       # placed STLs and the Orca project
+OPEN=0 bash ../cli_slice/slice.sh ../Marble_Run/tubes/slice/dual_plug_x2 \
+    tubes/slice/dual_plug_x2/dual_plug_x2.3mf 0 tubes/slice/dual_plug_x2/out --arrange 0
+```
+
+Where the two tubes came from, printer job history read 2026-11-29 22:05 MST: the only cancelled job with tubes on the
+plate is `tubes_2x3_4x2_matte_PLA_0.20mm_4h50m.gcode` (two `tube_3_v2` and four `tube_2_v2`, matte rainbow, see
+Printed above), started 2026-11-24 00:06 MST and cancelled 07:15 MST after 266 min of printing, 429 min on the clock.
+The two Epitrochoid jobs in that filament (keel v3 and v4, cancelled 2026-11-25 11:05 and 20:03 MST) had no tubes on
+the plate. The record does not give 112.9 as the height the plate stopped at: 44 009 of its 45 262 mm of filament had
+been fed, which the G-code reaches at layer 705, Z 141.05 (the four `tube_2_v2` end at layer 528, Z 105.65). A tube
+112.9 tall (layer 564, Z 112.85) then means no plastic came out over the last 28 mm the nozzle went up, which fits
+the partial clog found in this filament the next day (Epitrochoid v4 notes). That part is inferred: the printer's own
+log for that night is no longer on the printer.
 
 ## Plinko, two outlets (`plinko_2out_v2`)
 
@@ -350,35 +405,129 @@ OPEN=0 bash ../cli_slice/slice.sh ../Marble_Run/plinko/slice/plinko_out_ext plin
 ## Lissajous Pretzel, one-tube posts (`liss_pretzel_l`)
 
 Added 2026-11-29 17:10 MST (Aaron: "lissajous pretzel but with only onetube tall in on left and right, but the whole
-thing twotube tall"). Pyrce007's `liss_pretzel` has one track: in at the top of one post, round the pretzel, out low on
-the other. Both of its posts are two levels tall. Here the inlet post keeps only its upper level (bottom at 47.3, it
-stands on a tube) and the outlet post only its lower level, so the tube under the inlet and the place over the outlet
-are free for other pieces. Refit by `src/refit.py` like the loop and the clicky (47.3 pitch, 25.6 sockets, fit-ladder
-plugs), at the fit span 184.8 (134.0 as imported). Picture: `liss_pretzel_l/preview/liss_pretzel_l.png`.
+thing twotube tall"). Track made from a formula 2026-11-29 22:40 MST (Aaron, after three warped versions: "I want it to be
+smooth. Mathematical. Infinite."). Pyrce007's `liss_pretzel` has one track: in at the top of one post, round the
+pretzel, out low on the other. Both of its posts are two levels tall. Here the inlet post keeps only its upper level
+(bottom at 47.3, it stands on a tube) and the outlet post only its lower level, so the tube under the inlet and the
+place over the outlet are free for other pieces. The posts are his, refit by `src/refit.py` like the loop and the
+clicky (47.3 pitch, 25.6 sockets, fit-ladder plugs). The track is new: his track mesh is not used, only its floor line,
+once, to find the formula. Posts 184.8 apart (134.0 as imported). Picture: `liss_pretzel_l/preview/liss_pretzel_l.png`.
 
-- Taking a level off a post (`src_levels` on a post in `refit.pieces`, `src/trim.py`, config `refit.clear`): in the
-  source each track is fused to the post half that goes, the low track to the inlet post's lower tube and the high
-  track to the outlet post's upper tube. Its channel comes right to the post's outer surface there (15.52 and 15.54
-  from the axis), so the post wall was the track's wall. The track is pushed 2.7 mm off the tower axis (in full within
-  40 mm, fading out by 100 mm, and over 3.3 to 15 mm of height toward the kept half), everything within 18.3 of the
-  axis is removed over the freed half, and the track wall is rebuilt on the cylinder from 16.2 to 18.4 over the
-  footprint the track had on the post (about 13.5 x 13 mm). That wall runs on as a curtain to the kept half, where a
-  45 deg bracket ties it to the post: 2.3 mm up to the inlet post's bottom ring, 17.5 mm up from the outlet post's top
-  beside its plug. Its free lower edge under the inlet post climbs at 45 deg in 0.55 mm steps.
-- Inlet socket: 25.6 for 16 mm under a 45 deg cone. The landing floor sits lower than the cone's point, so the cone is
-  kept only where it stays under the floor (`"ceiling": "part"`); the floor's old underside is left over about 8 mm in
-  the middle. Window, landing floor and outlet window are the source's. Plug gaps face the windows.
-- Checks: watertight, one body, 92.2 cm3. Nothing lies within 16.15 mm of either freed tower axis (a tube is 14.8, a
-  refit post 15.5), and the kept half of each post is unchanged from the source. Layer check every 0.1 mm: no island; the
-  inlet post's bottom ring starts at 47.3 tied to the low track on one side only, so it still wants a tree. Area flatter
-  than 45 deg: 16,900 mm2, the round track undersides, so it needs slicer supports like `twopost_1loop_l`. It stands
-  on the bed only on the outlet post's ring. Fits the bed as built (162 x 161).
-- Floor line, inlet window to outlet window: 611 mm, 51.4 mm of drop, 4.8 deg on average; the flattest 30 mm runs at
-  2.1 deg, the first 90 mm at about 2.5 and the last 60 mm at about 2.6. The stretch to 184.8 made the track longer:
-  at 134.0 the same heights give 463 mm, 6.3 deg on average and 3.7 at the flattest. Not sliced, not printed.
+- The line (`"track"` on the piece in `refit.pieces`, `src/sweep.py`): with $t$ from 0 at the inlet post axis to 1 at
+  the outlet post axis and the span $S = 184.8$,
+
+  $$x(t) = S\,t + \sum_{k=1}^{5} a_k \sin(2\pi k t), \qquad y(t) = \sum_{k=1}^{5} b_k \sin(2\pi k t),$$
+
+  $x$ along the posts and $y$ across, in mm, $a = (86.61, -3.37, -14.46, 8.23, -1.37)$ and
+  $b = (-2.26, 29.52, -14.20, 2.53, 1.88)$. It has no corner anywhere (every derivative is continuous), and a half
+  turn about its middle point maps it onto itself. The coefficients come from
+  `python src/sweep.py --fit liss_pretzel`: the floor line of the source is traced, stretched to 184.8 as the other
+  refits are, and five sines each way are fitted to it while the line may turn no tighter than 14 mm and the channel
+  must stay 0.2 mm outside the 16.2 mm kept clear about each tower. Result: within 2.5 mm of the stretched source line
+  everywhere, tightest turn 17.7 mm (10.6 in the source), channel 16.42 mm from both tower axes, 590 mm from axis to
+  axis, 44.5 mm either side of the post line.
+- The channel (config `refit.track`): round, inside radius 10.4 (the source is 10.2 by 10.7), wall 2.0, open to the
+  top over 60 deg either side of straight up (an 18 mm opening, wide enough to lift a marble out), the two lips
+  rounded. It is the same everywhere and always upright: 19.8 mm wide at marble-centre height along the whole track.
+  The inside wall near the lips leans 30 deg from vertical, so it prints without support inside the channel.
+- One slope: the floor falls in a straight line of height against length from the inlet sill to the outlet sill,
+  561 mm, 56.7 mm of drop, 5.78 deg. Read back from the finished STL it stays between 5.78 and 5.84 deg over any
+  20 mm. For comparison, the source at 134.0 with the same heights: 424 mm, 6.9 deg on average, 3.7 at its flattest,
+  9.3 at its steepest.
+- Posts and drop: each post is cut from the source at its outer radius and to its own level. A post gives drop with
+  `lift` and `lift_z`: the inlet's landing floor and sill are 3.0 mm higher, as far as the room over the marble
+  under the shoulder at the top of the post allowed (4.2 mm in the source, 2.7 with the lift; that shoulder is gone
+  over the channel since the slot described below), and the outlet's sill is 1.8 mm
+  lower, at 17.2, just over the lead-out of its socket (16.8). The channel runs clean through each post wall and
+  stops at the bore. Over the channel the inlet post, where nothing is above the opening, has one straight
+  slot as wide as the channel (18.0 mm) up through wall, shoulder and plug, its two top corners rounded: nothing
+  overhangs there, and the plug is a C that still goes 271 deg round (2026-11-29 23:07 MST; Aaron, on the overhang lines at the
+  ring ends in the slicer: "just make the tube the same as the plug here. Even easier and more room and still
+  sturdy", "you can even make the plug slightly less 'around' as long as it seats in another piece", "KISS"). At the
+  outlet post the wall goes on above the opening, which ends in a 45 deg point there.
+  Inlet socket: 25.6 for 16 mm under a 45 deg cone (`"ceiling": "part"`), the floor over it at
+  least 2.8 mm thick. Plug gaps face the windows.
+- Ties (2026-11-30 00:43 MST; Aaron: "reshape as smooth"). Past the tower under the inlet post and the one on the outlet post
+  the channel is 0.2 mm outside the kept radius and tied to the post by a strut of oval section (8 mm thick, 20 mm
+  across) from just inside the post wall, 3 mm from the end of the kept half, to the wall of the tube on the side
+  that faces the post. Strut, tube and post are run together into one soft shape, a smooth minimum of the three
+  distances, so the strut flows into both without an edge; under the inlet post, where tube and post are 1.2 mm
+  apart, that is a small saddle, over the outlet post a strut about 20 mm long. Nothing of a tie comes over a
+  channel, and both are cut back to the radius kept clear about the tower (the face toward the tower is that
+  cylinder). Cross section just beside the tower: 38 to 45 mm2 at the outlet (about a 7 mm rod), 100 to 145 mm2 at
+  the inlet. They replace the faceted hull wedges of 22:40 MST.
+- Keel, for fewer trees (Aaron, 2026-11-30: "Make it prettier while minimising (not removing) trees", then "I
+  want the final result sleek and elegant. Trees are ok", and of the keel: "keep it"). Under the whole track runs a
+  keel, the two 45 deg lines that touch the tube, meeting 7.1 mm under the floor. Slicer trees then hold only its
+  ridge and not the round underside, and what they touch is a line under the piece, not the surface you see.
+- Where the track passes over itself (twice) the keel of the upper run rests on the two lips of the lower one,
+  which ties the runs together. It is cut away over the lower channel by the channel itself, 2.0 mm more over the
+  lips (`room`; Aaron: "just give extra room for marble on track overlays") and a 45 deg point above that, so the
+  cut prints without support. Room round a 14.5 mm marble there: 6.4 mm to the sides of the cut (5.0 before),
+  5.35 mm overhead, where the limit is the underside of the upper tube itself: at one slope the two floors are
+  22.05 mm apart, and more headroom would mean bending the slope.
+- Slicing, with the `plinko/slice/plinko_2out_v2_1tube` presets (Hyper PLA+, 0.2 mm, 3 walls, organic trees from
+  the bed), Orca's filament figure and the Klipper time estimate:
+
+  | version | filament | time | of it support |
+  |---|---|---|---|
+  | round tube on slicer trees | 139.4 g | 6 h 02 min | about 55 g |
+  | tube with keel on slicer trees at threshold 30 (this piece, with the smooth ties) | 127.9 g | 5 h 13 min | about 34 g |
+  | the same piece at threshold 25: one tree, under the inlet post (see Slice) | 100.8 g | 3 h 52 min | 4 g |
+  | keel on solid 1.6 mm walls from lower runs and the bed (2026-11-29 23:21 MST, dropped) | 119.9 g | 5 h 02 min | 6 g |
+  | keel on thin knock-out webs and a sleeve, slicer supports off (23:35 MST, dropped) | 109.6 g | 4 h 31 min | about 15 g |
+
+  The two dropped versions used less plastic but put walls and fans of web under the piece; Aaron: "those 'walls'
+  are obstructive and not what I want", then "ok i told you to minimise trees. Thats on me." Not printed.
+- Slice (2026-11-30 01:01 MST). Presets `liss_pretzel_l/slice`: the `plinko_2out_v2_1tube` ones (Hyper PLA+, 0.2 mm, 3 walls,
+  organic trees from the bed leaning at 45 deg) with an 8 mm outer brim, no gap, as on the loop and the clicky, and
+  support threshold 25 instead of 30. Project `liss_pretzel_l/slice/liss_pretzel_l.3mf`, made by `src/plate.py`
+  (plate `liss_pretzel_l`, the piece as built in the middle of the bed, License CC-BY-4.0). Open the project, not
+  the STL: an STL takes whatever profile Orca has loaded (Aaron opened the STL at 00:45 MST, it came up with
+  supports off and sliced badly).
+
+  Trees (Aaron, of the first slice with them: "still a fuckton of trees. mininise! minimise on omass printed").
+  Measured by slicing, Orca's filament figure and the Klipper time estimate:
+
+  | trees | filament | of it support | time |
+  |---|---|---|---|
+  | threshold 30, the plinko trunks (8 mm, growing 5 deg toward the bed) | 128.2 g | 34 g | 5 h 14 min |
+  | threshold 30, thin single-wall trees (2 mm, 1 deg) | 103.0 g | 16 g | 4 h 26 min |
+  | threshold 25, the plinko trunks (this slice) | 100.8 g | 4 g | 3 h 52 min |
+
+  At threshold 30 Orca puts trees under the whole keel ridge. At 25 it leaves the ridge alone and keeps one tree,
+  under the inlet post that starts in the air; that tree holds the post, so its trunk is left sturdy. The keel is
+  two 45 deg faces and carries itself: checked in the G-code, the only model lines with nothing under them are, at
+  the ridge, a median of 3 mm per layer (the knife-edge tip of the keel reaching about 2 mm past the layer below,
+  783 mm in all) and the 242 mm of overhang wall where the upper tube spans the 13 mm cut-out over the lower
+  channel at the two crossings. Tip diameter, branch distance, branch angle, top rate and interface layers changed
+  the mass by under 1 g. Result `liss_pretzel_l/liss_pretzel_l_hyperblue_PLA_0.20mm_4h03m.gcode` (not in git):
+  528 layers, Klipper planner 3 h 52 min, 4 h 03 min with margin. Opened in the OrcaSlicer preview only; not
+  sent. Not printed: how clean the unsupported ridge comes out is untested; if it is ragged, threshold 30 with
+  the thin trees is the next step up.
+
+  ```bash
+  python src/plate.py --plate liss_pretzel_l --license CC-BY-4.0          # placed STL and the Orca project
+  OPEN=0 bash ../cli_slice/slice.sh ../Marble_Run/liss_pretzel_l/slice \
+      liss_pretzel_l/slice/liss_pretzel_l.3mf 0 liss_pretzel_l/slice/out --arrange 0
+  ```
+- Checks: watertight, one body, 104.4 cm3. Nothing lies within 16.15 mm of either freed tower axis (a tube is 14.8,
+  a refit post 15.5); sockets 25.6 for 16 mm and plug bores 21.6 as on the other refits. Room over a 14.5 mm marble:
+  nothing over it at the inlet, 5.35 mm at both places where the track passes under itself, 6.6 mm at the outlet
+  window. Layer check at 0.12, 0.2 and 0.28 mm: nothing starts in the air. Area flatter than 45 deg: 830 mm2
+  (11,100 for the round tube), of it 280 mm2 under the inlet post's bottom ring, which starts at 47.3 tied to the low
+  track on one side only. It stands on the bed only on the outlet post's ring. Fits the bed as built (162 x 161).
+  The loop and the clicky rebuild byte-identical.
+- Dropped on the way, all on 2026-11-29, all of them the source track mesh bent to the new span: the space between
+  the posts stretched (the crossing came out 34 mm wide, room for two marbles abreast); the extra length let into
+  the four short legs (even channel, boxy lobes); the source cross sections carried along the stretched floor line
+  (smooth outline, but a weld where pass 1 slid along the crossing's wall, a pinch in one corner and a patched wall
+  beside each tower). `src/grade.py`, which did those, is gone. The push and the rebuilt wall of `src/trim.py`
+  are not used by this piece any more; they remain for a refit that keeps a track fused to a post.
 
 ```bash
 python src/refit.py --pieces liss_pretzel --png      # liss_pretzel_l/liss_pretzel_l.stl and preview/liss_pretzel_l.png
+python src/sweep.py --fit liss_pretzel               # prints the coefficients for "track" (run again if the span changes)
 ```
 
 ## Epitrochoid (`epi_725` remix)
@@ -516,7 +665,9 @@ the config take away the need for supports: `keel` (45 deg keel under the track 
 posts), `ceiling` (45 deg cone ceiling over a socket nothing passes through; the socket keeps its
 16 mm), `gable` (a window top made into a 45 deg point) and `arch` (the shallow shoulders of a
 round window top cut back to 45 deg). A post can also lose a level the source has (`src_levels`, see "Lissajous
-Pretzel" above), and a piece can name the span value it is built to (`"span": "fit"`; the loop and the clicky stay
+Pretzel" above), a piece can keep only the posts of the source and have its track made anew from a formula, one channel of constant
+section swept along a smooth line at one slope (`"track"`, with `lift` on a post for more drop; `src/sweep.py`), and
+a piece can name the span value it is built to (`"span": "fit"`; the loop and the clicky stay
 at `centre`, 185.8). Output is `<name>_l` in the piece's own folder.
 
 Design goal (Aaron, 2026-11-15 13:46 MST): a piece should need support only on its higher, floating side,
@@ -528,6 +679,6 @@ under a post that starts in the air. `clicky_5_half_l` meets it; `twopost_1loop_
 https://www.thingiverse.com/thing:4202442, licensed CC BY. Files are renamed
 only; `ref/marbleworks/names.md` maps each to its original name.
 `twopost_1loop_l`, `clicky_5_half_l` and `liss_pretzel_l` (each in its own folder) are modified from those pieces by
-`src/refit.py` (span, heights and connectors changed; for the pretzel a level taken off each post by `src/trim.py`),
+`src/refit.py` (span, heights and connectors changed; for the pretzel only his posts are kept, each with one level, and the track is made anew by `src/sweep.py` along the line of his),
 same licence.
 The `epitrochoid/Epitrochoid_*` files are modified from `epi_725` (refit, trees, keel, top post, loops removed), same licence.

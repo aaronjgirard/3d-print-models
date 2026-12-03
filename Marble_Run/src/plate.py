@@ -24,7 +24,7 @@ import zipfile
 import numpy as np
 import trimesh
 from trimesh.path.polygons import projected
-from shapely.geometry import Point, box as sbox
+from shapely.geometry import MultiPoint, Point, box as sbox
 from shapely.ops import unary_union
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -49,7 +49,11 @@ def footprint(t, keep, tf, br):
     '''
     Plan outline of a placed mesh grown by the brim, plus its keep circles.
     '''
-    fp = [projected(t, normal=[0, 0, 1]).buffer(br)]
+    try:
+        fp = [projected(t, normal=[0, 0, 1]).buffer(br)]
+    except Exception:
+        ## a plan outline that will not union (a track that passes over itself): its hull is on the safe side
+        fp = [MultiPoint(t.vertices[:, :2]).convex_hull.buffer(br)]
     for x, y, r in keep:
         p = tf @ np.array([x, y, 0.0, 1.0])
         fp.append(Point(p[0], p[1]).buffer(r))
@@ -130,7 +134,7 @@ def main():
             if d < gap:
                 print(f'  {d:.1f} mm from {nj} with brims, want {gap}'); ok = False
         fps.append((nm, fp))
-    near = min(fp.distance(fj) for k, (n, fp) in enumerate(fps) for n2, fj in fps[k + 1:])
+    near = min((fp.distance(fj) for k, (n, fp) in enumerate(fps) for n2, fj in fps[k + 1:]), default=float('inf'))
     print(f"wrote {len(fps)} STLs to {out}; closest pair {near:.1f} mm apart with brims; {'checks passed' if ok else 'CHECKS FAILED'}")
     if not ok:
         sys.exit(1)

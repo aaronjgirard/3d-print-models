@@ -1,0 +1,24 @@
+{
+    "_note": "dual_plug_x2 plate, two dual_plug, in Hyper PLA+ blue (the spool of the last print, plinko_out_ext, 2026-11-29). Same as plinko/slice/plinko_out_ext (base: the config block of tubes/tubes_2x3_4x2_matte_PLA_0.20mm_4h50m.gcode, whose plugs and sockets fit the set, via cli_slice/presets_from_gcode.py; Hyper PLA+ blue filament values): no supports (nothing on the piece starts in the air, and nothing above the first 0.44 mm is flatter than 45 deg), an outer brim, 5 mm, no gap, as on the tube plates that printed, 3 walls, 1 mm travel lift",
+    "process": {
+        "name"              : "0.20mm Dual plug @Sovol SV06 ACE",
+        "print_settings_id" : "0.20mm Dual plug @Sovol SV06 ACE",
+        "wall_loops"        : "3",
+        "enable_support"    : "0",
+        "brim_type"         : "outer_only",
+        "brim_width"        : "5",
+        "brim_object_gap"   : "0",
+        "skirt_loops"       : "0",
+        "curr_bed_type"     : "High Temp Plate"
+    },
+    "machine": {
+        "z_hop" : ["1"]
+    },
+    "filament": {
+        "name"                          : "Hyper PLA+ Blue @Sovol SV06 ACE",
+        "filament_settings_id"          : ["Hyper PLA+ Blue @Sovol SV06 ACE"],
+        "nozzle_temperature"            : ["220"],
+        "filament_max_volumetric_speed" : ["18"],
+        "filament_colour"               : ["#1E63C6"]
+    }
+}
