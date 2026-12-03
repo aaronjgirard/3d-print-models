@@ -1,0 +1,12 @@
+{
+    "process": {
+        "skirt_loops"                 : "2",
+        "skirt_distance"              : "3",
+        "curr_bed_type"               : "Textured PEI Plate",
+        "top_solid_infill_flow_ratio" : ["1"]
+    },
+    "filament": {
+        "textured_plate_temp"               : ["100"],
+        "textured_plate_temp_initial_layer" : ["100"]
+    }
+}

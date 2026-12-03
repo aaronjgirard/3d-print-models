@@ -1,6 +1,6 @@
 # Command-line slicing (SV06 ACE, OrcaSlicer 2.5.0)
 
-Updated 2026-11-17 20:38 MST (`FIL=` picks another filament file; `relief/filament_brown.json` added; G-code padded so Obico's percentage tracks time; relief infill now adaptive cubic 2026-11-12 20:42; `klipper_time.py` added 20:28; merged from `cli_slice_relief` and `cli_slice_tall_thin` 06:35 MST)
+Updated 2026-12-02 23:34 MST (`abs` style added for the Hyundai phone holder; 2026-11-17 20:38 `FIL=` picks another filament file; `relief/filament_brown.json` added; G-code padded so Obico's percentage tracks time; relief infill now adaptive cubic 2026-11-12 20:42; `klipper_time.py` added 20:28; merged from `cli_slice_relief` and `cli_slice_tall_thin` 06:35 MST)
 
 One folder per print style, each holding flat OrcaSlicer 2.5.0 presets (`printer.json`, `process.json`, `filament.json`) and the `overrides.json` applied when they are rebuilt. The files have to be flat because the 2.5.0 CLI cannot follow `inherits` into Orca's packed system presets.
 
@@ -38,6 +38,8 @@ python3 klipper_time.py file.gcode --write --pad 0.5  # pad an already sliced fi
 - layer change G-code with `SET_PRINT_STATS_INFO TOTAL_LAYER` and `CURRENT_LAYER`, so Mainsail and `3dstatus` show the layer (added 2026-11-12)
 
 **tall_thin**: Generic PLA on the High Temp plate with 0.15 mm layers, Avoid crossing walls on, travel 250 mm/s at 3000 mm/s², walls 80/120 and sparse infill 150 mm/s, accelerations 3000 (default, outer wall, top surface) and 2000 (inner wall), fan 80 to 100%, Z hop 0.6 mm, 15% gyroid, 3 Arachne walls, 10 mm outer brim, no supports, and the same lift-and-park end G-code (no `G28`).
+
+**abs** (added 2026-12-02 23:34 MST): presets rebuilt from the Hyundai phone holder G-code sliced in the Orca GUI (`../Car_parts/Hyundai_Santa_Fe/phone_holder/2023_Hyundai_Phone_Holder_Pocket_V2_1_1_ABS_0.2_zhop0.8.gcode`, local only since `Car_parts` is git-ignored): `Sovol SV06 ACE 0.4 nozzle`, `0.20mm Standard @Sovol SV06 ACE`, `Generic ABS @Sovol SV06 ACE`. Carried from that slice: 4 classic walls, 5 top / 5 bottom shells, 20% gyroid, Archimedean top and octagram spiral bottom, outer / inner wall 120 / 200, aligned back seam, 8 mm outer brim, tree (auto) supports on the build plate only at 45 deg, draft shield at skirt speed 150, nozzle 255 / 250, 12 mm3/s, fan off for 3 layers then 10 to 30% (overhangs 50%), Z hop 0.8, stock `END_PRINT` end G-code. That print failed on 2026-12-02: its 1-loop shield 11 mm out peeled and was dragged into loops. `abs/overrides.json` changes: shield 2 loops at 3 mm skirt distance, Textured PEI Plate at 100 / 100 C, top surface flow 1 (stock 0.8). Turn supports off for a part without overhangs with `--enable-support 0`.
 
 ## Rebuilding presets
 ```bash
