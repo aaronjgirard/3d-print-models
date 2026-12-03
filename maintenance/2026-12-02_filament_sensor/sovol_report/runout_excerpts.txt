@@ -1,0 +1,81 @@
+===== klippy.log.2026-11-26 line 4979  (2026-11-25 18:01:15 MST, print epitrochoid_keel_v4_matte_PLA_0.20mm_12h27m.gcode)
+Filament Sensor filament_sensor: runout event detected, Time 37576.05
+
+===== klippy.log.2026-11-26 line 5222  (2026-11-25 18:05:18 MST, print epitrochoid_keel_v4_matte_PLA_0.20mm_12h27m.gcode)
+Filament Sensor filament_sensor: runout event detected, Time 37819.11
+
+===== klippy.log.2026-11-26 line 10913  (2026-11-25 18:22:10 MST, print epitrochoid_keel_v4_matte_PLA_0.20mm_12h27m.gcode)
+minimum_cruise_ratio: 0.750000
+square_corner_velocity: 5.000000
+toolhead: max_velocity: 600.000000
+max_accel: 6000.000000
+minimum_cruise_ratio: 0.750000
+square_corner_velocity: 5.000000
+Filament Sensor filament_sensor: runout event detected, Time 38830.92
+Exiting SD card print (position 42465084)
+Pause Print!
+
+===== klippy.log.2026-11-26 line 14888  (2026-11-25 18:35:27 MST, print epitrochoid_keel_v4_matte_PLA_0.20mm_12h27m.gcode)
+minimum_cruise_ratio: 0.750000
+square_corner_velocity: 5.000000
+toolhead: max_velocity: 600.000000
+max_accel: 10000.000000
+minimum_cruise_ratio: 0.750000
+square_corner_velocity: 5.000000
+Filament Sensor filament_sensor: runout event detected, Time 39627.93
+Exiting SD card print (position 43374169)
+Pause Print!
+
+===== klippy.log.2026-11-26 line 25179  (2026-11-25 19:00:17 MST, print epitrochoid_keel_v4_matte_PLA_0.20mm_12h27m.gcode)
+square_corner_velocity: 5.000000
+toolhead: max_velocity: 600.000000
+max_accel: 6000.000000
+minimum_cruise_ratio: 0.750000
+square_corner_velocity: 5.000000
+Filament Sensor filament_sensor: runout event detected, Time 41117.95
+Exiting SD card print (position 45840310)
+Pause Print!
+
+===== klippy.log.2026-11-26 line 39187  (2026-11-25 19:28:21 MST, print epitrochoid_keel_v4_matte_PLA_0.20mm_12h27m.gcode)
+minimum_cruise_ratio: 0.750000
+square_corner_velocity: 5.000000
+toolhead: max_velocity: 600.000000
+max_accel: 10000.000000
+minimum_cruise_ratio: 0.750000
+square_corner_velocity: 5.000000
+Filament Sensor filament_sensor: runout event detected, Time 42801.38
+Exiting SD card print (position 49829909)
+Pause Print!
+
+===== klippy.log.2026-11-26 line 55878  (2026-11-25 19:57:47 MST, print epitrochoid_keel_v4_matte_PLA_0.20mm_12h27m.gcode)
+minimum_cruise_ratio: 0.750000
+square_corner_velocity: 5.000000
+toolhead: max_velocity: 600.000000
+max_accel: 10000.000000
+minimum_cruise_ratio: 0.750000
+square_corner_velocity: 5.000000
+Filament Sensor filament_sensor: runout event detected, Time 44567.36
+Exiting SD card print (position 54140156)
+Pause Print!
+
+===== klippy.log.2026-11-26 line 119934  (2026-11-26 02:02:46 MST, print epitrochoid_3tube_hyperred_PLA_0.28mm_6h55m.gcode)
+Filament Sensor filament_sensor: runout event detected, Time 19820.97
+Exiting SD card print (position 17455651)
+Pause Print!
+
+===== klippy.log.2026-11-26 line 134610  (2026-11-26 06:07:42 MST, print epitrochoid_3tube_hyperred_PLA_0.28mm_6h55m.gcode)
+max_accel: 8000.000000
+minimum_cruise_ratio: 0.750000
+square_corner_velocity: 5.000000
+Filament Sensor filament_sensor: runout event detected, Time 34517.19
+Exiting SD card print (position 17481586)
+Pause Print!
+
+===== klippy.log.2026-11-29 line 19461  (2026-11-28 18:11:14 MST, print plinko_2out_v2_2tube_tubes_3x3_hyperblue_PLA_0.20mm_7h40m.gcode)
+toolhead: max_velocity: 600.000000
+max_accel: 6000.000000
+minimum_cruise_ratio: 0.750000
+square_corner_velocity: 5.000000
+Filament Sensor filament_sensor: runout event detected, Time 7199.28
+Exiting SD card print (position 9772086)
+Pause Print!

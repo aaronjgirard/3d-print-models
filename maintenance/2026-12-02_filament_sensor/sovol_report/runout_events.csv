@@ -1,0 +1,11 @@
+time_mst,klipper_time_s,log_file,log_line,print_file,filament,paused_at,resumed_at
+2026-11-25 18:01:15 MST,37576.05,klippy.log.2026-11-26,4979,epitrochoid_keel_v4_matte_PLA_0.20mm_12h27m.gcode,matte PLA,,position 41190566
+2026-11-25 18:05:18 MST,37819.11,klippy.log.2026-11-26,5222,epitrochoid_keel_v4_matte_PLA_0.20mm_12h27m.gcode,matte PLA,,position 41190566
+2026-11-25 18:22:10 MST,38830.92,klippy.log.2026-11-26,10913,epitrochoid_keel_v4_matte_PLA_0.20mm_12h27m.gcode,matte PLA,position 42465084,position 42465084
+2026-11-25 18:35:27 MST,39627.93,klippy.log.2026-11-26,14888,epitrochoid_keel_v4_matte_PLA_0.20mm_12h27m.gcode,matte PLA,position 43374169,position 43374169
+2026-11-25 19:00:17 MST,41117.95,klippy.log.2026-11-26,25179,epitrochoid_keel_v4_matte_PLA_0.20mm_12h27m.gcode,matte PLA,position 45840310,position 45840310
+2026-11-25 19:28:21 MST,42801.38,klippy.log.2026-11-26,39187,epitrochoid_keel_v4_matte_PLA_0.20mm_12h27m.gcode,matte PLA,position 49829909,position 49829909
+2026-11-25 19:57:47 MST,44567.36,klippy.log.2026-11-26,55878,epitrochoid_keel_v4_matte_PLA_0.20mm_12h27m.gcode,matte PLA,position 54140156,position 54140156
+2026-11-26 02:02:46 MST,19820.97,klippy.log.2026-11-26,119934,epitrochoid_3tube_hyperred_PLA_0.28mm_6h55m.gcode,Hyper PLA red,position 17455651,position 17455651
+2026-11-26 06:07:42 MST,34517.19,klippy.log.2026-11-26,134610,epitrochoid_3tube_hyperred_PLA_0.28mm_6h55m.gcode,Hyper PLA red,position 17481586,position 17481586
+2026-11-28 18:11:14 MST,7199.28,klippy.log.2026-11-29,19461,plinko_2out_v2_2tube_tubes_3x3_hyperblue_PLA_0.20mm_7h40m.gcode,Hyper PLA blue,position 9772086,position 9772086

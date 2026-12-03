@@ -1,0 +1,54 @@
+2026-12-02 23:38:44 MST  logger start, ws://<sv06_host>/websocket, heartbeat 300 s
+2026-12-02 23:38:44 MST  sensor: filament detected      detected=1 enabled=0  state=printing layer=None/None progress=10.0%
+2026-12-02 23:38:44 MST  print state: printing          detected=1 enabled=0  state=printing layer=None/None progress=10.0%
+2026-12-02 23:40:29 MST  print state: paused            detected=1 enabled=0  state=paused layer=None/None progress=11.0%
+2026-12-02 23:43:44 MST  alive                          detected=1 enabled=0  state=paused layer=None/None progress=11.3%
+2026-12-02 23:43:49 MST  print state: printing          detected=1 enabled=0  state=printing layer=None/None progress=11.3%
+2026-12-02 23:48:45 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=12.0%
+2026-12-02 23:53:45 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=15.0%
+2026-12-02 23:58:46 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=17.0%
+2026-12-03 00:03:47 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=18.0%
+2026-12-03 00:08:47 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=20.0%
+2026-12-03 00:13:48 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=22.0%
+2026-12-03 00:18:49 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=24.0%
+2026-12-03 00:23:49 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=26.0%
+2026-12-03 00:28:50 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=28.0%
+2026-12-03 00:33:51 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=30.0%
+2026-12-03 00:38:52 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=32.0%
+2026-12-03 00:43:52 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=33.0%
+2026-12-03 00:48:53 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=36.0%
+2026-12-03 00:53:54 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=38.0%
+2026-12-03 00:58:55 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=39.0%
+2026-12-03 01:03:55 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=41.0%
+2026-12-03 01:08:56 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=43.0%
+2026-12-03 01:13:57 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=45.0%
+2026-12-03 01:18:57 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=47.0%
+2026-12-03 01:23:58 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=49.0%
+2026-12-03 01:28:59 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=51.0%
+2026-12-03 01:33:59 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=53.0%
+2026-12-03 01:39:00 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=55.0%
+2026-12-03 01:44:01 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=57.0%
+2026-12-03 01:49:01 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=59.0%
+2026-12-03 01:54:02 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=61.0%
+2026-12-03 01:59:02 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=62.0%
+2026-12-03 02:04:03 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=65.0%
+2026-12-03 02:09:04 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=66.0%
+2026-12-03 02:14:04 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=68.0%
+2026-12-03 02:19:05 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=70.0%
+2026-12-03 02:24:06 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=72.0%
+2026-12-03 02:29:06 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=74.0%
+2026-12-03 02:34:07 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=76.0%
+2026-12-03 02:39:08 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=78.0%
+2026-12-03 02:44:08 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=80.0%
+2026-12-03 02:49:09 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=82.0%
+2026-12-03 02:54:10 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=84.0%
+2026-12-03 02:59:11 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=86.0%
+2026-12-03 03:04:11 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=88.0%
+2026-12-03 03:09:12 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=90.0%
+2026-12-03 03:14:13 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=92.0%
+2026-12-03 03:19:14 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=93.0%
+2026-12-03 03:24:14 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=95.0%
+2026-12-03 03:29:15 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=97.0%
+2026-12-03 03:34:16 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=99.0%
+2026-12-03 03:34:32 MST  print state: complete          detected=1 enabled=0  state=complete layer=None/None progress=100.0%
+2026-12-03 03:34:32 MST  SUMMARY: 0 not-detected events

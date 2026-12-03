@@ -1,0 +1,8 @@
+2026-12-02 22:09:17 MST  logger start, ws://<sv06_host>/websocket, heartbeat 300 s
+2026-12-02 22:09:18 MST  sensor: filament detected      detected=1 enabled=0  state=printing layer=None/None progress=0.0%
+2026-12-02 22:09:18 MST  print state: printing          detected=1 enabled=0  state=printing layer=None/None progress=0.0%
+2026-12-02 22:14:19 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=1.0%
+2026-12-02 22:19:19 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=4.0%
+2026-12-02 22:24:20 MST  alive                          detected=1 enabled=0  state=printing layer=None/None progress=6.0%
+2026-12-02 22:26:59 MST  print state: paused            detected=1 enabled=0  state=paused layer=None/None progress=7.0%
+2026-12-02 22:29:21 MST  alive                          detected=1 enabled=0  state=paused layer=None/None progress=7.6%

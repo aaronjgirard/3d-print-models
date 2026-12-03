@@ -81,3 +81,6 @@ mom-planter/slice/stock/
 mom-planter/slice/machine.json
 mom-planter/slice/process.json
 mom-planter/slice/filament.json
+
+## filament sensor report: the draft message to Sovol stays local
+maintenance/2026-12-02_filament_sensor/sovol_report/email_to_sovol.md

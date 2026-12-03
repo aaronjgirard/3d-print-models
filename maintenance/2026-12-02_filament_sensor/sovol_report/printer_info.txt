@@ -1,0 +1,19 @@
+Printer: Sovol SV06 ACE, stock Klipper firmware and Sovol config (Macro.cfg unchanged)
+
+printer.cfg sensor section:
+[filament_switch_sensor filament_sensor]
+pause_on_runout: True
+event_delay: 3.0
+pause_delay: 0.5
+switch_pin: PC8
+
+Klipper and MCU versions (klippy.log):
+Git version: 'v0.12.0-267-g12cd1d9e-dirty'
+Python: '3.9.2 (default, Feb 28 2021, 17:03:44) \n[GCC 10.2.1 20210110]'
+Loaded MCU 'mcu' 125 commands (v0.12.0-267-g12cd1d9e-dirty-20240821_114929-fly-vm / gcc: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release) binutils: (GNU Arm Embedded Toolchain 10.3-2021.10) 2.36.1.20210621)
+Loaded MCU 'extra_mcu' 124 commands (v0.12.0-267-g12cd1d9e-dirty-20240831_120341-fly-vm / gcc: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release) binutils: (GNU Arm Embedded Toolchain 10.3-2021.10) 2.36.1.20210621)
+
+Macro.cfg references a status field that Klipper does not have (`enable`; Klipper reports `enabled`):
+Macro.cfg line 132: {% if printer['filament_switch_sensor filament_sensor'].enable == True and
+Macro.cfg line 275: {% if printer["filament_switch_sensor filament_sensor"].enable == True and
+Macro.cfg line 299: {% if printer['filament_switch_sensor filament_sensor'].enable != True and
