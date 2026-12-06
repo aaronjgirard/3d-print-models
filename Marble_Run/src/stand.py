@@ -3,7 +3,7 @@
 """Bucket-stand concepts for a Marbleworks-style marble run. Units: mm, z up.
 
 Usage:
-    python src/stand.py [--out stl/custom] [--prev preview]
+    python src/stand.py [--out DIR] [--prev DIR]
 """
 import argparse, os, sys, numpy as np, trimesh
 from manifold3d import Manifold, CrossSection, JoinType
@@ -120,19 +120,18 @@ def export(m, path):
     return t
 
 def main():
-    from project import out_dirs
-    dirs = out_dirs()
+    from project import piece_dir, prev_dir
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out" , default=dirs["custom"])     # printable STLs
-    ap.add_argument("--prev", default=dirs["preview"])    # cut-aways and marbles
+    ap.add_argument("--out" , default=None)     # printable STLs, default each piece's folder
+    ap.add_argument("--prev", default=None)     # cut-aways and marbles, default its preview subfolder
     a = ap.parse_args()
-    out, prev = a.out, a.prev
     concepts = {
         "bucket_ring": ring_bowl(),
         "bucket_side": side_bucket(w=100, d=90, H=50, R=30),
         "bucket_kid" : side_bucket(w=74, d=66, H=40, R=22),
     }
     for k, (m, info) in concepts.items():
+        out, prev = a.out or piece_dir(k), a.prev or prev_dir(k)
         t = export(m, f"{out}/{k}.stl")
         ## cut-away copy: keep the back half (y >= 0) so the inside shows from the front
         tc = export(m.trim_by_plane((0, 1, 0), 0.0), f"{prev}/{k}_cut.stl")

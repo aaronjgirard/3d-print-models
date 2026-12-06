@@ -97,7 +97,7 @@ def find_stl(name, cfg, dirs):
     '''
     if name.lower().endswith('.stl'):
         return os.path.join(root, name)
-    for p in [stl_path(name, cfg)] + [os.path.join(dirs[k], name + '.stl') for k in ('tubes', 'custom', 'marbleworks')]:
+    for p in [stl_path(name, cfg)] + [os.path.join(dirs[k], name + '.stl') for k in ('tubes', 'marbleworks')]:
         if os.path.exists(p):
             return p
     raise FileNotFoundError(f'printed piece "{name}" has no STL in the project')
@@ -120,12 +120,15 @@ def collect(cfg, names):
             p = find_stl(n, cfg, dirs)
             items.append(('printed', p, titles.get(stem(p), stem(p)), os.path.basename(p), f'printed {when}'))
     for key, _, _ in groups:
-        if key not in dirs:
-            continue
-        ps = [os.path.join(dirs[key], f) for f in os.listdir(dirs[key]) if f.lower().endswith('.stl')]
         if key == 'custom':
             ## pieces with a folder of their own
-            ps += [p for p in (stl_path(n, cfg) for n in cfg.get('pieces', {}) if not n.startswith('_')) if os.path.exists(p)]
+            ps = [p for p in (stl_path(n, cfg) for n in cfg.get('pieces', {}) if not n.startswith('_')) if os.path.exists(p)]
+        elif key == 'tubes':
+            ps = [os.path.join(dirs[key], f) for f in cfg['tubes'].values()]
+        elif key in dirs:
+            ps = [os.path.join(dirs[key], f) for f in os.listdir(dirs[key]) if f.lower().endswith('.stl')]
+        else:
+            continue
         for p in sorted(ps, key=lambda p: nat(stem(p))):
             items.append((key, p, titles.get(stem(p), stem(p)), os.path.basename(p), ''))
     return items

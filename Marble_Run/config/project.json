@@ -1,14 +1,12 @@
 {
     "dirs": {
-        "marbleworks" : "stl/marbleworks",
-        "tubes"       : "stl/tubes",
-        "custom"      : "stl/custom",
-        "preview"     : "preview",
+        "marbleworks" : "pyrce007",
+        "tubes"       : "tubes",
         "ref"         : "ref/marbleworks",
         "tube_src"    : "tubes"
     },
     "pieces": {
-        "_note"                : "one folder per piece made so far (Aaron 2026-11-29): STL name -> folder holding its printable STL, a preview subfolder, its slice presets and the local G-code. src/project.py piece_dir, prev_dir and stl_path read this; a generated piece not listed here goes to dirs.custom and dirs.preview. The fit ladder (fit_ladder/) and the Epitrochoid (epitrochoid/, paths in epi_keel, epi_short, epi_top) have folders too",
+        "_note"                : "one folder per piece made so far (Aaron 2026-11-29): STL name -> folder holding its printable STL, a preview subfolder, its slice presets and the local G-code. src/project.py piece_dir, prev_dir and stl_path read this; a generated piece not listed here gets a folder of its own name (Aaron 2026-12-03: each piece has a folder). The fit ladder (fit_ladder/) and the Epitrochoid (epitrochoid/, paths in epi_keel, epi_short, epi_top) have folders too",
         "tube_1_v2"            : "tubes",
         "tube_2_v2"            : "tubes",
         "tube_3_v2"            : "tubes",
@@ -22,7 +20,17 @@
         "plinko_2out_v2_1tube" : "plinko",
         "plinko_2out_v2_2tube" : "plinko",
         "plinko_out_ext"       : "plinko",
-        "dual_plug"            : "tubes"
+        "dual_plug"            : "tubes",
+        "bucket_kid"           : "bucket_kid",
+        "bucket_ring"          : "bucket_ring",
+        "bucket_side"          : "bucket_side",
+        "cascade"              : "cascade",
+        "finish_inset"         : "finish_inset",
+        "finish_raised"        : "finish_raised",
+        "merge_opp"            : "merge_opp",
+        "merge_y"              : "merge_y",
+        "plinko_1out"          : "plinko_1out",
+        "plinko_2out"          : "plinko_2out"
     },
     "tubes": {
         "tube_single.stl" : "tube_1.stl",
@@ -93,8 +101,7 @@
     "marble": 14.5,
     "tube_pitch": 47.3,
     "spans": {
-        "_note"  : "post-to-post spacing for the two planned versions of each two-post piece; raw caliper/tape readings. long centre = gap + post_od (29.6, the design value, not measured on the set); long gap remeasured by Aaron 2026-11-15 12:35 MST as 156.2 (was 154.9, centre 184.5). short centre not derived (which inner walls is unconfirmed). real plugs measure 25.4. long fit is the centre spacing every new two-post piece is built to: the printed clicky_5_half_l at 185.8 was about 2 mm too long (2026-11-17), so cascade_l and plinko_2out_v2 were built at 183.8; the printed plinko was a little too short (Aaron 2026-11-29: make the pieces 1 mm longer from here on out), so 184.8. cascade.span and plinko2.length still hold the 183.8 those pieces were printed at",
-        "short"  : {"suffix": "_s", "gap": 125.5, "walls": "socket inner wall to socket inner wall"},
+        "_note"  : "post-to-post spacing of the set; raw caliper/tape readings. One span only: the short span (125.5 between socket inner walls) came from the set's three odd pieces, two swirl drains that back up and a small curve; Aaron 2026-12-04: dropped, nothing is built to it. long centre = gap + post_od (29.6, the design value, not measured on the set); long gap remeasured by Aaron 2026-11-15 12:35 MST as 156.2 (was 154.9, centre 184.5). real plugs measure 25.4. long fit is the centre spacing every new two-post piece is built to: the printed clicky_5_half_l at 185.8 was about 2 mm too long (2026-11-17), so cascade_l and plinko_2out_v2 were built at 183.8; the printed plinko was a little too short (Aaron 2026-11-29: make the pieces 1 mm longer from here on out), so 184.8. cascade.span and plinko2.length still hold the 183.8 those pieces were printed at",
         "long"   : {"suffix": "_l", "gap": 156.2, "walls": "gap between the outsides of the two sockets (nearest sides)", "centre": 185.8, "fit": 184.8}
     },
     "refit": {

@@ -1,7 +1,7 @@
 ## Copyright 2026 Aaron Girard
 ## SPDX-License-Identifier: Apache-2.0
 '''
-Build every generated piece into stl/custom (previews into preview).
+Build every generated piece into its own folder (previews into its preview subfolder).
 
 Each piece script runs in its own process because stand.py and parts.py set
 different global circle resolutions in manifold3d.

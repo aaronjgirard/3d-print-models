@@ -2,7 +2,7 @@
 ## SPDX-License-Identifier: Apache-2.0
 """Straight tubes N pitches tall with the fit-ladder connector (config/project.json).
 
-Same body as stl/tubes (OD 29.6, bore 25.6 straight through, 47.3 mm per pitch),
+Same body as tubes/tube_1 .. tube_4 (OD 29.6, bore 25.6 straight through, 47.3 mm per pitch),
 with the current split-ring plug and 45 deg shoulder from parts.add_plug.
 
 Usage:

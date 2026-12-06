@@ -3,12 +3,12 @@
 """Concept pieces: racing finish, peg trays, combiners.
 
 Usage:
-    python src/pieces.py [race] [plinko] [comb] [--out stl/custom] [--prev preview]
+    python src/pieces.py [race] [plinko] [comb] [--out DIR] [--prev DIR]
 """
 import argparse, os, sys, numpy as np, trimesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parts import *
-from project import out_dirs
+from project import piece_dir, prev_dir
 
 ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th"]
 
@@ -174,21 +174,20 @@ def combiner_opposite():
     return pc.build(), []
 
 def save(name, m, marbles, out, prev):
-    t = export(m, f"{out}/{name}.stl")
+    t = export(m, f"{out or piece_dir(name)}/{name}.stl")
     ms = []
     for p in marbles:
         s = trimesh.creation.icosphere(subdivisions=3, radius=MARBLE / 2); s.apply_translation(p); ms.append(s)
     if ms:
-        trimesh.util.concatenate(ms).export(f"{prev}/{name}_marble.stl")
+        trimesh.util.concatenate(ms).export(f"{prev or prev_dir(name)}/{name}_marble.stl")
     print(name, "watertight", t.is_watertight, "extents", np.round(t.extents, 1))
     return t
 
 def main():
-    dirs = out_dirs()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("which" , nargs="*", default=["race", "plinko", "comb"])
-    ap.add_argument("--out" , default=dirs["custom"])     # printable STLs
-    ap.add_argument("--prev", default=dirs["preview"])    # marbles
+    ap.add_argument("--out" , default=None)     # printable STLs, default each piece's folder
+    ap.add_argument("--prev", default=None)     # marbles, default its preview subfolder
     a = ap.parse_args()
     which, sv = a.which, lambda n, m, mb: save(n, m, mb, a.out, a.prev)
     if "race" in which:

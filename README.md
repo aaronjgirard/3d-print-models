@@ -1,6 +1,6 @@
 # 3D print models
 
-Updated 2026-12-05 18:23 MST
+Updated 2026-12-05 21:40 MST
 
 Models, generator scripts, slicer presets and printer notes from my Sovol SV06 ACE.
 
@@ -49,7 +49,7 @@ The license text is the legal version; this list is only a summary.
 
 | what | owner | license |
 |---|---|---|
-| `Marble_Run/stl/marbleworks/`, `Marble_Run/ref/marbleworks/` | [Pyrce007, Marbleworks Marble Mazes](https://www.thingiverse.com/thing:4202442) | CC BY (see `Marble_Run/ref/marbleworks/LICENSE.txt`); renamed only |
+| `Marble_Run/pyrce007/`, `Marble_Run/ref/marbleworks/` | [Pyrce007, Marbleworks Marble Mazes](https://www.thingiverse.com/thing:4202442) | CC BY (see `Marble_Run/ref/marbleworks/LICENSE.txt`); renamed only |
 | `Marble_Run/twopost_1loop_l/twopost_1loop_l.stl`, `Marble_Run/clicky_5_half_l/clicky_5_half_l.stl`, `Marble_Run/liss_pretzel_l/liss_pretzel_l.stl` | remixes of Pyrce007's `twopost_1loop`, `clicky_5_half` and `liss_pretzel` | CC BY, credit Pyrce007; my changes (made by `src/refit.py`, `src/trim.py` and `src/sweep.py`) are Apache-2.0 |
 | `Marble_Run/epitrochoid/Epitrochoid_*.stl` | remixes of Pyrce007's `epi_725` (Epitrochoid 7-2-5) | CC BY, credit Pyrce007; my changes (refit, trees, keel, top post, loops removed; `src/epi_keel.py`, `src/epi_struts.py`, `src/epi_top.py`, `src/epi_short.py`) are Apache-2.0 |
 | `biserica_neagra_3dprint/*.stl` | built from [Biserica Neagra din Brasov](https://sketchfab.com/3d-models/biserica-neagra-din-brasov-8458157f7a71408189c4d630ce82133b) by Institutul National al Patrimoniului (cimec) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credit cimec; `make_stl.py` is Apache-2.0 |
