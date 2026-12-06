@@ -21,6 +21,7 @@
         "plinko_2out_v2_2tube" : "plinko",
         "plinko_out_ext"       : "plinko",
         "dual_plug"            : "tubes",
+        "drain_funnel_l"       : "drain_funnel_l",
         "bucket_kid"           : "bucket_kid",
         "bucket_ring"          : "bucket_ring",
         "bucket_side"          : "bucket_side",
@@ -66,6 +67,7 @@
         "clicky_5_half_l" : "Clicky Ramp 5 Step, long span",
         "cascade_l"       : "Switchback Cascade, long span",
         "liss_pretzel_l"  : "Lissajous Pretzel, long span, one-tube posts",
+        "drain_funnel_l"  : "Funnel drain, long span, two tall",
         "fit_ladder"        : "Fit Ladder",
         "fit_ladder_1p5"    : "Fit Ladder, step 1.5",
         "Epitrochoid_3tube" : "Epitrochoid, 3 tubes tall, 4 loops",
@@ -284,6 +286,17 @@
                 {"stl": "liss_pretzel_l", "rot": 0.0, "at": [110.0, 110.0]}
             ]
         },
+        "drain_funnel_l": {
+            "_note" : "Aaron 2026-12-05: the funnel drain alone, turned 45 deg so it fits (203 x 203 mm). Only the drain post foot and the tree feet touch the bed, all well inside the plan outline, so the 8 mm brim of the process preset never reaches the outline's edge: brim 0 here (it only feeds the layout check), margin 3. The liss_pretzel_l presets. Open the project, not the STL",
+            "dir"   : "drain_funnel_l/slice",
+            "bed"   : [220.0, 220.0],
+            "margin": 3.0,
+            "gap"   : 3.0,
+            "brim"  : 0.0,
+            "items" : [
+                {"stl": "drain_funnel_l", "rot": 45.0, "at": [110.0, 110.0]}
+            ]
+        },
         "dual_plug_x2": {
             "_note" : "Aaron 2026-11-29: the two dual_plug for the two 112.9 mm tubes, one plate. Side by side in the middle of the bed, 44 apart, gaps toward +x, 5 mm brims as on the tube plates",
             "dir"   : "tubes/slice/dual_plug_x2",
@@ -296,5 +309,24 @@
                 {"stl": "dual_plug", "rot": 0.0, "at": [132.0, 110.0]}
             ]
         }
+    },
+    "drain": {
+        "_note"     : "src/drain.py (Aaron 2026-12-04, 2026-12-05): replacement for the set's swirl drains, two tall at the long span. Inlet post on the upper level (on a tube): its floor a trough of the channel's own round section on a flat 2 mm bridge over the socket, rising rise mm to the back, so 2 marbles fit under the tube stacked on it; window and a slot through wall, shoulder and plug toward +x, lead mm straight out. Chute: one channel section (src/drain.py lane: round floor of r_in, wall wall_t up to wall_h with a lip turned in lip mm on a 45 deg underside, solid down to a 45 deg keel; cove under the lip, every corner rounded by edge), swept along a cubic (S wiggle mm, 0 since Aaron 2026-12-05: let it come in fast, the faster the longer it lingers) to the outside of the round wall at approach deg and round it, wall to wall, to the mouth on top of the funnel, so it never reaches into the funnel where a marble comes round (Aaron 2026-12-05: the S was in the way after about 270 deg), falling steep at the inlet and easing evenly to shallow at the bowl, slope [start, end] deg (Aaron 2026-12-05: keep the speed up out of the inlet and stop blockages there). Funnel: floor z = z_hole + A (1/r_hole - 1/r), a coin-funnel shape, steep at the hole; it passes through the mouth height and the hole at z_hole (just over the drain post socket), so A is derived: the deeper, the longer a marble circles (Aaron: delay them in there as long as possible). Bowl and entry (Aaron 2026-12-05, after three entries that looked bad: start fresh, the way from the inlet to the bowl tangent at the bowl's entry point, the bowl ROUND): the bowl is one solid of revolution (funnel floor out to the lane at R - ri, the lane's round quarter of radius ri up to the wall at R, wall wall_t thick up to wall_h over the lane, lip turned in lip mm on a 45 deg underside, 45 deg cone under it to the bed). The chute ends at the entry point on the lane at entry deg, heading along it, so its outer wall touches the bowl wall there. Chute and bowl are joined, then the open space of each (inside the floor, walls and lips, straight up between the lips) is taken out: where they overlap the floor is the lower of the two, the bowl wall is open exactly where the chute's channel passes and the chute's inner wall stops at the bowl. The slot between the outsides of the chute's inner wall and the bowl wall is left open (fill 0; Aaron 2026-12-05: a whole tree for that cap is dumb, cut it); a cap would be put over it while under fill mm wide; the chute is cut off at the bowl wall, and the bowl's outer wall comes straight down to just under the chute's keel there before its 45 deg cone starts, so the keel runs into the wall and needs no tree (Aaron 2026-12-05: grow it up from below). Edges round the inlet window and slot and at the tongue rounded by round mm (src/rounding.py). Nothing stacks on the drain post",
+        "rise"      : 6.0,
+        "bridge"    : 2.0,
+        "R"         : 55.0,
+        "slope"     : [10.0, 2.0],
+        "z_hole"    : 18.0,
+        "wall_h"    : 16.0,
+        "wall_t"    : 2.4,
+        "lip"       : 3.0,
+        "fill"      : 0.0,
+        "wiggle"    : 0.0,
+        "handle"    : [50.0, 60.0],
+        "entry"     : 120.0,
+        "lead"      : 16.0,
+        "cove"      : 6.0,
+        "edge"      : 0.6,
+        "round"     : 0.8
     }
 }

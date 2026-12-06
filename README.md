@@ -11,7 +11,7 @@ I bought a Sovol SV06 ACE (Klipper, 220 x 220 mm bed) that I am learning to use,
 
 | folder | what |
 |---|---|
-| `Marble_Run/` | Marbleworks-compatible marble run: generated buckets, tubes, cascades, merges, plus Pyrce007's set (see licenses below) |
+| `Marble_Run/` | Marbleworks-compatible marble run: generated buckets, tubes, cascades, merges, a funnel drain, plus Pyrce007's set (see licenses below) |
 | `Kilauea/` | 190 mm relief of the Kilauea summit with the 2023 nodal array as raised dots |
 | `WA_DNR/` | relief of the Horse Heaven Hills (WA) CO2 site survey with its receivers as raised dots |
 | `Mountains/` | Mount Rainier (with the Disappointment Cleaver route) and Mount St. Helens before 1980 and in 2022, all at one scale |
