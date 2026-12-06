@@ -1,11 +1,12 @@
 {
-    "_note": "drain_funnel_l in Hyper PLA+ (Aaron 2026-12-05): the liss_pretzel_l presets unchanged (3 walls, 10% adaptive cubic, organic trees from the bed at threshold 25, 8 mm outer brim, no gap). Open drain_funnel_l.3mf, not the STL, so these settings come with it. Orca's trees ignore bridge_no_support (tried 2026-12-05): a tree also grows up inside the inlet post's socket to the flat bridge under the inlet floor; it touches only that ceiling, 16 mm up, past the 11 mm a plug goes in, and comes out with the tree under the post",
+    "_note": "drain_funnel_l in Hyper PLA+ (Aaron 2026-12-05): the liss_pretzel_l presets unchanged (3 walls, 10% adaptive cubic, organic trees from the bed at threshold 25, 8 mm outer brim, no gap). Open drain_funnel_l.3mf, not the STL, so these settings come with it. Orca's trees ignore bridge_no_support (tried 2026-12-05): a tree also grows up inside the inlet post's socket to the flat bridge under the inlet floor; it touches only that ceiling, 16 mm up, past the 11 mm a plug goes in, and comes out with the tree under the post. seam_slope_type external (Aaron 2026-12-05): the scarf joint seam on the outer wall, tried on this print instead of a separate test (stock none)",
     "process": {
         "name": "0.20mm Drain funnel @Sovol SV06 ACE",
         "print_settings_id": "0.20mm Drain funnel @Sovol SV06 ACE",
         "brim_type": "outer_only",
         "brim_width": "8",
         "brim_object_gap": "0",
-        "support_threshold_angle": "25"
+        "support_threshold_angle": "25",
+        "seam_slope_type": "external"
     }
 }

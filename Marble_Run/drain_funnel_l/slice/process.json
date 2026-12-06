@@ -480,7 +480,7 @@
         "\n10,1"
     ],
     "enable_wrapping_detection": "0",
-    "seam_slope_type": "none",
+    "seam_slope_type": "external",
     "seam_slope_conditional": "0",
     "scarf_angle_threshold": "155",
     "scarf_joint_speed": "100%",
