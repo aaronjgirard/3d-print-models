@@ -1,0 +1,10 @@
+{
+    "_note": "src/post_supports.py (Aaron 2026-12-11: supports have been ok, except inside the post, dont do that ever again. the rough keel is not great and i want to avoid it. Also the bending upwards on unsupported pieces). posts: axis on the bed (placed STL) and the height range of each support blocker, a cylinder of radius r over post, bore and window; the inlet blocker starts just above the post's bottom ring so the tree under that ring is kept. ridge: an enforcer strip under every part of a layer that reaches more than creep mm past the layer below (the keel ridge, which Orca does not see as an overhang), grown by grow mm, not within post_r of a post axis, kept only where the bed is straight below so no support stands on a lower run. license: the project License field (the piece is a CC BY remix of Pyrce007)",
+    "posts"  : [
+        {"xy": [45.044, 175.715], "z": [47.6, 106.0]},
+        {"xy": [174.957, 44.285], "z": [0.0, 58.6]}
+    ],
+    "r"      : 17.8,
+    "ridge"  : {"creep": 0.6, "grow": 0.8, "post_r": 19.0, "min_area": 0.1},
+    "license": "CC-BY-4.0"
+}

@@ -30,7 +30,7 @@
         "0"
     ],
     "filament_max_volumetric_speed": [
-        "18"
+        "7"
     ],
     "filament_adaptive_volumetric_speed": [
         "0"
@@ -69,7 +69,7 @@
         "220"
     ],
     "nozzle_temperature_initial_layer": [
-        "220"
+        "225"
     ],
     "cool_plate_temp": [
         "35"
@@ -114,7 +114,7 @@
         "1"
     ],
     "dont_slow_down_outer_wall": [
-        "0"
+        "1"
     ],
     "slow_down_for_layer_cooling": [
         "1"
@@ -210,7 +210,7 @@
         "nil"
     ],
     "filament_retraction_length": [
-        "nil"
+        "1"
     ],
     "filament_retraction_minimum_travel": [
         "nil"
@@ -440,10 +440,10 @@
     ],
     "type": "filament",
     "from": "User",
-    "name": "Hyper PLA+ Blue @Sovol SV06 ACE",
+    "name": "Silk PLA green-purple @Sovol SV06 ACE",
     "inherits": "",
     "filament_settings_id": [
-        "Hyper PLA+ Blue @Sovol SV06 ACE"
+        "Silk PLA green-purple @Sovol SV06 ACE"
     ],
     "filament_colour": [
         "#1E63C6"
