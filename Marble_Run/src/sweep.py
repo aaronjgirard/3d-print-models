@@ -17,8 +17,9 @@ into both, and where it runs into a post wall it is filleted to it. Under the wh
 runs a 45 deg keel, so slicer support has only its ridge to hold and not the
 round underside; where the track passes over itself the keel of the upper run
 rests on the two lips of the lower one, and over the lower channel the space under
-the upper run is filled down to a 45 deg pointed arch, a tunnel with no flat
-underside, so nothing there needs support. That fill is one smooth shape: run into
+the upper run is filled down to an arch, a tunnel: round topped (crown "round", the
+default since 2026-12-14, more room for the marble) or a 45 deg point with no flat
+underside (crown "point"). That fill is one smooth shape: run into
 both tubes by a soft minimum of their distances, its edges rounded, meshed from
 those distances.
 
@@ -162,17 +163,23 @@ def arch(tr, apex):
     apex at apex mm over the floor. The arch faces run down into the channel until they meet its wall; when the
     apex is too high for that, down to the height of the lips, where they end inside the lips; and when it is so
     high that they would pass outside the lips, they stop over the edges of the opening and what is above comes
-    straight down onto the lips there.
+    straight down onto the lips there. With crown "round" the top is round instead: the channel's own circle up to
+    its widest point and half an ellipse above, as wide as the channel, reaching apex, so the marble has more
+    room at the same height; the middle of that crown is flatter than 45 deg and bridges.
 
     Args:
-        tr   (dict):  "track" block of the config: r_in, wall, open
-        apex (float): [mm] height of the point over the floor, at or under the upper tube's outer bottom
+        tr   (dict):  "track" block of the config: r_in, wall, open, crown ("round" or "point")
+        apex (float): [mm] height of the top over the floor, at or under the upper tube's outer bottom
 
     Returns:
         tuple: ([one (lateral, height above the floor) contour of the space], (n, 2) lower edge of the solid
                above it, left to right)
     '''
     ri, w = tr['r_in'], tr['wall']
+    if tr.get('crown', 'point') == 'round' and apex > ri:
+        t   = np.radians(np.linspace(0.0, 180.0, 61))
+        top = np.c_[ri * np.cos(t), ri + (apex - ri) * np.sin(t)]
+        return [np.vstack([arc(ri, -90.0, 90.0, ri)[:-1], top[:-1]])], top[::-1]
     b  = 180.0 - tr['open']
     hl = ri - ri * np.cos(np.radians(b))
     x  = ri * np.sin(np.radians(b))
@@ -356,8 +363,8 @@ def collar(p, st, i0, i1, sec, r_post, tr):
 def tunnels(st, tr, n, clear):
     '''
     Where the track passes over itself close enough that the runs touch: what the upper keel is cut by (the
-    lower channel under a 45 deg arch whose point is just under the upper tube, so nothing flat spans the
-    channel), and the fill under the upper run down to that arch: from the outer edges of the keel narrowing
+    lower channel under an arch whose top is just under the upper tube, round with crown "round", a 45 deg
+    point with crown "point", see arch()), and the fill under the upper run down to that arch: from the outer edges of the keel narrowing
     to a point, its sides curved (flare) and at taper deg or steeper (its point lower than the ends of the arch wherever the fill reaches,
     however far the runs part there), a pointed tunnel. Each place has its own arch, the fill is kept inside
     a cylinder of radius tunnel about it and is made one smooth shape with both tubes (weld).
@@ -636,8 +643,8 @@ def track(m, piece, posts, pa, u, span, rf):
         if p['cut']:
             z0, z1 = (-50.0, p['z0']) if p['cut'][0] == 'below' else (p['z1'], 250.0)
             keep.append(cyl(z1 - z0, cl['r'], c[0], c[1], z0))
-    ## over a lower run the keel is cut only up to a 45 deg arch under the upper tube, and the space under the
-    ## upper run down to that arch is filled: a pointed tunnel, so nothing flat spans the channel
+    ## over a lower run the keel is cut only up to an arch under the upper tube, and the space under the
+    ## upper run down to that arch is filled: a tunnel, round topped or pointed (crown)
     kc, fill, gaps = tunnels(st, tr, n, keep[1:])
     kcut   = union(kc + keep[1:])
     keep   = union(keep)
