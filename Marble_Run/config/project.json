@@ -78,7 +78,7 @@
         "trefoil_l"            : "Trefoil, long span, one-tube posts"
     },
     "printed": {
-        "_note"                             : "pieces that were actually printed, shown first in ref/catalog.png under Actually printed (Aaron 2026-11-29). STL name (looked up in the piece folders and the stl folders) or path from the project root -> date of its last finished print. From the printer's job history read 2026-11-29 21:15 MST, finished jobs only, checked against the Printed section of the README; cancelled jobs are left out (the Epitrochoid keel v3 and v4, the tubes_2x3_4x2 plate with tube_4_v2). tube_1 is the first single tube with the 25.4 plug; the bucket printed 2026-11-14 is rev 3 at 184.6 mm long (--w 130), the STL here is the 200 mm one. add a line when a print finishes",
+        "_note"                             : "pieces that were actually printed, shown first in ref/catalog.png under Actually printed (Aaron 2026-11-29). STL name (looked up in the piece folders and the stl folders) or path from the project root -> date of its last finished print. From the printer's job history read 2026-11-29 21:15 MST and again 2026-12-15 10:16 MST, finished jobs only, dated by the day the job started, checked against the Printed section of the README; cancelled jobs are left out (the Epitrochoid keel v3 and v4, the tubes_2x3_4x2 plate with tube_4_v2). tube_1 is the first single tube with the 25.4 plug; the bucket printed 2026-11-14 is rev 3 at 184.6 mm long (--w 130), the STL here is the 200 mm one; the pretzel printed 2026-12-14 is the pointed-tunnel version (c7b4d53), the STL here the round-top one. add a line when a print finishes",
         "tube_1"                            : "2026-11-10",
         "fit_ladder/fit_ladder.stl"         : "2026-11-12",
         "fit_ladder/fit_ladder_1p5.stl"     : "2026-11-13",
@@ -90,7 +90,10 @@
         "epitrochoid/Epitrochoid_3tube.stl" : "2026-11-26",
         "tube_3_v2"                         : "2026-11-28",
         "plinko_2out_v2_2tube"              : "2026-11-28",
-        "plinko_out_ext"                    : "2026-11-29"
+        "plinko_out_ext"                    : "2026-11-29",
+        "dual_plug"                         : "2026-11-29",
+        "drain_funnel_l"                    : "2026-12-06",
+        "liss_pretzel_l"                    : "2026-12-14"
     },
     "connector": {
         "_note"     : "from fit_ladder.stl / fit_ladder_1p5.stl and tube_*.stl; plug_od is fit-ladder step 1.5 (steps 1/2/3 = 25.7/25.8/25.9). plug_slot_r rounds the two top corners of the split-ring gap, where each ring end meets the plug top (Aaron 2026-11-23: every plug has the gap and rounded top corners, never without)",

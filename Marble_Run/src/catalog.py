@@ -21,6 +21,7 @@ import json
 import os
 import re
 import sys
+import textwrap
 from multiprocessing import Pool
 
 import matplotlib
@@ -134,10 +135,11 @@ def collect(cfg, names):
     return items
 
 
-def sheet(items, tiles, out, ncol, tile_in=2.2, scale=None):
+def sheet(items, tiles, out, ncol, tile_in=2.2, scale=None, wrap=30):
     '''
     Lay the rendered tiles out by group with titles and file names below each,
-    and a third line where a piece carries a note.
+    and a third line where a piece carries a note. Titles are wrapped at wrap
+    characters so they stay within their tile.
     '''
     rows = []
     for key, head, color in groups:
@@ -172,7 +174,7 @@ def sheet(items, tiles, out, ncol, tile_in=2.2, scale=None):
             ax.imshow(plt.imread(tiles[key, stl]))
             ax.set_axis_off()
             xc = x0 + tile_in / 2 / W
-            fig.text(xc, (y + ex + 0.38) / H, title, ha='center', va='center', fontsize=7.5, weight='bold', wrap=True)
+            fig.text(xc, (y + ex + 0.38) / H, textwrap.fill(title, wrap), ha='center', va='center', fontsize=7.5, weight='bold')
             fig.text(xc, (y + ex + 0.17) / H, fname, ha='center', va='center', fontsize=7, family='monospace', color='#555555')
             if note:
                 fig.text(xc, (y + 0.17) / H, note, ha='center', va='center', fontsize=7, color=r[2])
