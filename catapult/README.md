@@ -1,6 +1,6 @@
 # Candy cane catapult
 
-Updated 2026-12-11 12:49 MST
+Updated 2026-12-15 10:21 MST
 
 A rolling catapult for Vlad that throws mini candy canes, after the cart-catapult in his Christmas
 book: a box cart on four wheels, two towers, and a throwing arm with an oval spoon. A rubber band on
@@ -18,8 +18,10 @@ the arm's tail powers it. Everything is generated from `config.json` by `catapul
 - 2026-12-11 12:47 MST: fit coupon printed. The rod turned best in the 2-notch hole (0.35, the design value, kept)
   and pressed best into the 4-notch collar, so `press_clr` went from 0.08 to 0.24. Rebuilt, checked
   and re-sliced: `main` 3 h 45 min, 112 g; `wheels` 1 h 07 min, 21 g.
-- 2026-12-11 12:49 MST: `main` plate started printing.
-- Next: print `wheels`, assemble, fit the band.
+- 2026-12-11 12:49 MST: `main` plate started printing; it finished about 16:30 MST.
+- 2026-12-11 16:33 MST: `wheels` plate started printing.
+- 2026-12-11 17:42 MST: `wheels` plate finished (printer job history, read 2026-12-15).
+- Next: assemble, fit the band.
 
 ## How it works
 
