@@ -14,8 +14,8 @@ The line has no corner anywhere, and a half turn about its middle point maps it
 onto itself. Where it passes the tower over or under a post the channel stays
 clear of the tower and is tied to the post by a round strut that runs smoothly
 into both, and where it runs into a post wall it is filleted to it. Under the whole track
-runs a 45 deg keel, so slicer support has only its ridge to hold and not the
-round underside; where the track passes over itself the keel of the upper run
+runs a 45 deg keel, its tip rounded (tip), so slicer support has only a narrow
+strip to hold and not the round underside; where the track passes over itself the keel of the upper run
 rests on the two lips of the lower one, and over the lower channel the space under
 the upper run is filled down to an arch, a tunnel: round topped (crown "round", the
 default since 2026-12-14, more room for the marble) or a 45 deg point with no flat
@@ -44,6 +44,8 @@ from scipy.optimize import least_squares
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 from scipy.spatial import cKDTree
+from shapely.geometry import Point, Polygon, box
+from shapely.geometry.polygon import orient
 from skimage.measure import marching_cubes
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -114,12 +116,13 @@ def sections(tr):
 
     Args:
         tr (dict): "track" block of the config: r_in, wall, open (half angle of the opening
-                   from straight up, deg)
+                   from straight up, deg), blade, tip (r, cut)
 
     Returns:
         dict: wall (the channel wall), air (the channel itself under a 45 deg point), roof (that
               point alone, from the lips up), keel (the 45 deg point under the tube, or with blade a fin whose
-              sides leave the tube at 45 deg and curve steeper to its edge), way (the channel
+              sides leave the tube at 45 deg and curve steeper to its edge; its tip rounded to tip r mm
+              when tip is given), way (the channel
               with room over it for the marble, under a 45 deg point), rod (the tube as a solid rod and all that is
               straight above its opening)
     '''
@@ -150,11 +153,38 @@ def sections(tr):
         keel   = np.vstack([side * (-1, 1), side[::-1][1:], (0, ri - rm)])
     else:
         keel = np.array([(-q, ri - q), (0, ri - ro * np.sqrt(2)), (q, ri - q), (0, ri - rm)])
+    if tr.get('tip', {}).get('r', 0.0) > 0:
+        keel = round_tip(keel, tr['tip']['r'], tr['tip']['cut'], ri, ro, rm)
     ## what an upper run is cut by where it passes over this one: the channel, room mm more, then the 45 deg point
     way  = np.vstack([arc(ri, -b, b, ri), (x, hl + tr['room']), (0, hl + tr['room'] + x), (-x, hl + tr['room'])])
     ## the tube as a solid rod, with everything straight above its opening: nothing of a tie may be there
     rod  = np.vstack([arc(ro - tr['lap'], -b, b, ri), (x, hl + 60.0), (-x, hl + 60.0)])
     return dict(wall=[wall], air=[air], roof=[roof], keel=[keel], way=[way], rod=[rod])
+
+
+def round_tip(keel, r, cut, ri, ro, rm):
+    '''
+    The keel with only its tip rounded to radius r: keel and the tube's outside are opened together, so the
+    tangent joins to the tube are untouched; the rounding is kept up to cut mm over the tip and the keel as
+    built above that, then taken back to the middle of the wall so nothing reaches into the channel.
+
+    Args:
+        keel       (ndarray): (n, 2) keel contour (lateral, height above the floor)
+        r          (float):   [mm] tip radius
+        cut        (float):   [mm] height over the tip under which the rounding is kept
+        ri, ro, rm (float):   [mm] inside, outside and mid-wall radius of the tube, its axis ri over the floor
+
+    Returns:
+        ndarray: (m, 2) contour, counterclockwise
+    '''
+    p   = Polygon(keel)
+    zt  = float(keel[:, 1].min())
+    pr  = Point(0.0, ri).buffer(ro, resolution=64) | p
+    lo  = pr.buffer(-r, join_style=1).buffer(r, join_style=1, resolution=24) & box(-60, zt - 1, 60, zt + cut)
+    hi  = p & box(-60, zt + cut, 60, 60)
+    out = ((lo | hi) - Point(0.0, ri).buffer(rm, resolution=64)).buffer(0.0)
+    out = max(getattr(out, 'geoms', [out]), key=lambda g: g.area)
+    return np.array(orient(out, 1.0).exterior.coords)[:-1]
 
 
 def arch(tr, apex):
