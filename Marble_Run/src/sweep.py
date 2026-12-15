@@ -165,7 +165,9 @@ def arch(tr, apex):
     high that they would pass outside the lips, they stop over the edges of the opening and what is above comes
     straight down onto the lips there. With crown "round" the top is round instead: the channel's own circle up to
     its widest point and half an ellipse above, as wide as the channel, reaching apex, so the marble has more
-    room at the same height; the middle of that crown is flatter than 45 deg and bridges.
+    room at the same height; the middle of that crown is flatter than 45 deg and bridges. When apex is over the
+    full circle, the circle goes up to the lips and its cap over the opening is stretched up to apex, so the lips
+    never reach into the tunnel and what is above comes down onto them.
 
     Args:
         tr   (dict):  "track" block of the config: r_in, wall, open, crown ("round" or "point")
@@ -176,13 +178,19 @@ def arch(tr, apex):
                above it, left to right)
     '''
     ri, w = tr['r_in'], tr['wall']
-    if tr.get('crown', 'point') == 'round' and apex > ri:
-        t   = np.radians(np.linspace(0.0, 180.0, 61))
-        top = np.c_[ri * np.cos(t), ri + (apex - ri) * np.sin(t)]
-        return [np.vstack([arc(ri, -90.0, 90.0, ri)[:-1], top[:-1]])], top[::-1]
     b  = 180.0 - tr['open']
     hl = ri - ri * np.cos(np.radians(b))
     x  = ri * np.sin(np.radians(b))
+    if tr.get('crown', 'point') == 'round' and apex > ri:
+        if apex <= 2 * ri:
+            t   = np.radians(np.linspace(0.0, 180.0, 61))
+            top = np.c_[ri * np.cos(t), ri + (apex - ri) * np.sin(t)]
+            return [np.vstack([arc(ri, -90.0, 90.0, ri)[:-1], top[:-1]])], top[::-1]
+        ## higher than the full circle: the circle up to the lips, its cap over the opening stretched up to apex
+        cap       = arc(ri, b, 360.0 - b, ri)
+        cap[:, 1] = hl + (cap[:, 1] - hl) * (apex - hl) / (2 * ri - hl)
+        zl        = hl + w / 2
+        return [np.vstack([arc(ri, -b, b, ri)[:-1], cap[:-1]])], np.vstack([(-x - w, zl), cap[::-1], (x + w, zl)])
     ## the 45 deg line z = apex - s meets the circle s^2 + (z - ri)^2 = ri^2 below the lips, if it can
     c  = apex - ri
     if 2 * ri ** 2 - c ** 2 >= 0 and apex - (c + np.sqrt(2 * ri ** 2 - c ** 2)) / 2 <= hl:

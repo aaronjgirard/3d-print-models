@@ -171,8 +171,10 @@ def build(cfg, span):
     na, nb = near((0, 0)), near((span, 0))
     air   = (loft(sec['air'], pts, na[0], na[-1]) ^ ring(0)) + (loft(sec['air'], pts, nb[0], nb[-1]) ^ ring(span))
     ## over the inlet window nothing is above: one straight slot as wide as the channel through wall, shoulder and plug
+    ## from under the plug's 45 deg shoulder, so no rim of it is left across the window over the marble
     a     = np.radians(tr['open'])
-    slot  = slot_cutter(0, R_POST + 1, 0, z_w + ri * (1 + np.cos(a)), 2 * pitch + PLUG_LEN, 2 * ri * np.sin(a), PLUG_SLOT_R).rotate((0, 0, hd))
+    z_sl  = min(z_w + ri * (1 + np.cos(a)), 2 * pitch - SHOULDER - tr['lap'])
+    slot  = slot_cutter(0, R_POST + 1, 0, z_sl, 2 * pitch + PLUG_LEN, 2 * ri * np.sin(a), PLUG_SLOT_R).rotate((0, 0, hd))
     ## a round fillet where the track runs into each post wall (sweep.collar), the marble's way kept clear
     way   = sweep(sec['way'], pts, 0, n - 1, tr['chunk']) + bores
     run   = lambda c, d: int(np.argmax(np.linalg.norm(st['xy'][::d] - c, axis=1) > R_POST + tr['collar']['r'] + 30.0))
