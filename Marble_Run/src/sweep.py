@@ -13,12 +13,14 @@ falling at one slope from the sill of the first post to the sill of the second.
 The line has no corner anywhere, and a half turn about its middle point maps it
 onto itself. Where it passes the tower over or under a post the channel stays
 clear of the tower and is tied to the post by a round strut that runs smoothly
-into both. Under the whole track
+into both, and where it runs into a post wall it is filleted to it. Under the whole track
 runs a 45 deg keel, so slicer support has only its ridge to hold and not the
 round underside; where the track passes over itself the keel of the upper run
 rests on the two lips of the lower one, and over the lower channel the space under
 the upper run is filled down to a 45 deg pointed arch, a tunnel with no flat
-underside, so nothing there needs support.
+underside, so nothing there needs support. That fill is one smooth shape: run into
+both tubes by a soft minimum of their distances, its edges rounded, meshed from
+those distances.
 
 The coefficients are found once from the floor line of the source stretched to
 the new span, and kept in the config:
@@ -34,11 +36,14 @@ import sys
 import numpy as np
 import trimesh
 from manifold3d import Manifold, Mesh, CrossSection, FillRule, OpType
+from matplotlib.path import Path
 from scipy import ndimage
+from scipy.ndimage import map_coordinates
 from scipy.optimize import least_squares
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 from scipy.spatial import cKDTree
+from skimage.measure import marching_cubes
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parts import cyl, union, PLUG_LEN, PLUG_SLOT_R
@@ -112,7 +117,8 @@ def sections(tr):
 
     Returns:
         dict: wall (the channel wall), air (the channel itself under a 45 deg point), roof (that
-              point alone, from the lips up), keel (the 45 deg point under the tube), way (the channel
+              point alone, from the lips up), keel (the 45 deg point under the tube, or with blade a fin whose
+              sides leave the tube at 45 deg and curve steeper to its edge), way (the channel
               with room over it for the marble, under a 45 deg point), rod (the tube as a solid rod and all that is
               straight above its opening)
     '''
@@ -131,7 +137,18 @@ def sections(tr):
     roof = np.array([(-x, hl), (x, hl), (0, hl + x)])
     ## under the tube, the two 45 deg lines that touch it, closed inside the wall so keel and tube overlap
     q    = ro / np.sqrt(2)
-    keel = np.array([(-q, ri - q), (0, ri - ro * np.sqrt(2)), (q, ri - q), (0, ri - rm)])
+    if 'blade' in tr:
+        ## a blade: each side leaves the tube along the same 45 deg line and curves steeper to blade tip deg at
+        ## the edge (a quadratic curve, its control point blade s times q along that line)
+        sb, tb = tr['blade']['s'] * q, np.radians(tr['blade']['tip'])
+        cx, cz = q - sb, ri - q - sb
+        zr     = cz - cx * np.tan(tb)
+        u      = np.linspace(0.0, 1.0, 25)[:, None]
+        side   = (1 - u) ** 2 * (q, ri - q) + 2 * u * (1 - u) * (cx, cz) + u ** 2 * (0.0, zr)
+        ## counterclockwise, from the left edge of the tube round under the blade
+        keel   = np.vstack([side * (-1, 1), side[::-1][1:], (0, ri - rm)])
+    else:
+        keel = np.array([(-q, ri - q), (0, ri - ro * np.sqrt(2)), (q, ri - q), (0, ri - rm)])
     ## what an upper run is cut by where it passes over this one: the channel, room mm more, then the 45 deg point
     way  = np.vstack([arc(ri, -b, b, ri), (x, hl + tr['room']), (0, hl + tr['room'] + x), (-x, hl + tr['room'])])
     ## the tube as a solid rod, with everything straight above its opening: nothing of a tie may be there
@@ -142,26 +159,280 @@ def sections(tr):
 def arch(tr, apex):
     '''
     What an upper keel is cut by where it passes over this run: the channel under a 45 deg pointed arch with its
-    apex at apex mm over the floor, the arch faces running down into the channel until they meet its wall.
+    apex at apex mm over the floor. The arch faces run down into the channel until they meet its wall; when the
+    apex is too high for that, down to the height of the lips, where they end inside the lips; and when it is so
+    high that they would pass outside the lips, they stop over the edges of the opening and what is above comes
+    straight down onto the lips there.
 
     Args:
-        tr   (dict):  "track" block of the config: r_in
+        tr   (dict):  "track" block of the config: r_in, wall, open
         apex (float): [mm] height of the point over the floor, at or under the upper tube's outer bottom
 
     Returns:
-        list: one (lateral, height above the floor) contour
+        tuple: ([one (lateral, height above the floor) contour of the space], (n, 2) lower edge of the solid
+               above it, left to right)
     '''
-    ri = tr['r_in']
-    ## the 45 deg line z = apex - s meets the circle s^2 + (z - ri)^2 = ri^2
+    ri, w = tr['r_in'], tr['wall']
+    b  = 180.0 - tr['open']
+    hl = ri - ri * np.cos(np.radians(b))
+    x  = ri * np.sin(np.radians(b))
+    ## the 45 deg line z = apex - s meets the circle s^2 + (z - ri)^2 = ri^2 below the lips, if it can
     c  = apex - ri
-    s1 = (c + np.sqrt(2 * ri ** 2 - c ** 2)) / 2
-    a1 = float(np.degrees(np.arctan2(s1, ri - (apex - s1))))
-    return [np.vstack([arc(ri, -a1, a1, ri), (0, apex)])]
+    if 2 * ri ** 2 - c ** 2 >= 0 and apex - (c + np.sqrt(2 * ri ** 2 - c ** 2)) / 2 <= hl:
+        s1 = (c + np.sqrt(2 * ri ** 2 - c ** 2)) / 2
+        a1 = float(np.degrees(np.arctan2(s1, ri - (apex - s1))))
+        return [np.vstack([arc(ri, -a1, a1, ri), (0, apex)])], np.array([(-ri, apex - ri), (0, apex), (ri, apex - ri)])
+    sc = apex - hl
+    if sc <= x + w:
+        return [np.vstack([arc(ri, -b, b, ri), (sc, hl), (0, apex), (-sc, hl)])], np.array([(-sc, hl), (0, apex), (sc, hl)])
+    zl = hl + w / 2
+    return ([np.vstack([arc(ri, -b, b, ri), (x, apex - x), (0, apex), (-x, apex - x)])],
+            np.array([(-x - w, zl), (-x, zl), (-x, apex - x), (0, apex), (x, apex - x), (x, zl), (x + w, zl)]))
+
+
+def sdf2(pts, poly):
+    '''
+    Signed distance of (N, 2) points to a closed polygon, negative inside.
+    '''
+    d = np.full(len(pts), np.inf)
+    for p0, p1 in zip(poly, np.roll(poly, -1, axis=0)):
+        e = p1 - p0
+        t = np.clip(((pts - p0) @ e) / (e @ e), 0, 1)
+        d = np.minimum(d, np.hypot(*(pts - p0 - t[:, None] * e).T))
+    return np.where(Path(poly).contains_points(pts), -d, d)
+
+
+def table(poly, lim=(-60.0, 60.0, -60.0, 90.0), h=0.1):
+    '''
+    Signed distance to a cross section, tabled on a (lateral, height) grid of h mm over lim and read
+    back with linear interpolation.
+
+    Returns:
+        function: (N, 2) points to (N,) distances, mm
+    '''
+    la = np.arange(lim[0], lim[1] + h, h)
+    hz = np.arange(lim[2], lim[3] + h, h)
+    d  = sdf2(np.stack(np.meshgrid(la, hz, indexing='ij'), -1).reshape(-1, 2), np.asarray(poly, float)).reshape(len(la), len(hz))
+    return lambda q: map_coordinates(d, [(q[:, 0] - lim[0]) / h, (q[:, 1] - lim[2]) / h], order=1, mode='nearest')
+
+
+def frame(v, st, i0, i1):
+    '''
+    Points in the frame of a run: lateral and height over the floor at the nearest of stations i0 to i1, and how
+    far past the first or the last of them a point lies when that is its nearest (0 elsewhere), so nothing is
+    read beyond the stretch as if the run went on straight there.
+
+    Returns:
+        tuple: ((N, 2) lateral and height, (N,) distance past the ends, mm)
+    '''
+    p, n = st['p'][i0:i1 + 1], st['n'][i0:i1 + 1]
+    _, k = cKDTree(p[:, :2]).query(v[:, :2])
+    j    = np.clip(k, 1, len(p) - 2)
+    tg   = p[j + 1] - p[j - 1]
+    th   = np.linalg.norm(tg[:, :2], axis=1)
+    rel  = v - p[j]
+    al   = np.sum(rel[:, :2] * tg[:, :2], axis=1) / th
+    e0, e1 = p[1, :2] - p[0, :2], p[-1, :2] - p[-2, :2]
+    past = np.where(k == 0, -(v[:, :2] - p[0, :2]) @ (e0 / np.linalg.norm(e0)),
+                    np.where(k == len(p) - 1, (v[:, :2] - p[-1, :2]) @ (e1 / np.linalg.norm(e1)), 0.0))
+    return np.c_[np.sum(rel[:, :2] * n[j, :2], axis=1), rel[:, 2] - al * tg[:, 2] / th], np.maximum(past, 0.0)
+
+
+def smin(a, b, k):
+    '''
+    Smooth minimum of two distances: the same as min where they differ by k or more, a round fillet of
+    about k between.
+    '''
+    h = np.clip(k - np.abs(a - b), 0, None) / k
+    return np.minimum(a, b) - h * h * k / 4
+
+
+def weld(st, ru, rl, sec, c, tr, wd):
+    '''
+    The fill at one crossing as one smooth shape: the core (band under the upper run, above the arch over
+    the lower one, inside the cylinder of radius tunnel) with its edges rounded by wd edge, run into the
+    upper tube and keel and into the lower wall by a smooth minimum of the distances with fillets of wd r;
+    the arch and the upper channel stay sharp and clear. The two tubes go in lap mm thin each side, so
+    the shape adds nothing to them where they are alone; it is meshed from the distances every wd mesh mm.
+
+    Args:
+        st  (dict):  stations with p, n
+        ru  (tuple): (first, last) station of the upper run here
+        rl  (tuple): (first, last) station of the lower run here
+        sec (dict):  contours (lateral, height over the floor): wall, keel, chan (the upper channel and all
+                     above it), band (upper run), over, arch (lower run)
+        c   (tuple): (x, y) of the crossing, mm
+        tr  (dict):  "track" block of the config: tunnel, lap
+        wd  (dict):  "weld" block: r, edge, mesh, tol, mm
+
+    Returns:
+        Manifold: the fill with the parts of both tubes that it runs into
+    '''
+    h, k, ke = wd['mesh'], wd['r'], wd['edge']
+    rad = tr['tunnel'] + k + 4.0
+    p   = st['p']
+    xs, ys, zs, g = grid((c[0] - rad, c[1] - rad, p[rl[0]:rl[1] + 1, 2].min() - 4.0),
+                         (c[0] + rad, c[1] + rad, p[ru[0]:ru[1] + 1, 2].max() + 22.0), h)
+    (fu, pu), (fl, pl) = frame(g, st, *ru), frame(g, st, *rl)
+    t   = {key: table(sec[key]) for key in ('wall', 'keel', 'chan', 'band', 'over', 'arch')}
+    du  = np.minimum(t['wall'](fu), t['keel'](fu)) + 2 * tr['lap']
+    dl  = t['wall'](fl) + 2 * tr['lap']
+    dc  = -smin(-t['band'](fu), -t['over'](fl), ke)
+    dc  = -smin(-dc, -(np.hypot(g[:, 0] - c[0], g[:, 1] - c[1]) - tr['tunnel']), ke)
+    f   = np.maximum.reduce([smin(smin(du, dl, k), dc, k), -t['arch'](fl), -t['chan'](fu)])
+    return solid(f, xs, ys, zs, wd['tol'])
+
+
+def grid(lo, hi, h):
+    '''
+    Points every h mm over the box lo to hi.
+
+    Returns:
+        tuple: (xs, ys, zs, (N, 3) points)
+    '''
+    xs, ys, zs = (np.arange(a, b + h, h) for a, b in zip(lo, hi))
+    return xs, ys, zs, np.stack(np.meshgrid(xs, ys, zs, indexing='ij'), -1).reshape(-1, 3)
+
+
+def solid(f, xs, ys, zs, tol):
+    '''
+    The solid where a distance sampled on a grid is negative, closed at the edges of the grid.
+
+    Args:
+        f   (ndarray): (N,) distances at the grid points, in meshgrid ij order
+        xs, ys, zs (ndarray): grid lines, evenly spaced, mm
+        tol (float):  [mm] edges shorter than this are collapsed, so the mesh stays closed when written as float32
+
+    Returns:
+        Manifold
+    '''
+    h = xs[1] - xs[0]
+    f = np.pad(f.reshape(len(xs), len(ys), len(zs)), 1, constant_values=1.0)
+    v, fc, _, _ = marching_cubes(-f, 0.0, spacing=(h, h, h))
+    v = v - h + (xs[0], ys[0], zs[0])
+    return Manifold(Mesh(vert_properties=np.array(v, np.float32), tri_verts=np.array(fc[:, ::-1], np.uint32))).simplify(tol)
+
+
+def collar(p, st, i0, i1, sec, r_post, tr):
+    '''
+    Round fillet where the track runs into a post wall: tube, keel and post run together by a smooth minimum
+    of their distances, fillets of about collar r mm, the tube taken lap mm thin each side and the post inset mm
+    thin (inside where the source post narrows) and end mm short of its ends, so nothing is added where they
+    are alone. The channel and all that is
+    straight above its opening stay clear; what is cut from the piece afterwards (bores, towers, the other
+    channels, the opening through the wall) is cut from this too.
+
+    Args:
+        p      (dict):  post: xy, z0, z1
+        st     (dict):  stations with p, n
+        i0, i1 (int):   the stations of the run near this post
+        sec    (dict):  cross sections from sections()
+        r_post (float): outer radius of the post
+        tr     (dict):  "track" block of the config: r_in, wall, open, lap, collar (r, inset, end, mesh, tol)
+
+    Returns:
+        Manifold
+    '''
+    cf  = tr['collar']
+    k   = cf['r']
+    c   = np.array(p['xy'])
+    ri  = tr['r_in']
+    b   = 180.0 - tr['open']
+    x, hl = ri * np.sin(np.radians(b)), ri - ri * np.cos(np.radians(b))
+    chan  = np.vstack([arc(ri, -b, b, ri), (x, hl + 60.0), (-x, hl + 60.0)])
+    pz  = st['p'][i0:i1 + 1, 2]
+    rad = r_post + k + 4.0
+    xs, ys, zs, v = grid((c[0] - rad, c[1] - rad, max(pz.min() - 14.0, p['z0'])), (c[0] + rad, c[1] + rad, min(pz.max() + 26.0, p['z1'])), cf['mesh'])
+    f, pf = frame(v, st, i0, i1)
+    t   = {key: table(q) for key, q in (('wall', sec['wall'][0]), ('keel', sec['keel'][0]), ('chan', chan))}
+    ## the run ends at the post axis: nothing of it behind there
+    ax  = i0 if np.linalg.norm(st['p'][i0, :2] - c) < np.linalg.norm(st['p'][i1, :2] - c) else i1
+    out = st['p'][i1 if ax == i0 else i0, :2] - st['p'][ax, :2]
+    du  = np.maximum.reduce([np.minimum(t['wall'](f), t['keel'](f)) + 2 * tr['lap'], -(v[:, :2] - st['p'][ax, :2]) @ (out / np.linalg.norm(out)), pf])
+    dp  = np.maximum.reduce([np.hypot(v[:, 0] - c[0], v[:, 1] - c[1]) - r_post + cf['inset'], p['z0'] + cf['end'] - v[:, 2], v[:, 2] - p['z1'] + cf['end']])
+    return solid(np.maximum(smin(du, dp, k), -t['chan'](f)), xs, ys, zs, cf['tol'])
+
+
+def tunnels(st, tr, n, clear):
+    '''
+    Where the track passes over itself close enough that the runs touch: what the upper keel is cut by (the
+    lower channel under a 45 deg arch whose point is just under the upper tube, so nothing flat spans the
+    channel), and the fill under the upper run down to that arch: from the outer edges of the keel narrowing
+    to a point, its sides curved (flare) and at taper deg or steeper (its point lower than the ends of the arch wherever the fill reaches,
+    however far the runs part there), a pointed tunnel. Each place has its own arch, the fill is kept inside
+    a cylinder of radius tunnel about it and is made one smooth shape with both tubes (weld).
+
+    Args:
+        st    (dict):     stations with p (n, 3) floor points, n, s
+        tr    (dict):     "track" block of the config: r_in, wall, open, skin, lap, room, taper, flare, tunnel,
+                          chunk, step, weld
+        n     (int):      number of stations
+        clear (list):     Manifolds the fill must stay out of (post bores, towers)
+
+    Returns:
+        tuple: (list of Manifolds that cut the keel, Manifold fill or None, list of floor heights apart)
+    '''
+    touch = [c for c in crossings(st, tr) if c[0] < 2 * tr['r_in'] + 2 * tr['wall'] + tr['room'] + 7.0]
+    if not touch:
+        return [], None, []
+    ri, q = tr['r_in'], (tr['r_in'] + tr['wall']) / np.sqrt(2)
+    p     = st['p']
+    sec   = sections(tr)
+    b     = 180.0 - tr['open']
+    x, hl = ri * np.sin(np.radians(b)), ri - ri * np.cos(np.radians(b))
+    chan  = np.vstack([arc(ri, -b, b, ri), (x, hl + 60.0), (-x, hl + 60.0)])
+    hw    = int(np.ceil(1.5 * tr['tunnel'] / tr['step']))
+    ## the weld reads each run a little past the corners of its box
+    hx    = hw + int(np.ceil((tr['weld']['r'] + 4.0) * 1.5 / tr['step']))
+    kcut, fill = [], []
+    for c in touch:
+        (iu0, iu1), (il0, il1) = ((max(k - hw, 0), min(k + hw, n - 1)) for k in c[3:])
+        mask  = cyl(300.0, tr['tunnel'], c[1], c[2], -50.0)
+        up    = np.arange(iu0, iu1 + 1)
+        up    = up[np.linalg.norm(p[up, :2] - c[1:3], axis=1) < tr['tunnel']]
+        ## each upper station against the lower run: across distance from its line and height over its floor there
+        kd    = cKDTree(p[il0:il1 + 1, :2])
+        _, jl = kd.query(p[up, :2])
+        jl    = np.clip(il0 + jl, 1, n - 2)
+        tg    = p[jl + 1] - p[jl - 1]
+        th    = tg[:, :2] / np.linalg.norm(tg[:, :2], axis=1)[:, None]
+        rel   = p[up, :2] - p[jl, :2]
+        al    = np.sum(rel * th, axis=1)
+        d     = np.abs(rel[:, 0] * th[:, 1] - rel[:, 1] * th[:, 0])
+        dz    = p[up, 2] - (p[jl, 2] + al * tg[:, 2] / np.linalg.norm(tg[:, :2], axis=1))
+        ## the arch, its point under the upper tube wherever the upper run is over the lower channel
+        apex  = min(c[0], float(np.min((dz + d)[d < ri]))) - tr['wall'] - tr['skin']
+        con, edge = arch(tr, apex)
+        se, ze = edge[-1, 0], edge[:, 1].min()
+        ## the point of the fill stays under the lowest edge of the arch wherever the fill reaches
+        top   = float(np.max(dz[d < se])) if (d < se).any() else c[0]
+        ## sides x = q u^flare from the point (u 0) to the outer edges of the keel (u 1): vertical at the point,
+        ## flaring out as they rise, and at taper deg at the top, so steeper than that everywhere
+        fl    = tr['flare']
+        tip   = min(ri - q - fl * q * np.tan(np.radians(tr['taper'])), ze - 0.5 - top)
+        u     = np.linspace(0.0, 1.0, 17)
+        side  = np.c_[q * u ** fl, tip + (ri - q - tip) * u]
+        band  = np.vstack([(side * (-1, 1))[::-1], side[1:]])
+        over  = np.vstack([edge, (se, top + 20.0), (-se, top + 20.0)])
+        kcut.append(sweep(con, st, il0, il1, tr['chunk']) ^ mask)
+        ## each run read out to well past the corners of the weld box, as far as it stays near
+        far   = np.linalg.norm(p[:, :2] - c[1:3], axis=1) > 1.6 * (tr['tunnel'] + tr['weld']['r'] + 4.0)
+        rng   = []
+        for k in c[3:]:
+            a_, b_ = k, k
+            while a_ > 0 and not far[a_ - 1]:
+                a_ -= 1
+            while b_ < n - 1 and not far[b_ + 1]:
+                b_ += 1
+            rng.append((max(min(a_, k - hx), 0), min(max(b_, k + hx), n - 1)))
+        fill.append(weld(st, rng[0], rng[1], dict(wall=sec['wall'][0], keel=sec['keel'][0], chan=chan, band=band, over=over, arch=con[0]),
+                         c[1:3], tr, tr['weld']))
+    return kcut, union(fill) - union(clear) if clear else union(fill), [c[0] for c in touch]
 
 
 def crossings(st, tr, near=1.5, apart=50.0):
     '''
-    Floor heights apart where the track passes over itself.
+    Where the track passes over itself.
 
     Args:
         st    (dict):  stations with p (n, 3) floor points and s (n,) length
@@ -170,17 +441,21 @@ def crossings(st, tr, near=1.5, apart=50.0):
         apart (float): [mm] least length between them along the track
 
     Returns:
-        list: (floor heights apart, x, y) at each place, mm
+        list: (floor heights apart, x, y, upper station, lower station) at each place, mm
     '''
     p, s = st['p'], st['s']
     d    = np.linalg.norm(p[:, None, :2] - p[None, :, :2], axis=2)
     i, j = np.nonzero((d < near) & (s[None, :] - s[:, None] > apart))
     dz   = np.abs(p[i, 2] - p[j, 2])
     out  = []
-    for q in np.unique(np.round(p[i, :2] / 20.0), axis=0):
-        k = np.all(np.round(p[i, :2] / 20.0) == q, axis=1)
-        m = np.argmin(dz[k])
-        out.append((float(dz[k][m]), *(float(c) for c in p[i[k][m], :2])))
+    left = np.ones(len(i), bool)
+    while left.any():
+        k0 = np.flatnonzero(left)[0]
+        k  = left & (np.linalg.norm(p[i, :2] - p[i[k0], :2], axis=1) < 10.0)
+        m  = np.flatnonzero(k)[np.argmin(dz[k])]
+        up, lo = (i[m], j[m]) if p[i[m], 2] > p[j[m], 2] else (j[m], i[m])
+        out.append((float(dz[m]), float(p[i[m], 0]), float(p[i[m], 1]), int(up), int(lo)))
+        left &= ~k
     return out
 
 
@@ -256,8 +531,9 @@ def blend(p, st, sec, r_post, tr):
     '''
     Tie between a post and the run that passes the tower over or under it: a strut of
     oval section from the post wall to the wall of the tube, on the side that faces
-    the post, run together with both into one soft shape (a smooth minimum of the
-    three distances). Only what lies outside the tube is kept.
+    the post, run together with both into one smooth shape (a smooth minimum of the
+    three distances, round fillets of about soft mm where they meet and nothing added
+    elsewhere). Only what lies outside the tube is kept.
 
     Args:
         p      (dict):  post: xy, z0, z1, cut, far (stations of the run that passes it)
@@ -278,7 +554,9 @@ def blend(p, st, sec, r_post, tr):
     ro   = ri + tr['wall']
     c    = np.array(p['xy'])
     j    = p['far'][np.argmin(np.linalg.norm(st['p'][p['far'], :2] - c, axis=1))]
-    run  = np.arange(max(j - tie['reach'], 0), min(j + tie['reach'], len(st['p']) - 1) + 1)
+    ## the tube read out past the box the shape is meshed in, so its ends are not in it
+    rch  = tie['reach'] + int(np.ceil(2.0 * (tie['r'] * tie['wide'] + 2 * tie['soft']) / tr['step']))
+    run  = np.arange(max(j - rch, 0), min(j + rch, len(st['p']) - 1) + 1)
     q    = st['p'][run] + (0, 0, ri)
     out  = np.r_[(st['p'][j, :2] - c) / np.linalg.norm(st['p'][j, :2] - c), 0]
     tan  = np.array((-out[1], out[0], 0))
@@ -294,20 +572,19 @@ def blend(p, st, sec, r_post, tr):
     sl   = (seg ** 2).sum(axis=1)
     ab   = b - a
 
-    def near(x, y, z):
-        ## inside is positive: the soft union of tube, post and strut, tube and post taken lap smaller
-        v  = np.array((x, y, z))
-        t  = np.clip(((v - q[:-1]) * seg).sum(axis=1) / sl, 0, 1)
-        dt = np.sqrt((((v - q[:-1]) - t[:, None] * seg) ** 2).sum(axis=1).min()) - ro + 2 * tr['lap']
-        dp = max(np.hypot(x - c[0], y - c[1]) - r_post + tr['lap'], lo - z, z - hi)
-        w  = v - a - np.clip((v - a) @ ab / (ab @ ab), 0, 1) * ab
-        w  = w - (1 - 1 / tie['wide']) * (w @ tan) * tan
-        ds = np.linalg.norm(w) - tie['r']
-        return float(k * np.log(np.exp(-dt / k) + np.exp(-dp / k) + np.exp(-ds / k)))
-
     pad  = tie['r'] * tie['wide'] + 2 * k
-    box  = np.r_[np.minimum(a, b) - pad, np.maximum(a, b) + pad]
-    g    = Manifold.level_set(near, [float(w) for w in box], tie['mesh']) - loft(sec['rod'], st, run[0], run[-1])
+    xs, ys, zs, v = grid(np.minimum(a, b) - pad, np.maximum(a, b) + pad, tie['mesh'])
+    ## tube and post taken lap smaller, so the shape adds nothing to them where they are alone
+    dt   = np.full(len(v), np.inf)
+    for q0, sg_, l2 in zip(q[:-1], seg, sl):
+        t  = np.clip((v - q0) @ sg_ / l2, 0, 1)
+        dt = np.minimum(dt, np.linalg.norm(v - q0 - t[:, None] * sg_, axis=1))
+    dt   = dt - ro + 2 * tr['lap']
+    dp   = np.maximum.reduce([np.hypot(v[:, 0] - c[0], v[:, 1] - c[1]) - r_post + tr['lap'], lo - v[:, 2], v[:, 2] - hi])
+    w    = v - a - np.clip((v - a) @ ab / (ab @ ab), 0, 1)[:, None] * ab
+    w    = w - (1 - 1 / tie['wide']) * (w @ tan)[:, None] * tan
+    ds   = np.linalg.norm(w, axis=1) - tie['r']
+    g    = solid(smin(smin(dt, dp, k), ds, k), xs, ys, zs, tie['tol']) - loft(sec['rod'], st, run[0], run[-1])
     return g, float(np.degrees(np.arctan2(out[1], out[0]))), float(st['p'][j, 2])
 
 
@@ -359,24 +636,13 @@ def track(m, piece, posts, pa, u, span, rf):
         if p['cut']:
             z0, z1 = (-50.0, p['z0']) if p['cut'][0] == 'below' else (p['z1'], 250.0)
             keep.append(cyl(z1 - z0, cl['r'], c[0], c[1], z0))
-    ## over a lower run the keel is cut only up to a 45 deg arch under the upper tube, so nothing flat spans the channel
-    touch  = [c for c in crossings(st, tr) if c[0] < 2 * tr['r_in'] + 2 * tr['wall'] + tr['room'] + 7.0]
-    gaps   = [c[0] for c in touch]
-    apex   = min(gaps) - tr['wall'] - tr['skin'] if gaps else None
-    kcut   = union([sweep(arch(tr, apex), st, 0, n - 1, tr['chunk'])] + keep[1:]) if gaps else union(keep)
-    ## and under the upper run the space down to that arch is filled, as wide as its keel at the top and narrowing
-    ## to a point at taper deg (its point lower than the arch at the channel walls): a pointed tunnel,
-    ## only where the runs touch
-    fill   = None
-    if gaps:
-        ri, q = tr['r_in'], (tr['r_in'] + tr['wall']) / np.sqrt(2)
-        band  = [np.array([(-q, -tr['lap']), (0, -tr['lap'] - q * np.tan(np.radians(tr['taper']))), (q, -tr['lap'])])]
-        over  = [np.array([(-ri, apex - ri), (0, apex), (ri, apex - ri), (ri, min(gaps) + 20.0), (-ri, min(gaps) + 20.0)])]
-        fill  = (sweep(band, st, 0, n - 1, tr['chunk']) ^ sweep(over, st, 0, n - 1, tr['chunk'])
-                 ^ union([cyl(300.0, tr['tunnel'], c[1], c[2], -50.0) for c in touch])) - union(keep[1:])
+    ## over a lower run the keel is cut only up to a 45 deg arch under the upper tube, and the space under the
+    ## upper run down to that arch is filled: a pointed tunnel, so nothing flat spans the channel
+    kc, fill, gaps = tunnels(st, tr, n, keep[1:])
+    kcut   = union(kc + keep[1:])
     keep   = union(keep)
     add, cut, feet, roof = [], [], [], []
-    for p, far in zip(posts, (st['s'] > st['s'][-1] / 2, st['s'] < st['s'][-1] / 2)):
+    for o, (p, far) in enumerate(zip(posts, (st['s'] > st['s'][-1] / 2, st['s'] < st['s'][-1] / 2))):
         c    = np.array(p['xy'])
         tube = tube - cyl(300.0, bore + tr['lap'], c[0], c[1], -50.0)
         ## the channel runs clean through the post wall
@@ -392,6 +658,11 @@ def track(m, piece, posts, pa, u, span, rf):
             ## the wall goes on above the opening: its 45 deg point is kept through whatever is put on the post afterwards
             roof.append(loft(sec['roof'], st, near[0], near[-1]) ^ cyl(300.0, r_post + tr['skin'] + tr['lap'], c[0], c[1], -50.0))
         p['far'] = np.flatnonzero(far)
+        ## the run from this post out past the fillet: a round fillet where it meets the post wall
+        d    = np.linalg.norm(xy - c, axis=1)[::1 - 2 * o]
+        m_   = int(np.argmax(d > r_post + tr['collar']['r'] + 30.0))
+        i0, i1 = (0, m_) if o == 0 else (n - 1 - m_, n - 1)
+        add.append(collar(p, st, i0, i1, sec, r_post, tr) - keep)
         g    = blend(p, st, sec, r_post, tr)
         if g is not None:
             add.append(g[0] - keep)

@@ -37,9 +37,9 @@ from scipy.optimize import least_squares
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from parts import cyl, union, add_plug, POST_OD, POST_ID, PLUG_LEN, PLUG_SLOT_R, SOCKET
+from parts import cyl, union, add_plug, POST_OD, POST_ID, PLUG_LEN, PLUG_SLOT_R, SOCKET, SHOULDER
 from rounds import slot_cutter
-from sweep import sections, sweep, loft
+from sweep import sections, sweep, loft, tunnels, collar
 from drain import inlet, export
 from project import load_cfg, piece_dir, prev_dir
 
@@ -148,23 +148,15 @@ def build(cfg, span):
     st    = stations(kn, span, tr['step'])
     z, ia, ib = heights(st, span, kn)
     n     = len(z)
-    pts   = dict(p=np.c_[st['xy'], z], n=np.c_[st['nrm'], 0 * z])
+    pts   = dict(p=np.c_[st['xy'], z], n=np.c_[st['nrm'], 0 * z], s=st['s'])
     i0    = int(np.argmax(np.linalg.norm(st['xy'], axis=1) > R_BORE - 3.0))
     i1    = n - 1 - int(np.argmax(np.linalg.norm(st['xy'] - (span, 0), axis=1)[::-1] > R_BORE + tr['lap']))
     tube  = sweep(sec['wall'], pts, i0, i1, tr['chunk'])
     keel  = sweep(sec['keel'], pts, ia, ib, tr['chunk'])
-    ## a lower run takes out the keel of an upper one as a solid rod with everything straight above its opening,
-    ## so what is left of the keel rests on the lower tube and nothing hangs over its channel
-    rod   = sweep(sec['rod'], pts, 0, n - 1, tr['chunk'])
     bores = cyl(400, R_BORE, 0, 0, -50) + cyl(400, R_BORE, span, 0, -50)
-    ## where it passes over a lower run the keel ridge would end in the air: a stem stem mm thick under the ridge,
-    ## kept only over the lower tube (as wide as it, from its middle up), carries the ridge down onto that tube
-    rk    = ri - ro * np.sqrt(2)
-    w2    = kn['stem'] / 2
-    stem  = sweep([np.array([(-w2, rk - 40), (w2, rk - 40), (w2, rk + 2), (-w2, rk + 2)])], pts, ia, ib, tr['chunk'])
-    zone  = sweep([np.array([(-ro + tr['lap'], ri), (ro - tr['lap'], ri), (ro - tr['lap'], ri + 60), (-ro + tr['lap'], ri + 60)])],
-                  pts, 0, n - 1, tr['chunk'])
-    stem  = stem ^ zone
+    ## where it passes over a lower run, as on the pretzel: the keel is cut to a 45 deg arch over the lower channel
+    ## and the space under the upper run is filled down to it, narrowing downward (sweep.tunnels)
+    kc, fill, gaps = tunnels(pts, tr, n, [bores])
     ## inlet post: built with its window toward +x, turned to the heading of the line where it leaves the bore
     hd    = float(np.degrees(np.arctan2(*st['tg'][ia][::-1])))
     body, icut, floor, z_w = inlet(dict(bridge=kn['z_in'] - pitch - SOCKET, rise=kn['rise']), pitch, pitch, ri)
@@ -181,16 +173,26 @@ def build(cfg, span):
     ## over the inlet window nothing is above: one straight slot as wide as the channel through wall, shoulder and plug
     a     = np.radians(tr['open'])
     slot  = slot_cutter(0, R_POST + 1, 0, z_w + ri * (1 + np.cos(a)), 2 * pitch + PLUG_LEN, 2 * ri * np.sin(a), PLUG_SLOT_R).rotate((0, 0, hd))
+    ## a round fillet where the track runs into each post wall (sweep.collar), the marble's way kept clear
+    way   = sweep(sec['way'], pts, 0, n - 1, tr['chunk']) + bores
+    run   = lambda c, d: int(np.argmax(np.linalg.norm(st['xy'][::d] - c, axis=1) > R_POST + tr['collar']['r'] + 30.0))
+    m_a, m_b = run((0, 0), 1), n - 1 - run((span, 0), -1)
+    fil   = union([collar(dict(xy=(0.0, 0.0), z0=pitch, z1=2 * pitch), pts, 0, m_a, sec, R_POST, tr),
+                   collar(dict(xy=(span, 0.0), z0=0.0, z1=pitch), pts, m_b, n - 1, sec, R_POST, tr)]) - way
     ## over the outlet window the post goes on: its 45 deg point is kept
-    m     = body + obody + tube + (keel + stem - rod - bores)
+    m     = body + obody + tube + fil + (keel - union(kc + [bores])) + (fill if fill is not None else Manifold())
     m     = m - icut - ocut - air
-    m     = m + floor
+    ## the socket under the inlet floor ends in a 45 deg cone, as on the pretzel, so its ceiling needs no support
+    z_s   = pitch + SOCKET
+    cone  = cyl(R_BORE, R_BORE, 0, 0, z_s, r2=0.0)
+    m     = m + floor - cyl(SOCKET + 0.01, R_BORE, 0, 0, pitch - 0.01) - cone
     pc    = type('pc', (), {'late': []})()
     add_plug(pc, 0, 0, 2 * pitch)
     add_plug(pc, span, 0, pitch)
-    ## the inlet plug's split gap turned into the slot, so the plug is one C
-    m     = m + pc.late[0].rotate((0, 0, hd)) + pc.late[1]
-    m     = m - slot - ocut
+    ## the inlet plug's split gap turned into the slot, so the plug is one C; the outlet plug's gap faces its window
+    m     = m + pc.late[0].rotate((0, 0, hd)) + pc.late[1].translate((-span, 0, 0)).rotate((0, 0, hb)).translate((span, 0, 0))
+    ## the outlet bore is cleared again only up to the plug's 45 deg shoulder, which stays
+    m     = m - slot - cyl(pitch - SHOULDER + 0.01, R_BORE, span, 0, -1)
     ## room for the marble: a ball rolled along the floor must touch nothing
     rm    = cfg['marble'] / 2
     ball  = sweep([np.c_[(rm + 0.4) * np.cos(np.linspace(0, 2 * np.pi, 25)[:-1]), rm + 0.6 + (rm + 0.4) * np.sin(np.linspace(0, 2 * np.pi, 25)[:-1])]],

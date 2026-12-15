@@ -1,0 +1,10 @@
+{
+    "_note": "src/post_supports.py, as for liss_pretzel_l (Aaron 2026-12-13: the trefoil like the pretzel, see if it needs supports). posts: axis on the bed (placed STL, turned 20 deg) and the height range of each support blocker, a cylinder of radius r over post, bore and window; the inlet blocker starts just above the post's bottom ring so the tree under that ring is kept. ridge: the keel ridge enforcer. license: the project License field (the trefoil is generated, Apache-2.0)",
+    "posts"  : [
+        {"xy": [21.486, 134.396], "z": [47.6, 106.0]},
+        {"xy": [195.142, 197.601], "z": [0.0, 58.6]}
+    ],
+    "r"      : 17.8,
+    "ridge"  : {"creep": 0.6, "grow": 0.8, "post_r": 19.0, "min_area": 0.1},
+    "license": "Apache-2.0"
+}
