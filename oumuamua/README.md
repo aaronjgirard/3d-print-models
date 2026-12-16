@@ -1,6 +1,6 @@
 # ʻOumuamua
 
-Updated 2026-11-24 14:53 MST
+Updated 2026-12-15 20:06 MST
 
 ʻOumuamua, the first interstellar object seen passing through the Solar System, at 1:2000, made from ESO's artist's 3D model, with a name and scale plaque and a display stand. ESO gives its length as about 400 m, so the rock is 200 mm long (40 x 34 mm across). The OrcaSlicer project `oumuamua.3mf` has three plates:
 
@@ -37,6 +37,15 @@ Sliced 2026-11-23 (Klipper estimates with margin):
 | 3 stand | 240 | 46 g white PLA | 1 h 52 min |
 
 At the plaque pause, swap the filament, then `RESUME`.
+
+## Printed
+All three parts printed by 2026-12-15, from the G-code sliced 2026-11-23 (sliced again from the project on 2026-12-15, the printing commands were unchanged):
+
+| part | colour | result |
+|---|---|---|
+| rock | grey PLA | printed; the organic trees (support threshold 30 degrees) felt like far more than needed. For a reprint, try a lower threshold: on the marble run pretzel, 25 instead of 30 left one tree in place of a row of them |
+| plaque | black, letters and border white | swapped at the layer 13 pause |
+| stand | black PLA (not the white planned above) | printed |
 
 ## Source and license
 Model: ESO/M. Kornmesser, ʻOumuamua (3D model), European Southern Observatory, https://www.eso.org/public/products/models3d/oumuamua/ (downloaded 2026-11-23). Put into `raw/`: the OBJ and Cinema 4D zips and the TIFF render from that page.
