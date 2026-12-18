@@ -1,0 +1,56 @@
+{
+    "_about"      : "Colorado relief: every dimension and data choice for make_colorado.py. Lengths in mm unless a key says m; elevations in m above sea level.",
+
+    "bounds"      : {
+        "_note"   : "the state lines: 37 to 41 N, 102 02' 48\" to 109 02' 48\" W",
+        "west"    : -109.0467,
+        "east"    : -102.0467,
+        "south"   :   37.0,
+        "north"   :   41.0
+    },
+    "crs"         : "+proj=lcc +lat_1=37.5 +lat_2=40.5 +lat_0=39 +lon_0=-105.5467 +datum=NAD83 +units=m +no_defs",
+    "edge_pts"    : 400,
+
+    "width_mm"    : 190.0,
+    "step_mm"     : 0.25,
+    "vexag"       : 10.0,
+    "h_ref_m"     : 1000.0,
+    "base_mm"     : 6.0,
+
+    "dem"         : {
+        "_note"   : "pygmt remote grid: igpp = SRTM15+ (SRTM on land)",
+        "source"  : "igpp",
+        "res"     : "15s",
+        "pad_deg" : 0.15
+    },
+
+    "text"        : {
+        "_note"   : "recessed into the south wall, centred on the central meridian",
+        "text"    : "COLORADO",
+        "cap_mm"  : 7.0,
+        "depth_mm": 0.8,
+        "zc_mm"   : 5.0,
+        "font"    : "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
+    },
+
+    "bands"       : [
+        ["olive" ,    0.0],
+        ["brown" , 2000.0],
+        ["almond", 3000.0],
+        ["white" , 3600.0]
+    ],
+    "colors"      : {
+        "olive"   : "#6f7a35",
+        "brown"   : "#7a4e2d",
+        "almond"  : "#e6d3a3",
+        "white"   : "#f4f3ee"
+    },
+    "layers"      : {
+        "first_mm": 0.25,
+        "step_mm" : 0.20
+    },
+
+    "cache_dir"   : "dem",
+    "out_dir"     : ".",
+    "name"        : "colorado_190mm_10x"
+}
