@@ -1,6 +1,6 @@
 # Santa maze box
 
-Updated 2026-12-20 21:52 MST
+Updated 2026-12-20 22:14 MST
 
 A Santa that hides rolled money in a maze tube inside his body. It is my own design, made after printing KL Worx's Snowman Maze Box (`../snowman-puzzle/`): the same kind of gift, with different puzzles of about the same difficulty and an easier maze. Nothing is taken from the snowman's files; every part is generated from `config.json` by `santa.py`.
 
@@ -17,8 +17,9 @@ The assembly guide for printing, putting him together and opening him again, wit
 - 2026-12-20 20:31 MST: red plate completed at 19:03 MST (Moonraker history: 4 h 35 min with the pause). Next: white, black, gold, nose (3 h 43 min in all); the hat lock gets tried once the head (white) and gravity pin (black) are printed.
 - 2026-12-20 20:37 MST: nose plate (`santa_nose_3m.gcode`) started in Red, while the red spool was still loaded; completed 20:47 MST.
 - 2026-12-20 20:52 MST: gold plate (`santa_gold_25m.gcode`: buckle, key, cap, face) started in Almond Yellow; completed 21:20 MST.
-- 2026-12-20 21:31 MST: black plate (`santa_black_32m.gcode`) started.
+- 2026-12-20 21:31 MST: black plate (`santa_black_32m.gcode`) started; completed 22:08 MST.
 - 2026-12-20 21:52 MST: maze made easier before the white plate (the tube is on it): the snowman's maze, at about the same difficulty, turned out to be harder than wanted for the gift. Every dead end is cut back to 3 cells off the way out (`maze.dead_end_depth`), so the way out, its 11 moves and the one push are unchanged, and the blind solver below takes 59 steps instead of 111. All checks pass; white plate resliced: `santa_white_2h31m.gcode` (2 h 31 min, was 2 h 43). The maze's solution is kept off GitHub (see "Keeping the maze secret").
+- 2026-12-20 22:14 MST: a surprise added to the head (`hint` in `config.json`); all checks pass, and the head's mesh and the renders that show the top of the head are now kept local. White plate resliced: `santa_white_2h34m.gcode` (2 h 34 min). Next: the white plate, in Cream White.
 
 ## The puzzle
 
@@ -53,9 +54,9 @@ The maze was picked to match the snowman's on numbers measured from its tube (wa
 
 | plate | parts | filament | time | g |
 |---|---|---|---|---|
-| `fit` | 18 short pieces cut from the real parts | any PLA | 2 h 31 min | 52 |
+| `fit` | 18 short pieces cut from the real parts | any PLA | 2 h 34 min | 52 |
 | `red` | body (coat, MAXIM underneath) and hat | Cream White, then Red from 8.8 mm (PAUSE before layer 44) | 4 h 41 min | 106 |
-| `white` | head with beard and collar, maze tube, pom-pom | Cream White | 2 h 31 min | 46 |
+| `white` | head with beard and collar, maze tube, pom-pom | Cream White | 2 h 34 min | 46 |
 | `black` | belt, 2 boots, 2 mittens, 3 buttons, 2 eyes, gravity pin | Black | 32 min | 11 |
 | `gold` | buckle, key, cap, face | Almond Yellow | 25 min | 5 |
 | `nose` | nose | Red | 3 min | 0.3 |
@@ -91,7 +92,7 @@ Organic shapes (coat and arms, head and beard, hat, pom-pom, nose, boots, mitten
 
 ## Checks (`check.py`)
 
-All pass (2026-12-20 21:47 MST, with the easier maze):
+All pass (2026-12-20 22:05 MST, with the easier maze and the head's surprise):
 
 - every part is one closed solid, and no two of the 21 parts overlap with Santa closed;
 - the guide pin runs the whole way out (463 poses along the 11 moves) without touching the tube, the bore stays clear of the tube, and turning at the start does run the pin into a wall;
@@ -103,7 +104,7 @@ All pass (2026-12-20 21:47 MST, with the easier maze):
 
 ## Keeping the maze secret
 
-Santa is a gift, and the maze's way out stays off GitHub. These files are git-ignored and kept only on my computer: `maze_seed.json` (the printed maze's seed; with the code it gives the moves), the map `out/santa_maze_map.png`, the guide `out/santa_maze_box_guide.pdf` (map and moves), and every file with the maze tube's mesh (`out/stl/tube.stl`, `out/stl/fit_tube.stl`, `out/santa_white.3mf`, `out/santa_fit.3mf`, `out/santa_all_plates.3mf`). `config.json` has `maze.seed` null; without `maze_seed.json` the scripts stop and ask for a seed, so a rebuild from GitHub makes a maze of your own.
+Santa is a gift, and the maze's way out stays off GitHub. These files are git-ignored and kept only on my computer: `maze_seed.json` (the printed maze's seed; with the code it gives the moves), the map `out/santa_maze_map.png`, the guide `out/santa_maze_box_guide.pdf` (map and moves), and every file with the maze tube's mesh (`out/stl/tube.stl`, `out/stl/fit_tube.stl`, `out/santa_white.3mf`, `out/santa_fit.3mf`, `out/santa_all_plates.3mf`). The head carries a surprise, so its mesh (`out/stl/head.stl`, `out/stl/fit_head_top.stl`) and the renders that show the top of the head (`open1`, `open3`, `open4`, `step1`, `step3`, `step5`, `step7`, `step8`) stay local too. `config.json` has `maze.seed` null; without `maze_seed.json` the scripts stop and ask for a seed, so a rebuild from GitHub makes a maze of your own.
 
 ## Rebuild
 

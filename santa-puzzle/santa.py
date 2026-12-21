@@ -531,7 +531,71 @@ def gravity_xy(cfg):
     return g['r'] * np.cos(np.radians(g['ang'])), g['r'] * np.sin(np.radians(g['ang']))
 
 
-def head(cfg):
+def glyph(kind, hn):
+    '''
+    One symbol of the hint, drawn in (u, v) with v up the cone and u to the right, as seen from outside.
+
+    Args:
+        kind (str) : pull, push, cw, acw (seen from outside or above) or dot
+        hn   (dict): the hint block of the config
+
+    Returns:
+        CrossSection: the symbol, centred on the origin
+    '''
+    w, h, s = hn['width'], hn['height'], hn['stroke']
+    if kind == 'dot':
+        return CS.circle(hn['dot_d'] / 2, 32)
+    if kind in ('pull', 'push'):
+        hl = 0.42 * h                                # [mm] arrowhead length
+        cs = CS.square((s, h - hl + 0.3)).translate((-s / 2, -h / 2))
+        cs = cs + CS([[(-0.4 * w, h / 2 - hl), (0.4 * w, h / 2 - hl), (0.0, h / 2)]])
+        return cs if kind == 'pull' else cs.mirror((0, 1))
+    ## curved arrow: an arc swept clockwise with a head at its end
+    rc  = 0.5 * (min(w, h) - s) - 0.3
+    th  = np.radians(np.linspace(100.0, -150.0, 60))
+    arc = np.r_[np.c_[(rc + s / 2) * np.cos(th), (rc + s / 2) * np.sin(th)],
+                np.c_[(rc - s / 2) * np.cos(th[::-1]), (rc - s / 2) * np.sin(th[::-1])]][::-1]   # anticlockwise outline
+    p1  = rc * np.array([np.cos(th[-1]), np.sin(th[-1])])
+    er  = p1 / rc
+    tg  = np.array([np.sin(th[-1]), -np.cos(th[-1])])
+    cs  = CS([arc]) + CS([[tuple(p1 + 0.75 * w * 0.5 * er), tuple(p1 - 0.75 * w * 0.5 * er), tuple(p1 + 0.36 * h * tg)]])
+    return cs if kind == 'cw' else cs.mirror((1, 0))
+
+
+def hint_cut(cfg, maze):
+    '''
+    The maze's moves as a ring of symbols engraved in the boss's 45 degree cone, under the hat (head frame).
+
+    Args:
+        cfg  (dict): config
+        maze (Maze): the maze, for its moves
+
+    Returns:
+        Manifold: the engraving to cut, or None when the hint is off
+    '''
+    hn, b = cfg['hint'], cfg['boss']
+    if not hn['on']:
+        return None
+    kinds = ['dot'] + [{'out': 'pull'}.get(k, k) for k, _, _, _ in maze.moves()]
+    ztop  = cfg['head']['seat_z'] + b['cyl_h'] + b['r'] - b['top_r']
+    r, d  = hn['r'], hn['depth']
+    zc    = ztop - (r - b['top_r'])                 # [mm] cone surface at the ring's radius
+    pitch = (360.0 - hn['gap']) / (len(kinds) - 1)
+    ez    = np.array([0.0, 0.0, 1.0])
+    cuts  = []
+    for k, kind in enumerate(kinds):
+        phi = np.radians(cfg['gravity']['ang'] + hn['gap'] / 2 + k * pitch)
+        er  = np.array([np.cos(phi), np.sin(phi), 0.0])
+        eu  = np.array([-np.sin(phi), np.cos(phi), 0.0])
+        rot = np.c_[eu, (ez - er) / np.sqrt(2), (ez + er) / np.sqrt(2)]
+        cuts.append(place(glyph(kind, hn).extrude(2 * d + 2).translate((0, 0, -d - 1)), rot, r * er + zc * ez))
+    ## an even depth: nothing deeper than the cone moved in by depth
+    ro    = b['r'] + 2
+    inner = revolve([(0, zc - 20), (ro, zc - 20), (ro, ztop - (ro - b['top_r']) - d * np.sqrt(2)), (0, ztop + b['top_r'] - d * np.sqrt(2))])
+    return M.batch_boolean(cuts, OpType.Add) - inner
+
+
+def head(cfg, maze=None):
     h, b, g, t = cfg['head'], cfg['boss'], cfg['gravity'], cfg['tube']
     st = cfg['grid']['head']
     lo = (-28, -30, -0.6)
@@ -553,6 +617,9 @@ def head(cfg):
     ## key slot down the middle of the boss
     kx, ky = b['key_slot'][0] / 2, b['key_slot'][1] / 2
     cut.append(box(-kx, kx, -ky, ky, ztop - b['key_depth'], ztop + 1))
+    hc = hint_cut(cfg, maze) if maze is not None else None
+    if hc is not None:
+        cut.append(hc)
     return m - M.batch_boolean(cut, OpType.Add)
 
 
@@ -792,7 +859,7 @@ def parts(cfg):
     add('body', b, b, '#c8102e', 'red')
     ht = hat(cfg)
     add('hat', ht.translate((0, 0, sz)), ht, '#c8102e', 'red')
-    hd = head(cfg)
+    hd = head(cfg, maze)
     add('head', hd.translate((0, 0, hz)), hd, '#efe6d2', 'white')
     pp = pompom(cfg)
     add('pompom', pp.translate((0, 0, sz)), pp.translate((0, 0, -cfg['hat']['apex_z'] + cfg['pompom']['peg_len'])), '#efe6d2', 'white')

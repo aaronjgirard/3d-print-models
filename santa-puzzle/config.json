@@ -243,6 +243,18 @@
         "hole_depth" : 4.5
     },
 
+    "hint"    : {
+        "_note"      : "a ring of symbols engraved in the boss's cone, under the hat: a start dot, then the maze's moves read anticlockwise seen from above (pull, push, turn clockwise, turn anticlockwise), with a gap at the gravity pin's hole. Centred outside the pin's inner edge, so the pin never rides on it; every symbol narrower than the pin's tip",
+        "on"         : true,
+        "r"          : 12.0,
+        "height"     : 4.4,
+        "width"      : 4.0,
+        "stroke"     : 1.0,
+        "depth"      : 0.6,
+        "gap"        : 55.0,
+        "dot_d"      : 1.8
+    },
+
     "hat"     : {
         "_note"      : "hat z = 0 on the seat. Band (white) up to the swap height, then a cone leaning back to the apex over the gravity bore",
         "band_r"     : 22.5,

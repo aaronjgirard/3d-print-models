@@ -104,3 +104,14 @@ santa-puzzle/out/stl/fit_tube.stl
 santa-puzzle/out/santa_white.3mf
 santa-puzzle/out/santa_fit.3mf
 santa-puzzle/out/santa_all_plates.3mf
+## santa-puzzle: the head carries a surprise: its mesh, the fit piece cut from it and the renders that show the top of the head stay local
+santa-puzzle/out/stl/head.stl
+santa-puzzle/out/stl/fit_head_top.stl
+santa-puzzle/out/renders/open1_upside_down.png
+santa-puzzle/out/renders/open3_head_out.png
+santa-puzzle/out/renders/open4_money.png
+santa-puzzle/out/renders/step1_face.png
+santa-puzzle/out/renders/step3_head_on_tube.png
+santa-puzzle/out/renders/step5_maze_in.png
+santa-puzzle/out/renders/step7_key.png
+santa-puzzle/out/renders/step8_hat.png
