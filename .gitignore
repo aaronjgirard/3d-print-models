@@ -89,3 +89,18 @@ mom-planter/slice/filament.json
 
 ## filament sensor report: the draft message to Sovol stays local
 maintenance/2026-12-02_filament_sensor/sovol_report/email_to_sovol.md
+
+## santa-puzzle: the mesh cache, the sliced projects (they carry G-code), the slicer's scratch folder and the guide's data file are rebuilt by the scripts
+santa-puzzle/cache/
+santa-puzzle/out/slice/
+santa-puzzle/out/*_sliced.3mf
+santa-puzzle/out/guide/
+## santa-puzzle: the maze's solution stays local: the seed, the map, the guide (map and moves) and every file with the maze tube's mesh
+santa-puzzle/maze_seed.json
+santa-puzzle/out/santa_maze_map.png
+santa-puzzle/out/santa_maze_box_guide.pdf
+santa-puzzle/out/stl/tube.stl
+santa-puzzle/out/stl/fit_tube.stl
+santa-puzzle/out/santa_white.3mf
+santa-puzzle/out/santa_fit.3mf
+santa-puzzle/out/santa_all_plates.3mf

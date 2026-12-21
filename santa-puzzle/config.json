@@ -1,0 +1,331 @@
+{
+    "_about"  : "Santa maze box: every dimension for santa.py, maze.py and the checks. Lengths in mm, angles in degrees. Assembly frame: z up, body bottom at z = 0, Santa faces -y, angles from +x toward +y (anticlockwise seen from above).",
+
+    "layers"  : {
+        "_note"   : "the hem and hat band tops are a whole number of layers, so the filament swap falls on a layer boundary",
+        "first"   : 0.20,
+        "step"    : 0.20,
+        "swap_z"  : 8.6
+    },
+
+    "grid"    : {
+        "_note"   : "marching-cubes spacing of the organic shapes and the overhang the underside fill keeps",
+        "body"    : 0.40,
+        "head"    : 0.30,
+        "hat"     : 0.30,
+        "small"   : 0.20,
+        "angle"   : 44.0
+    },
+
+    "body"    : {
+        "_note"      : "profile = (z, r) of the coat as a solid of revolution; the belt groove holds the C-shaped belt ring, which slides down from the top and stops on the belly ledge, so nothing above the groove may reach past groove_r",
+        "height"     : 100.0,
+        "profile_z"  : [0.0,  0.8,  3.0,  6.0,  8.0,  8.6, 12.0, 20.0, 30.0, 36.0, 41.0, 41.2, 53.8, 58.0, 64.0, 72.0, 80.0, 88.0, 94.0, 98.0, 100.0],
+        "profile_r"  : [34.0, 34.8, 35.6, 35.6, 35.0, 34.6, 34.8, 35.6, 36.8, 37.4, 37.4, 36.0, 36.0, 35.0, 33.2, 30.6, 28.2, 25.8, 23.6, 21.8, 21.0],
+        "groove_r"   : 36.0,
+        "bore_d"     : 26.9,
+        "floor"      : 3.0,
+        "bore_chamfer": 0.8,
+        "pin_z"      : 95.0,
+        "pin_ang"    : 90.0,
+        "pin_w"      : 3.2,
+        "pin_tip_r"  : 11.6,
+        "name"       : "MAXIM",
+        "name_font"  : "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+        "name_cap"   : 11.0,
+        "name_depth" : 0.6
+    },
+
+    "arms"    : {
+        "_note"      : "round cones from shoulder to elbow to wrist (x mirrored), the sleeve cut flat across the forearm at the wrist; nothing may reach past the belt groove's radius, since the belt ring slides down over the arms. The mitten (with its cuff) is glued on afterwards with a 1.75 mm filament pin in a hole along the forearm",
+        "shoulder"   : [21.5,  3.0, 93.0],
+        "elbow"      : [27.0,  1.0, 77.0],
+        "wrist"      : [27.0, -15.6, 65.0],
+        "r"          : [5.6, 5.2, 4.8],
+        "blend"      : 3.0,
+        "pin_hole_d" : 2.2,
+        "pin_depth"  : 4.5
+    },
+
+    "buttons" : {
+        "_note"      : "black flat buttons on the coat front, each on a flat seat sunk into the coat, pegged into a horizontal hole",
+        "z"          : [27.0, 65.0, 79.0],
+        "d"          : 7.4,
+        "t"          : 1.8,
+        "peg_d"      : 3.0,
+        "peg_len"    : 4.5,
+        "hole_d"     : 3.5,
+        "hole_depth" : 5.5,
+        "seat_depth" : 0.8,
+        "seat_clear" : 0.2
+    },
+
+    "boots"   : {
+        "_note"      : "black boot toes under the hem: the back block sits in a recess in the body's bottom, held by a vertical peg",
+        "x"          : 8.6,
+        "splay"      : 8.0,
+        "w"          : 11.0,
+        "toe_len"    : 10.0,
+        "toe_h"      : 6.4,
+        "back_y"     : -26.5,
+        "front_y"    : -44.0,
+        "recess_h"   : 6.8,
+        "peg_d"      : 3.2,
+        "peg_len"    : 4.0,
+        "hole_d"     : 3.6,
+        "clear"      : 0.25
+    },
+
+    "belt"    : {
+        "_note"      : "C ring; its gap at the front is closed by the buckle face",
+        "h"          : 12.0,
+        "r_in"       : 36.3,
+        "t"          : 2.4,
+        "gap_half"   : 10.4,
+        "edge"       : 0.6
+    },
+
+    "buckle"  : {
+        "_note"      : "the gold buckle is the lock pin: face in a seat between the belt ends, shaft through the body, tip into the tube's pocket. The key's T bar goes through the slot, turns a quarter turn in the chamber and pulls the buckle out",
+        "face_w"     : 20.0,
+        "face_h"     : 16.0,
+        "face_t"     : 3.6,
+        "face_r"     : 2.5,
+        "seat_y"     : -33.8,
+        "seat_clear" : 0.2,
+        "slot_l"     : 9.8,
+        "slot_w"     : 3.6,
+        "frame_in"   : 2.6,
+        "frame_w"    : 0.6,
+        "frame_d"    : 0.4,
+        "shaft_d"    : 13.6,
+        "shaft_end_y": -13.6,
+        "chamber_d"  : 10.4,
+        "chamber_h"  : 4.2,
+        "tip_d"      : 5.6,
+        "tip_end_y"  : -10.8,
+        "hole_d"     : 14.4,
+        "pocket_d"   : 6.2,
+        "pocket_r"   : 10.5
+    },
+
+    "key"     : {
+        "_note"      : "flat key, printed lying down: a star bow, an octagonal shaft that can turn in the slots, a T bar",
+        "t"          : 2.6,
+        "star_R"     : 7.0,
+        "star_r"     : 3.4,
+        "star_round" : 0.7,
+        "shaft_w"    : 2.6,
+        "shaft_len"  : 9.0,
+        "bar_l"      : 9.0,
+        "bar_h"      : 2.5
+    },
+
+    "tube"    : {
+        "_note"      : "maze tube; tube z = 0 at its open (cap) end, which is z0 above the body's bottom when Santa is closed. The head is glued on the D boss",
+        "od"         : 26.0,
+        "z0"         : 4.5,
+        "len"        : 95.5,
+        "groove_w"   : 4.2,
+        "floor_r"    : 11.0,
+        "row_top"    : 90.5,
+        "row_pitch"  : 6.8,
+        "rows"       : 13,
+        "cols"       : 12,
+        "cavity_r"   : 7.9,
+        "cavity_top" : 87.0,
+        "roof_r"     : 1.5,
+        "chamfer"    : 0.6,
+        "boss_r"     : 8.0,
+        "boss_flat"  : 6.0,
+        "boss_h"     : 10.0,
+        "boss_clear" : 0.3
+    },
+
+    "thread"  : {
+        "_note"      : "cap thread: right hand, 45 degree flanks; internal in the tube's open end, external on the cap",
+        "pitch"      : 2.5,
+        "crest_r"    : 8.5,
+        "root_r"     : 9.5,
+        "len"        : 7.0,
+        "clear"      : 0.4
+    },
+
+    "cap"     : {
+        "_note"      : "flush cap with the key slot",
+        "slot_l"     : 9.8,
+        "slot_w"     : 3.6,
+        "slot_d"     : 3.0
+    },
+
+    "maze"    : {
+        "_note"          : "cells on the tube (row 0 at the top); the pin starts in row 0, column 0; rows above stem_rows are solid except the start column. seed picks the maze (maze.py --search lists candidates; the printed one is in the git-ignored maze_seed.json, so its solution stays off GitHub); dead_end_depth cuts every dead end back to that many cells (null: the full maze)",
+        "stem_rows"      : 2,
+        "pocket_row"     : 7,
+        "pocket_col"     : 6,
+        "seed"           : null,
+        "exit_col"       : -1,
+        "dead_end_depth" : 3,
+        "moves_min"      : 9,
+        "moves_max"      : 12,
+        "target"         : {
+            "_note"      : "the snowman's maze (12 x 9 cells, measured from its tube): way out 33 cells, 25 branches off it, a pull-first blind solver takes 105 steps; the push makes this one a little harder",
+            "greedy"     : 115,
+            "branches"   : 25,
+            "cells"      : 33
+        }
+    },
+
+    "head"    : {
+        "_note"      : "head z = 0 is the body top. The hat sits on the seat; the boss carries the bayonet lugs, the gravity pin hole and the key slot",
+        "collar_r"   : 25.4,
+        "collar_h"   : 9.0,
+        "collar_round": 4.0,
+        "ball_c"     : [0.0, 1.0, 26.0],
+        "ball_r"     : 19.8,
+        "beard_c"    : [0.0, -8.0, 13.0],
+        "beard_r"    : [19.0, 15.0, 14.0],
+        "beard_k"    : 4.0,
+        "mus_c"      : [6.2, -19.4, 17.0],
+        "mus_r"      : [6.6, 3.2, 2.8],
+        "mus_tilt"   : 16.0,
+        "seat_z"     : 31.0,
+        "socket_depth": 10.6,
+        "face_c"     : [0.0, 26.0],
+        "face_size"  : [19.0, 9.6],
+        "face_floor_y": -15.6,
+        "face_proud" : 0.7,
+        "face_clear" : 0.15,
+        "eye_x"      : 4.2,
+        "eye_z"      : 27.6,
+        "eye_hole_d" : 2.8,
+        "eye_hole_depth": 1.8,
+        "nose_z"     : 23.5,
+        "nose_r"     : 3.3,
+        "nose_gap"   : 0.2,
+        "nose_peg_d" : 2.6,
+        "nose_hole_d": 3.0,
+        "nose_hole_depth": 5.2
+    },
+
+    "eyes"    : {
+        "peg_d"      : 2.4,
+        "peg_len"    : 1.6,
+        "d"          : 3.4,
+        "t"          : 0.8
+    },
+
+    "boss"    : {
+        "_note"      : "on the head, from the seat: cylinder, 45 degree cone, flat top",
+        "r"          : 15.6,
+        "cyl_h"      : 6.0,
+        "top_r"      : 6.0,
+        "lug_r"      : 17.4,
+        "lug_z"      : [3.0, 5.5],
+        "lug_ang"    : 0.0,
+        "lug_w"      : [28.0, 18.0],
+        "clear"      : 0.4,
+        "lock_turn"  : 50.0,
+        "key_slot"   : [15.2, 3.4],
+        "key_depth"  : 22.6
+    },
+
+    "gravity" : {
+        "_note"      : "square pin in a square bore in the hat, above a square hole in the boss when the hat is locked; upside down it slides back into the hat. The narrow part of the bore keeps the pin captive",
+        "r"          : 11.5,
+        "ang"        : 90.0,
+        "tip"        : 4.0,
+        "tip_len"    : 9.0,
+        "body"       : 6.0,
+        "body_len"   : 6.0,
+        "clear"      : 0.4,
+        "step_z"     : 15.5,
+        "hole_depth" : 4.5
+    },
+
+    "hat"     : {
+        "_note"      : "hat z = 0 on the seat. Band (white) up to the swap height, then a cone leaning back to the apex over the gravity bore",
+        "band_r"     : 22.5,
+        "band_round" : 3.5,
+        "cone_r0"    : 18.5,
+        "cone_z0"    : 7.0,
+        "apex_z"     : 40.0,
+        "apex_r"     : 6.2,
+        "bend"       : [0.0, 9.0, 20.0],
+        "wall_min"   : 1.5
+    },
+
+    "pompom"  : {
+        "r"          : 7.0,
+        "peg"        : 6.2,
+        "peg_len"    : 3.5,
+        "lift"       : 5.5
+    },
+
+    "mittens" : {
+        "_note"      : "black mitten lying on a flat seat sunk into the coat just past the sleeve's end, pointing along dir (x mirrored): a cuff, then the hand; glued, with a 1.75 mm filament pin",
+        "dir"        : [-0.35, -0.55, -0.75],
+        "sink"       : 0.6,
+        "cuff_len"   : 2.6,
+        "cuff_w"     : 10.6,
+        "cuff_h"     : 5.2,
+        "r"          : [5.6, 4.4],
+        "h"          : 4.2,
+        "thumb_r"    : 1.9,
+        "pin_depth"  : 3.0
+    },
+
+    "fit"     : {
+        "_note"      : "fit test: short pieces cut from the real parts (all in one filament) to try every sliding, turning and press fit before the long prints",
+        "bore_z"     : [84.0, 100.0],
+        "bore_r"     : 17.5,
+        "tube_z"     : 24.0,
+        "boss_z"     : 88.0,
+        "head_top_z" : 27.0,
+        "socket_z"   : 12.0,
+        "socket_r"   : 13.0,
+        "hat_z"      : 24.0,
+        "buckle_box" : [14.0, -41.0, -10.0, 12.0],
+        "button_box" : [7.0, -40.0, -26.0, 7.5],
+        "face_box"   : [13.0, -32.0, -8.0, 17.0, 31.0]
+    },
+
+    "project" : {
+        "_note"      : "build_project.py: one OrcaSlicer project per plate (track_pla style over a saved Orca config) and its slice. swap_gcode is what a colour change writes, {name} the filament to load",
+        "base"       : "../secret_drawers/project_settings_base.json",
+        "style"      : "../cli_slice/track_pla",
+        "bed"        : 220.0,
+        "gap"        : 6.0,
+        "swap_gcode" : ["M117 Load {name}", "PAUSE"],
+        "orca"       : "/Applications/OrcaSlicer.app/Contents/MacOS/OrcaSlicer",
+        "pad"        : 0.5,
+        "overrides"  : {
+            "_note"                   : "lift on every travel and 5000 travel acceleration (the snowman body's layer shift), gyroid infill (no crossing lines), seam at the back (Santa faces the front of the bed), no supports",
+            "layer_height"            : "0.2",
+            "initial_layer_print_height": "0.2",
+            "sparse_infill_density"   : "15%",
+            "sparse_infill_pattern"   : "gyroid",
+            "wall_loops"              : "3",
+            "reduce_infill_retraction": "0",
+            "travel_acceleration"     : "5000",
+            "seam_position"           : "back",
+            "enable_support"          : "0",
+            "brim_type"               : "no_brim",
+            "skirt_loops"             : "1",
+            "skirt_distance"          : "3"
+        }
+    },
+
+    "plates"  : {
+        "_note"   : "parts on each plate, the filament it starts with and any swap (the first layer printed in the new filament has its top at swap_z + one layer). brim: parts that get a 5 mm outer brim",
+        "fit"     : {"label": "fit test: 18 short pieces cut from the real parts", "parts": ["fit_bore", "fit_tube", "cap", "fit_head_top", "fit_hat", "gravity_pin", "key", "fit_buckle", "buckle", "fit_button", "button1", "fit_face", "face", "eye_l", "eye_r", "nose", "fit_boss", "fit_socket"],
+                     "filament": "any PLA", "colour": "#efe6d2", "brim": ["fit_tube", "fit_boss", "cap", "gravity_pin", "key", "button1", "eye_l", "eye_r", "nose", "face"]},
+        "red"     : {"label": "body (coat) and hat", "parts": ["body", "hat"], "filament": "Cream White", "colour": "#efe6d2",
+                     "swap": {"name": "Red", "colour": "#c8102e"}, "brim": []},
+        "white"   : {"label": "head with beard and collar, maze tube, pom-pom", "parts": ["head", "tube", "pompom"], "filament": "Cream White", "colour": "#efe6d2", "brim": ["tube", "pompom"]},
+        "black"   : {"label": "belt, 2 boots, 2 mittens, 3 buttons, 2 eyes, gravity pin", "parts": ["belt", "boot_l", "boot_r", "mitten_l", "mitten_r", "button1", "button2", "button3", "eye_l", "eye_r", "gravity_pin"],
+                     "filament": "Black", "colour": "#1a1a1a", "brim": ["belt", "button1", "button2", "button3", "eye_l", "eye_r", "gravity_pin"]},
+        "gold"    : {"label": "buckle, key, cap, face", "parts": ["buckle", "key", "cap", "face"], "filament": "Almond Yellow", "colour": "#d8b45a", "brim": ["key", "cap", "face"]},
+        "nose"    : {"label": "nose", "parts": ["nose"], "filament": "Red", "colour": "#c8102e", "brim": ["nose"]}
+    }
+}
