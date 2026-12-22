@@ -1,0 +1,21 @@
+partdown 2
+part "Mom's crock" {
+  material "Stoneware" (density: 0.0023 g/mm3)
+  color "#d9d3c5"
+  bought
+
+  // rough: height, floor and lettering are guesses, shown only to place the lid
+  sketch plan on xy { outline = circle(d: 96.5) }
+  body = extrude(plan, 60, down: true)
+
+  // Out of round: 83.9 from B to B (front to back), 84.9 across
+  sketch mouth_plan on body.top { mouth = ellipse(84.9, 83.9) }
+  mouth = cut(mouth_plan, depth: 52)
+
+  // The word that faces the front
+  sketch label on xz { word = text("Beurre", height: 11, font: serif, at: [0, -32], align: center) }
+  lettering = cut(label, depth: 0.6, wrap: body.sides)
+  color lettering.floor "#2f4b73"
+
+  frame rim = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

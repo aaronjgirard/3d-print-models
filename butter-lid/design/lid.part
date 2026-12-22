@@ -1,0 +1,49 @@
+partdown 2
+part "Lid" {
+  material "PLA"
+  color "#b08557"
+  made by print(walls: 4, infill: 70)
+
+  // why: measured crock, out of round (96.1 to 97 outside, 83.9 to 84.9 inside)
+  param jar_od: length = 97 in 50..180 "Jar outside diameter, largest"
+  param overhang: length = 1.5 in 0..5 "Lid overhang, per side"
+  param jar_id: length = 83.9 in 40..170 "Jar inside diameter, smallest"
+  param gap: length = 1.2 in 0.3..3 "Play around the inset, per side"
+  param inset: length = 8 in 3..20 "Inset depth"
+  param thick: length = 10 in 9..14 "Lid thickness"
+  param knife_w: length = 18 in 6..40 "Knife notch width"
+  param notch_at: angle = 50 in 0..360 "Notch, counterclockwise from front"
+  param knife_in: length = 6 in 0..20 "Notch reach inside the jar wall"
+  param socket_d: length = 16.8 in 15.8..17.5 "Knob hole diameter"
+
+  let r_out = jar_od / 2 + overhang
+  let r_in = jar_id / 2 - gap
+
+  sketch top_plan on xy { outline = circle(r: r_out) }
+  top = extrude(top_plan, thick)
+
+  // why: the inset drops inside the jar; the user wants its underside flat, with no hollow
+  sketch inset_plan on xy { plug = circle(r: r_in) }
+  skirt = extrude(inset_plan, inset, down: true)
+  lead_in = chamfer(edges(skirt.end, skirt.sides), 1.2)
+
+  rim_bevel = chamfer(edges(top.end, top.sides), 2.5)
+
+  // A turned ring, like the line on a thrown pot
+  sketch ring_plan on top.end { band = circle(r: r_out - 8) - circle(r: r_out - 9.6) }
+  groove = cut(ring_plan, depth: 0.6)
+
+  // why: blind hole for the knob, so nothing opens toward the butter
+  knob_hole = hole(top.end, at: [0, 0], d: socket_d, depth: 7)
+
+  // why: the knife rests here, front right as the user sees it, through both the lid and the inset
+  let turn_to = notch_at - 90 deg
+  let near = jar_id / 2 - knife_in + knife_w / 2
+  let far = r_out + knife_w
+  sketch notch_plan on xy { outline = slot(from: [near * cos(turn_to), near * sin(turn_to)], to: [far * cos(turn_to), far * sin(turn_to)], width: knife_w) }
+  notch = cut(notch_plan)
+
+  frame knob_seat = place(origin: [0, 0, thick], z: [0, 0, 1])
+  frame jar_seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(top.end, at: [0, 20])
+}

@@ -1,0 +1,34 @@
+partdown 2
+part "Fit test ring" {
+  material "PLA"
+  color "#7f9fc4"
+  made by print(walls: 3, infill: 15)
+
+  // why: a quick thin print of the lid's outline, inset and notch, to try on the jar before using wood
+  use lid = part("lid.part")
+  let r_out = lid.jar_od / 2 + lid.overhang
+  let r_in = lid.jar_id / 2 - lid.gap
+  let turn_to = lid.notch_at - 90 deg
+  let near = lid.jar_id / 2 - lid.knife_in + lid.knife_w / 2
+  let far = r_out + lid.knife_w
+
+  sketch brim_plan on xy {
+    outer = circle(r: r_out)
+    hole_in = circle(r: r_in - 7)
+    ring = outer - hole_in
+  }
+  brim = extrude(brim_plan, 0.8)
+
+  // The same outside size as the lid's inset
+  sketch lip_plan on brim.top {
+    wall = circle(r: r_in)
+    bore = circle(r: r_in - 1.2)
+    band = wall - bore
+  }
+  lip = extrude(lip_plan, 3)
+
+  sketch notch_plan on xy { outline = slot(from: [near * cos(turn_to), near * sin(turn_to)], to: [far * cos(turn_to), far * sin(turn_to)], width: lid.knife_w) }
+  notch = cut(notch_plan)
+
+  frame print_bed = place(brim.bottom, at: [0, 0])
+}

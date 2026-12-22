@@ -1,0 +1,15 @@
+partdown 2
+part "Knob" {
+  material "PLA"
+  color "#e9ddc2"
+  made by print(walls: 5, infill: 50, layer: 0.16)
+
+  param peg_d: length = 16.1 in 15..17 "Peg diameter"
+
+  // why: the user asked for a joint that will not snap off, so the peg, collar and neck are stout
+  sketch side on xz { outline = polygon([[0, -6.6], [peg_d / 2 - 0.8, -6.6], [peg_d / 2, -5.8], [peg_d / 2, 0], [13, 0], [13, 1.5], [10, 4.5], [10, 8], [17, 13], [17, 16.5], [14.5, 19], [0, 19]]) }
+  body = revolve(side, axis: y)
+
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}
