@@ -114,9 +114,12 @@ Assemble from the inside out. Turn directions are as seen from above. Use superg
 ], "/out/renders/step1_face.png", h: 55mm)
 
 #step(2, [Coat], [
-  Press the three buttons into the coat front, and the two boots into the recesses under the hem, peg up.
+  Glue the three buttons into the coat front, and press the two boots into the recesses under the hem, peg up.
 
   Slide the belt down over the shoulders until it rests on the belly, its gap at the front around the square hole.
+  Push the buckle in to check that its face lies flat between the belt's ends, then take it out again. Glue the
+  belt with a few drops inside it at the back and sides, none near its ends or the square hole, so it stays put
+  when Santa is turned upside down and the buckle is never glued in.
 
   Glue a mitten on the flat seat past the end of each sleeve, with a #d.pin_len mm piece of 1.75 mm filament in
   the two pin holes.

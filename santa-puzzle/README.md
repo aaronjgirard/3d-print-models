@@ -1,6 +1,6 @@
 # Santa maze box
 
-Updated 2026-12-20 22:14 MST
+Updated 2026-12-23 14:19 MST
 
 A Santa that hides rolled money in a maze tube inside his body. It is my own design, made after printing KL Worx's Snowman Maze Box (`../snowman-puzzle/`): the same kind of gift, with different puzzles of about the same difficulty and an easier maze. Nothing is taken from the snowman's files; every part is generated from `config.json` by `santa.py`.
 
@@ -20,6 +20,10 @@ The assembly guide for printing, putting him together and opening him again, wit
 - 2026-12-20 21:31 MST: black plate (`santa_black_32m.gcode`) started; completed 22:08 MST.
 - 2026-12-20 21:52 MST: maze made easier before the white plate (the tube is on it): the snowman's maze, at about the same difficulty, turned out to be harder than wanted for the gift. Every dead end is cut back to 3 cells off the way out (`maze.dead_end_depth`), so the way out, its 11 moves and the one push are unchanged, and the blind solver below takes 59 steps instead of 111. All checks pass; white plate resliced: `santa_white_2h31m.gcode` (2 h 31 min, was 2 h 43). The maze's solution is kept off GitHub (see "Keeping the maze secret").
 - 2026-12-20 22:14 MST: a surprise added to the head (`hint` in `config.json`); all checks pass, and the head's mesh and the renders that show the top of the head are now kept local. White plate resliced: `santa_white_2h34m.gcode` (2 h 34 min). Next: the white plate, in Cream White.
+- 2026-12-20 22:27 MST: white plate (`santa_white_2h34m.gcode`: head with the surprise, the easier maze tube, pom-pom) started in Cream White; expected to finish near 01:05 MST.
+- 2026-12-23 07:52 MST: the buckle is very loose in the body. Its shaft measures 13.3 (drawn 13.6) and its hole 14.2 across (drawn 14.4), 0.45 per side, and nothing else holds it, so tipped forward it can drop out and the key is not needed. `buckle_test.py` makes a plate of three buckles with shafts of 14.2, 14.3 and 14.4 (1, 2 and 3 dots on the shoulder at the shaft's end; 0.15, 0.1 and 0.05 per side if the shaft again prints 0.3 under): `santa_buckle_test_30m.gcode` (30 min, 8.7 g). Keep the one that slides in snugly, stays in with Santa tipped face down and still pulls out with the key, then set `buckle.shaft_d` to its size.
+- 2026-12-23 07:58 MST: the buckle changes from Almond Yellow to Grey (UJOY3D Hyper PLA+), a silver buckle: in the face's colour it looked wrong. The buckle test is resliced labelled Grey (`--filament Grey --colour '#8a8a8a'`; same toolpaths) and goes on the printer in Grey after the snowman's orange maze tube.
+- 2026-12-23 14:19 MST: buckle test printed in Grey (started 11:51 MST). The 1-dot buckle, shaft 14.2, is the one that fits, and it goes into Santa as printed; the buckle is not reprinted. `buckle.shaft_d` is set to 14.2 so a rebuild makes that buckle; all checks pass and every plate is resliced (gold plate `santa_gold_25m.gcode`, 25 min).
 
 ## The puzzle
 
@@ -76,7 +80,7 @@ Each piece is cut from the real part in its print pose, so it prints the same wa
 | `fit_boss` into `fit_socket` | goes in one way only, snug enough to glue | `tube.boss_clear` (0.3) |
 | `fit_hat` on `fit_head_top` | lugs in the slots, turns clockwise to a stop; drop `gravity_pin` in from the top, narrow end first, and the hat no longer turns; upside down the pin slides back and it turns | `boss.clear` (0.4), `gravity.clear` (0.4) |
 | `key` in `fit_head_top`'s slot | slides in and out freely | `boss.key_slot` |
-| `buckle` in `fit_buckle` | slides in and out, face flat in its seat; the key goes through the slot, turns a quarter turn and pulls the buckle out | `buckle.hole_d` (14.4 for 13.6), `buckle.slot_w` (3.6), `buckle.chamber_d` (10.4) |
+| `buckle` in `fit_buckle` | slides in and out, face flat in its seat; the key goes through the slot, turns a quarter turn and pulls the buckle out | `buckle.hole_d` (14.4 for 14.2), `buckle.slot_w` (3.6), `buckle.chamber_d` (10.4) |
 | `button1` in `fit_button`, `face` in `fit_face`, `eye_l`, `eye_r` in the face, `nose` through the face | press in snugly | `buttons.hole_d`, `head.face_clear`, `head.eye_hole_d`, `head.nose_hole_d` |
 
 ## How it is built
@@ -86,7 +90,7 @@ Organic shapes (coat and arms, head and beard, hat, pom-pom, nose, boots, mitten
 - **Body**: 100 tall, 75 across at the belly; a solid of revolution with arms that end in flat seats for the mittens. Bore 26.9 from a 3 mm floor; the guide pin is a diamond 3.2 high and wide at z 95 on the back, reaching 1.85 into the grooves (0.6 above their floor). Everything above the belt groove (r 36.0) stays inside it, so the C-shaped belt ring (r 36.3 to 38.7) slides down over the arms and stops on the belly.
 - **Maze tube**: 26.0 across, 95.5 long, a D-shaped peg on top for the head. Grooves 4.2 wide and 2.0 deep on a grid of 12 columns (30 degrees) and 13 rows (6.8 mm); the top two rows are a straight start. The maze is a random spanning tree (`maze.py`; the seed is in the git-ignored `maze_seed.json`) with its dead ends cut back to 3 cells; the buckle's pocket (6.2 across, 2.5 deep) is in a solid cell at the front. Inside: a cavity 15.8 across and 80 long for the money, closed by a flush cap on a 2.5 mm pitch thread with 45 degree flanks and 0.4 clearance.
 - **Hat lock**: a boss on the head (15.6 radius, 45 degree cone top) with two lugs of different width (28 and 18 degrees, so the hat goes on one way only) in a bayonet with a 50 degree turn, 0.4 clearance. The gravity pin is square, 6 with a 4 tip, in a square bore at 11.5 radius at the back; locked, its tip reaches 1.6 to 5.6 into the head, and it has to slide back 6.9 (room for 14.8) to free the hat.
-- **Buckle**: face 20 x 16 x 3.6 in a seat between the belt's ends, slot 9.8 x 3.6, chamber 10.4 across and 4.2 deep behind it, shaft 13.6 in a 14.4 teardrop hole, tip 5.6 into the tube.
+- **Buckle**: face 20 x 16 x 3.6 in a seat between the belt's ends, slot 9.8 x 3.6, chamber 10.4 across and 4.2 deep behind it, shaft 14.2 in a 14.4 teardrop hole, tip 5.6 into the tube.
 - **Key**: star bow, an octagonal shaft 2.6 across (2.81 across its corners, so it turns in the 3.6 slots) and a T bar 9.0 x 2.5, 2.6 thick, printed flat.
 - **Small parts**: buttons on flat seats sunk 0.8 into the coat; boots in recesses under the hem, held by a peg; mittens glued on flat seats with a 1.75 mm filament pin; face plate, eyes and nose press-fit into the head.
 
@@ -117,5 +121,6 @@ python check.py                # every check; exits 1 on a failure
 python build_project.py --all  # out/stl, out/santa_PLATE.3mf, slices in out/gcode, and out/santa_all_plates.3mf
 python render.py               # out/renders
 python guide.py                # out/santa_maze_box_guide.pdf
+python buckle_test.py --filament Grey --colour '#8a8a8a'   # buckle fit test: shafts 14.2, 14.3, 14.4 on one plate (--sizes to change)
 ```
 The meshed shapes are cached in `cache/` (rebuilt when the config or the code changes). Nothing is sent to the printer.
