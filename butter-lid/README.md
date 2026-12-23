@@ -1,6 +1,6 @@
 # Butter crock lid
 
-Updated 2026-12-22 00:51 MST
+Updated 2026-12-22 18:52 MST
 
 Replacement lid for my mom's old French ceramic butter crock: a round lid with an oval inset that drops inside the crock, a notch for the knife at the front right, and a separate knob. "Beurre" faces the user. The top face is flat and carries tree rings in its toolpaths only, so the first layer reads like the end grain of a log.
 
@@ -22,10 +22,19 @@ Replacement lid for my mom's old French ceramic butter crock: a round lid with a
 - Knob: 16.1 mm peg glued into a 16.8 mm blind hole, 7 mm deep.
 - Tree rings: 3 to 4.6 mm apart in good years and 1.5 to 2 mm in bad ones, around a centre 5 mm off the middle, slightly out of round. The pattern is fixed by `GRAIN_SEED`. Every other band between rings is a modifier over the first two layers (0.45 mm). Both carry a knot at the left front (`KNOT_X`, `KNOT_Y`, `KNOT_R`), with the rings parting around it. Its core (`KNOT_CORE`) is a second modifier filled with straight lines along the knot, so the first layer has no tiny loops there to lift off the bed.
 
-## Fit tests
+## Print log
+
+Times are MST, from the printer's job history.
 
 - 2026-12-21, wood PLA, round 81.5 mm inset with a 3 mm lip on a 100 mm ring: about 3.5 mm loose across, the outside a little small, the rim too shallow, and both sharp notch corners lifted. The sizes above come from it.
-- 2026-12-22, wood PLA, the sizes above: a perfect fit on the crock, and the first layer (rings and straight-line knot core) held and came out nearly free of holes.
+- 2026-12-21 22:52, `butter_fit_ring_v3`, wood PLA: Klipper shut down 10 min in. The cause is not recorded.
+- 2026-12-22 (`butter_fit_ring_v4`), wood PLA, the sizes above: a perfect fit on the crock, and the first layer (rings and straight-line knot core) held and came out nearly free of holes.
+- 2026-12-22 00:53, `butter_lid_wood`: cancelled at 06:01 after 5 h of its 5 h 40 min. The reason is not recorded.
+- 2026-12-22 16:36, knob, first slice (`plate_1.gcode`), Cream White on the steel nozzle: knocked off the plate on layer 12 (2 mm up) and printed spaghetti until paused at 16:48. The timelapse shows it in its skirt in frame 12 and pushed out of it in frame 13.
+- 2026-12-22 16:52, knob, the same slice (`butter_knob_cream_white.gcode`): cancelled after 5 min. The cause is not recorded.
+- 2026-12-22 17:12, knob, slow slice (`butter_knob_slow.gcode`, the command under Slice): completed at 18:19 in 60 min. The camera showed it holding through layer 13 and the flange overhang.
+
+Why the first knob slice failed: the knob stands on a 29 mm disc (its top face, printed down) and widens to 34 mm above the bevel, and the auto brim chose no brim. It was sliced with the stock fast `track_pla` profile, which after a three-layer ramp runs inner walls at 250 mm/s (8000 mm/s²), infill at 230 mm/s and travel at 600 mm/s (both 10000 mm/s²). With `reduce_infill_retraction = 1`, half the travels over 2 mm in layers 4 to 13 crossed the part at nozzle height without a lift, and one of them knocked it loose. The steel nozzle added to it: infill ran at the 15 mm³/s cap the whole time, which is a lot for steel with PLA at 215 C, so the lines came out rougher. The slow slice lifts on every travel (275 of 276), travels at 250 mm/s (3000 mm/s²), prints walls at 80 and 120 mm/s and gyroid infill at 150 mm/s (9.8 mm³/s), and adds a 5 mm brim.
 
 ## Rebuild
 
@@ -53,8 +62,11 @@ Layers 1 and 2 are concentric, with gap fill on the top and bottom surfaces for 
 ```bash
 # lid, wood PLA, solid for heft (about 175 g, 5 h 40 min)
 python grain_project.py butter_lid --sparse-infill-density 100% --wall-loops 4
-# knob, Cream White PLA (UJOY3D Hyper PLA+) on the steel nozzle (about 10 g, 30 min)
-../cli_slice/slice.sh track_pla out/stl/butter_knob.stl 0 out/slice/butter_knob --wall-loops 5 --sparse-infill-density 50% --layer-height 0.16 --curr-bed-type "Textured PEI Plate" --textured-plate-temp-initial-layer 65 --textured-plate-temp 60 --nozzle-temperature-initial-layer 220 --nozzle-temperature 215 --filament-max-volumetric-speed 15 --skirt-loops 2
+# knob, Cream White PLA (UJOY3D Hyper PLA+) on the steel nozzle (about 10.5 g, 1 h): slow walls and
+# travel, a lift on every travel and a 5 mm brim, since it stands on a 29 mm disc (see Print log)
+../cli_slice/slice.sh track_pla out/stl/butter_knob.stl 0 out/slice/butter_knob_slow --wall-loops 5 --sparse-infill-density 50% --layer-height 0.16 --curr-bed-type "Textured PEI Plate" --textured-plate-temp-initial-layer 65 --textured-plate-temp 60 --nozzle-temperature-initial-layer 220 --nozzle-temperature 215 --filament-max-volumetric-speed 15 --skirt-loops 2 --reduce-infill-retraction=0 --reduce-crossing-wall=1 --travel-speed 250 --travel-acceleration 3000 --default-acceleration 3000 --outer-wall-acceleration 3000 --inner-wall-acceleration 2000 --top-surface-acceleration 3000 --outer-wall-speed 80 --inner-wall-speed 120 --sparse-infill-speed 150 --internal-solid-infill-speed 150 --sparse-infill-pattern gyroid --brim-type outer_only --brim-width 5
 ```
+
+Yes/no settings take `=` (`--reduce-infill-retraction=0`); a separate `0` is read as a file name. Snap the brim off the knob and scrape the small lip it leaves on the top edge.
 
 Glue the knob in with 5-minute two-part epoxy: the 0.35 mm gap round the peg suits it, and it takes hand washing. Snap the brim ears off the two notch corners and smooth the nubs on the bevel; do not sand the top, since the rings are only the first layer. For a finish, use one sold as food-safe (mineral oil and beeswax, or a cured water-based finish), mask the knob hole first, and try it on a fit ring. Wood PLA is porous, so wash it by hand in cool water and keep butter off it where possible.
