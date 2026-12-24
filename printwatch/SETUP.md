@@ -1,6 +1,6 @@
 # Set up your own print-failure watchers for a Klipper printer
 
-Updated 2026-12-23 23:57 MST
+Updated 2026-12-24 16:01 MST
 
 This guide sets up the two watchers in this folder on your own hardware. It is written so that a
 person can follow it, or an AI agent can carry it out with the printer's owner. Every step ends
@@ -51,11 +51,10 @@ Fill in these values first. The commands below use them as shell variables:
 | `PRINTER_IP` | `192.168.86.229` | printer's address; Moonraker answers on port 7125 |
 | `PRINTER_SSH` | `sovol@192.168.86.229` | login on the printer's own computer |
 | `SERVER_IP` | `192.168.86.87` | the server's address on your network |
-| `REMOTE_IP` | `100.82.83.80` | optional: the server's Tailscale address |
 | `TZ_NAME` | `America/Denver` | time zone for the logs |
 
 ```
-export PRINTER_IP=... PRINTER_SSH=... SERVER_IP=... REMOTE_IP=... TZ_NAME=...
+export PRINTER_IP=... PRINTER_SSH=... SERVER_IP=... TZ_NAME=...
 ```
 
 ## Step 1. Check the printer, camera and server
@@ -116,7 +115,7 @@ mkdir -p ~/printwatch && cp -r ~/3d-print-models/printwatch/telemetry ~/printwat
 cd ~/printwatch/telemetry
 python3 -m unittest discover -s tests
 ```
-**Check:** `Ran 18 tests ... OK`. The tests replay a real calibration failure and one case per
+**Check:** `Ran 26 tests ... OK`. The tests replay a real calibration failure and one case per
 alert, using their own settings (`tests/fixtures/printwatch_test.json`), so they pass before and
 after you edit `printwatch.json`, and they never read your alert keys.
 
@@ -133,6 +132,8 @@ Now edit `printwatch.json`:
 | `mail_from_name` | sender name shown in the alert emails |
 | `notify_env` | `["~/.config/printwatch/notify.env", "~/.config/printwatch/pushover.env"]` |
 | `logdir` | `~/printwatch/telemetry/logs` |
+| `look_file` | `~/.config/printwatch/looks.json` (optional, see below) |
+| `look_url` | the camera page sent with a look ping, for example `http://SERVER_IP:3334/printers/1/control/` |
 
 The other keys are timings in seconds (`interval` 5, `unreach_s` 60, `stall_s` 600,
 `heat_grace_s` 60, `heatup_s` 900, `repeat_s` 1800) and limits on messages (`max_per_hour`,
@@ -144,6 +145,12 @@ python3 printwatch.py --test-message
 ```
 **Check:** `--once` prints the printer's state, file position, temperatures and filament sensor.
 `--test-message` prints `channels: email` (plus `pushover` if set up), and the message arrives.
+
+Optional look points: for a print with a risky spot (a post standing on a tall support, a long
+bridge), list the nozzle height in `~/.config/printwatch/looks.json`, in the format of
+`looks.example.json`. When the nozzle passes it, printwatch sends a loud "look now" with the
+camera link, so you can check the camera before a failure grows. The file is read at every print
+start.
 
 Run it as a service that starts at boot:
 ```
@@ -186,9 +193,20 @@ Tell Obico which addresses it is reached at. It answers any other address with a
 500:
 ```
 docker compose exec web ./manage.py site --add $SERVER_IP:3334
-docker compose exec web ./manage.py site --add $REMOTE_IP:3334      # if you use Tailscale
 docker compose exec web ./manage.py changepassword root@example.com
 ```
+Obico builds every full link (timelapses and snapshots on its pages, links in emails and
+Pushover messages) from the alphabetically first known address. Keep that `SERVER_IP:3334`,
+so every link works on every computer at home. For Tailscale, do not add the Tailscale
+address as a site (a `100.x` address sorts first and takes over the links). Share the
+server's home address over Tailscale instead:
+```
+sudo tailscale set --advertise-routes=$SERVER_IP/32
+```
+and approve the route in the Tailscale admin page (Machines, the server, its Subnets
+section). Phones and laptops on Tailscale then reach `http://SERVER_IP:3334` from anywhere.
+**Check:** with Wi-Fi off and Tailscale on, a phone's browser opens `http://SERVER_IP:3334`.
+
 Then, in a browser:
 1. Go to `http://SERVER_IP:3334` and log in as `root@example.com` with the password you just
    set.
@@ -269,7 +287,7 @@ container starts.
 **Check:** the settings stay saved after reloading the page.
 
 The Obico phone app can use your server too. Log out, tap the wrench at the top left of the
-login screen, enter `http://REMOTE_IP:3334` (or `http://SERVER_IP:3334` at home), and log in.
+login screen, enter `http://SERVER_IP:3334`, and log in.
 
 ## Step 7. Test both
 
@@ -336,8 +354,8 @@ file counts the hidden tokens.
 | Obico page gives a server error 500 | that address isn't a known site: `docker compose exec web ./manage.py site --add <ip:port>` |
 | page doesn't load just after a restart | the web container is still starting; wait about two minutes |
 | no Obico emails | your address isn't listed at `/accounts/email/` |
-| password reset link doesn't work | the link uses the address you asked for the reset through (for example the Tailscale one); open it on a device that reaches that address, or set the password on the server: `docker compose exec web ./manage.py changepassword <email>` (this command needs the address in exactly the case it was saved, unlike the login page) |
-| links in Obico's alert emails don't work | they use the alphabetically first known address (`site --add` list); open them where that address is reachable |
+| password reset link doesn't work | the link uses the first known address (next row); open it on a device that reaches that address, or set the password on the server: `docker compose exec web ./manage.py changepassword <email>` (this command needs the address in exactly the case it was saved, unlike the login page) |
+| links in Obico's alert emails don't work, or a timelapse won't play on one computer | Obico builds every link from the alphabetically first known address (`site --add` list), which that computer can't reach. Make `SERVER_IP:3334` the first (Step 4), then rewrite the stored links with `obico/server/relink_media_host.py` (instructions in the file) and `docker compose restart web tasks` |
 | the phone number won't save | Obico sends texts only through Twilio, which needs `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_FROM_NUMBER` in `.env`; use Pushover or email instead |
 | no camera picture in Obico | the camera stalled (a green or magenta picture is the same thing): restart crowsnest while the printer is idle |
 | printwatch says the printer is not reachable | the printer is off or changed address; the note becomes an alert only during a print |

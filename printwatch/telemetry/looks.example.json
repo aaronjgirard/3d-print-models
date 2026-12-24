@@ -1,0 +1,4 @@
+{
+    "_how"     : "copy to ~/.config/printwatch/looks.json on the server; patterns match the print file's name (case ignored, * and ? as wildcards); z in mm, nozzle height; read fresh at every print start; keys starting with _ are comments",
+    "_loop_l*" : [{"z": 95, "note": "inlet post starts on its support tree"}]
+}

@@ -1,6 +1,6 @@
 # printwatch: two print-failure watchers for the SV06 ACE
 
-Updated 2026-12-23 23:57 MST
+Updated 2026-12-24 16:01 MST
 
 To set up the same watchers for your own Klipper printer, follow [`SETUP.md`](SETUP.md). This
 README describes the setup for my SV06 ACE.
@@ -26,7 +26,9 @@ Two watchers run on agirard-gpu, and nothing new is installed on the printer its
 - the filament sensor reporting no filament
 - the printer dropping off the network for 60 s mid-print
 
-It also sends one line at print start and one at print end. Its test replays the
+It also sends one line at print start and one at print end, and a loud "look now" with a link
+to Obico's camera page when the nozzle passes a height listed for that file in the look file (see
+below), so a risky spot such as a post standing on a tall support can be checked in time. Its test replays the
 2026-12-22 22:43 to 22:47 MST calibration failure and produces the alert
 "print cancelled after 3m34s: Z endstop trigger position calibration failed 5 times in a row".
 
@@ -53,6 +55,13 @@ Sensitivity between 0.8 and 1.2 moves the pause only between layers 341 and 353.
   is idle);
 - see the far side of the part, under-extrusion, or printing in air from a clog.
 
+It missed a real failure on 2026-12-24: on the loop_l print (01:09 to 05:06 MST, Silk Rainbow) the
+inlet post, printed on a tree support 95 mm up, came away and its top printed in air as a tuft of
+strings beside the nozzle. Obico scored all 1351 frames: 3 had a detection, the highest 0.12 (a pause
+needs a smoothed score near 0.8), so it never warned. In the frames the strings are thin and pale,
+high up, partly behind the slide and against a bright white wall. Failures like this, small and up
+at the nozzle on a tall part, are below what this camera shows.
+
 It can also pause a good print by mistake on fine strands (it did on the string tree's first
 needles, 2026-12-05).
 
@@ -76,11 +85,24 @@ journalctl --user -u printwatch -n 50       # crashes and tracebacks
 Each log line reads `2026-12-23 08:36:44 MST  INFO   print completed: ...`, with one file per
 day. `NOTE` lines are logged only, while `INFO` (start and end) and `ALERT` lines are also sent.
 
+**Look points:** `~/.config/printwatch/looks.json` on agirard-gpu lists, per print file pattern,
+the nozzle heights at which to send "look now" (Pushover priority 1, with the camera link
+`look_url`). It is read again at every print start, so adding a point needs no restart, and it is
+kept outside the code folder so a redeploy never overwrites it. `telemetry/looks.example.json`
+shows the format:
+```
+{"loop_l*": [{"z": 95, "note": "inlet post starts on its support tree"}]}
+```
+Patterns match the file name without case (`*` and `?` as wildcards); keys starting with `_` are
+comments. Heights are not counted before the slicer's first layer starts, so the bed probe at the
+start cannot set one off. Added 2026-12-24 after the loop_l miss; a test ping reached email and
+Pushover at 07:18 MST.
+
 Checks, in `~/printwatch/telemetry` (or `telemetry/` here):
 ```
 python3 printwatch.py --once                # read the printer once and print the snapshot
 python3 printwatch.py --test-message        # send one test message on every channel
-python3 -m unittest discover -s tests       # 18 tests, including the 2026-12-22 replay
+python3 -m unittest discover -s tests       # 26 tests, including the 2026-12-22 replay
 python3 printwatch.py --replay tests/fixtures/2026-12-22_calibration_failed.jsonl --dry --logdir /tmp/pw
 ```
 
@@ -94,8 +116,9 @@ lingering is on, so it starts at boot without a login.
 
 ## Obico (self-hosted)
 
-- Web page: http://192.168.86.87:3334 at home, or http://100.82.83.80:3334 from anywhere with
-  Tailscale on. Log in with your email address.
+- Web page and phone app: http://192.168.86.87:3334, at home and, with Tailscale on, from
+  anywhere: agirard-gpu shares that one address over Tailscale (route `192.168.86.87/32`,
+  approved 2026-12-24). Log in with your email address.
 - Server: `~/obico-server` on agirard-gpu, `release` branch. It uses the CPU model and no GPU,
   with limits in `docker-compose.override.yml` (from `obico/server/`): 2 CPUs and 2 GB each for
   `web`, `tasks` and `ml_api`, and 512 MB for `redis`. About 2 GB is in use.
@@ -179,9 +202,18 @@ cd ~/printwatch/agentlog && python3 -m unittest discover -s tests   # 8 tests
 
 ## Notes
 
-- The Obico page answers only to the addresses it knows (`localhost:3334`,
-  `192.168.86.87:3334`, and `100.82.83.80:3334`, added 2026-12-23 22:20 MST). Any other address
-  gives a server error 500. Add one with `docker compose exec web ./manage.py site --add <ip:port>`.
+- The Obico page answers only to the addresses it knows (`192.168.86.87:3334`,
+  `agirard-gpu.tailde5491.ts.net:3334` and `localhost:3334`). Any other address, the Tailscale
+  IP 100.82.83.80 included, gives a server error 500. Add one with
+  `docker compose exec web ./manage.py site --add <ip:port>`, but see the next note first.
+- Obico builds every full link (timelapses and snapshots on its pages, links in emails and
+  Pushover messages) from the alphabetically first known address, and stores the media links
+  with that address in them. Until 2026-12-24 that was `100.82.83.80:3334`, which the Mac
+  doesn't reach (it isn't on Tailscale), so timelapses wouldn't play there. The Tailscale site
+  was renamed to its Tailscale name, which sorts after `192.168.86.87:3334`, and the 25 stored
+  links were rewritten with `obico/server/relink_media_host.py` (instructions in the file; it
+  reports only, until run with `APPLY=1`; then restart `web` and `tasks`). Any address added
+  later must sort after `192.168.86.87:3334`, or it takes over every link.
 - Obico mails only the addresses listed at http://192.168.86.87:3334/accounts/email/.
 - Texts to a phone number need a Twilio account set in `.env`. Without one, the phone number
   field doesn't save.

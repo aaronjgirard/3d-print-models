@@ -17,5 +17,7 @@
     "tz"             : "America/Denver",
     "mail_from_name" : "SV06 print watcher",
     "notify_env"     : ["~/.config/home_upkeep/notify.env", "~/.config/printwatch/pushover.env"],
-    "logdir"         : "~/printwatch/telemetry/logs"
+    "logdir"         : "~/printwatch/telemetry/logs",
+    "look_file"      : "~/.config/printwatch/looks.json",
+    "look_url"       : "http://192.168.86.87:3334/printers/1/control/"
 }
