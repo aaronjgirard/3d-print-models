@@ -1,6 +1,6 @@
 # Set up your own print-failure watchers for a Klipper printer
 
-Updated 2026-12-23 23:45 MST
+Updated 2026-12-23 23:57 MST
 
 This guide sets up the two watchers in this folder on your own hardware. It is written so that a
 person can follow it, or an AI agent can carry it out with the printer's owner. Every step ends
@@ -309,6 +309,26 @@ systemctl --user enable --now timelapse_prune.timer
 deletes nothing. `systemctl --user list-timers timelapse_prune.timer` shows the next run (03:15
 and 15:15 by default, set in `timelapse_prune.timer`).
 
+## Step 9 (optional). Keep a copy of the Obico agent's log
+
+The agent's log stays on the printer, capped in size. `agentlog/agentlog.py` copies its new lines
+to the server every 5 minutes, read-only, with the agent's token hidden. On the server:
+```
+cp -r ~/3d-print-models/printwatch/agentlog ~/printwatch/
+cd ~/printwatch/agentlog
+python3 -m unittest discover -s tests
+```
+Edit `agentlog.json`: `host` (`PRINTER_IP:7125`), `tz`, `archive`, `keep_days`. Then:
+```
+python3 agentlog.py
+ln -s ~/printwatch/agentlog/agentlog.service ~/printwatch/agentlog/agentlog.timer ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now agentlog.timer
+```
+**Check:** the tests print `Ran 8 tests ... OK`. The first run prints `archived N bytes`, the
+size of the agent's log, and a second run prints nothing. `grep -c "<redacted>"` on the archive
+file counts the hidden tokens.
+
 ## Troubleshooting
 
 | symptom | cause and fix |
@@ -322,6 +342,7 @@ and 15:15 by default, set in `timelapse_prune.timer`).
 | no camera picture in Obico | the camera stalled (a green or magenta picture is the same thing): restart crowsnest while the printer is idle |
 | printwatch says the printer is not reachable | the printer is off or changed address; the note becomes an alert only during a print |
 | the agent's log is empty | it logs at `ERROR` by default; see the end of step 5 |
+| a power cut or rotation lost agent log lines | keep a copy on the server (step 9) |
 
 ## Day to day
 
