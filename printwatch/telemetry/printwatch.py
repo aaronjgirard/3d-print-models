@@ -8,11 +8,14 @@ from Moonraker with GET requests only, writes every event to a daily log, and
 sends an alert for a Klipper error or shutdown, a "!!" console line, a job
 ending cancelled or failed, a heater far from target, a file position that
 stops advancing, a filament runout, and the printer dropping off the network
-mid-print, plus one line at print start and print end. It never sends G-code
+mid-print, plus one line at print start and print end. For files listed in
+the look file it also sends a loud "look now" when the nozzle passes a set
+height, so a risky spot can be checked on the camera. It never sends G-code
 and changes nothing on the printer. It cannot see the print itself.
 '''
 import argparse
 import datetime as dt
+import fnmatch
 import json
 import os
 import signal
@@ -90,6 +93,44 @@ def fmt_dur(sec):
     return f'{m}m{s:02d}s' if m else f'{s}s'
 
 
+def looks_for(cfg, filename):
+    '''
+    Look points for one print file. They come from cfg['looks'] when given
+    (tests), else from the json file cfg['look_file'], read fresh at every
+    print start: {"pattern*": [{"z": 95, "note": "..."}], ...}. Patterns match
+    the file's base name without case; keys starting with "_" are comments.
+
+    Args:
+        cfg      (dict): configuration
+        filename (str):  the job's file name
+
+    Returns:
+        tuple: (list of {'z', 'note'} sorted by z, error text or None).
+    '''
+    table = cfg.get('looks')
+    if table is None:
+        path = os.path.expanduser(cfg.get('look_file') or '')
+        if not path:
+            return [], None
+        path = path if os.path.isabs(path) else os.path.join(HERE, path)
+        try:
+            with open(path) as f:
+                table = json.load(f)
+        except FileNotFoundError:
+            return [], None
+        except (OSError, ValueError) as e:
+            return [], f'look file unreadable: {type(e).__name__}: {e}'
+    base = os.path.basename(filename or '').lower()
+    pts  = []
+    try:
+        for pat, lst in table.items():
+            if not pat.startswith('_') and fnmatch.fnmatchcase(base, pat.lower()):
+                pts += [{'z': float(p['z']), 'note': p.get('note', 'check the print')} for p in lst]
+    except (AttributeError, KeyError, TypeError, ValueError) as e:
+        return [], f'look file unreadable: {type(e).__name__}: {e}'
+    return sorted(pts, key=lambda p: p['z']), None
+
+
 class Moonraker:
     '''
     Read-only Moonraker client: every request is an http GET.
@@ -99,7 +140,7 @@ class Moonraker:
         host         = cfg['host']
         self.base    = host if host.startswith('http') else f'http://{host}'
         self.timeout = cfg['timeout']
-        objs         = ['webhooks', 'print_stats', 'virtual_sdcard'] + list(cfg['heaters'])
+        objs         = ['webhooks', 'print_stats', 'virtual_sdcard', 'toolhead'] + list(cfg['heaters'])
         if cfg.get('sensor'):
             objs.append(cfg['sensor'])
         self.query   = '&'.join(urllib.parse.quote(o) for o in objs)
@@ -174,6 +215,7 @@ class Watcher:
         self.fil_al  = False
         self.seen    = {}
         self.errs    = []
+        self.looks   = []
 
     def where(self):
         '''
@@ -195,8 +237,9 @@ class Watcher:
             snap (dict): one snapshot from Moonraker.poll or a recording
 
         Returns:
-            list: (level, text) events, level alert, info or note; a failed
-            job's event carries a third item, the message subject.
+            list: (level, text) events, level alert, look, info or note; a
+            failed job's event and a look event carry a third item, the
+            message subject.
         '''
         t = snap['t']
         if not snap['ok']:
@@ -235,6 +278,7 @@ class Watcher:
             ev += self.heaters(st, t, printing)
             ev += self.stalled(t, printing)
             ev += self.filament(st.get(self.cfg.get('sensor')))
+            ev += self.look(st, printing)
         return ev
 
     def unreachable(self, snap, t):
@@ -299,7 +343,8 @@ class Watcher:
         prev, self.job = self.job, job
         if prev is None:
             if job['status'] == 'in_progress':
-                return [('note', f'watching job {job["job_id"]} in progress: {job["filename"]}')]
+                return ([('note', f'watching job {job["job_id"]} in progress: {job["filename"]}')]
+                        + self.arm_looks(job['filename']))
             return []
         ev  = []
         new = job['job_id'] != prev['job_id']
@@ -308,6 +353,7 @@ class Watcher:
             ev.append(('info', f'print started: {job["filename"]}'
                                + (f' (estimated {fmt_dur(est)})' if est else '')))
             self.reset_job()
+            ev += self.arm_looks(job['filename'])
         if job['status'] != 'in_progress' and (new or prev['status'] == 'in_progress'):
             ev.append(self.end_event(job))
         return ev
@@ -340,7 +386,48 @@ class Watcher:
         Clear the per-print trackers when a new job starts.
         '''
         self.heat, self.pos, self.pos_t, self.stall = {}, None, None, False
-        self.fil_al, self.errs = False, []
+        self.fil_al, self.errs, self.looks = False, [], []
+
+    def arm_looks(self, filename):
+        '''
+        Load the look points for a job that starts or is picked up mid-print.
+
+        Args:
+            filename (str): the job's file name
+
+        Returns:
+            list: (level, text) note events naming the points, or a read error.
+        '''
+        self.looks, err = looks_for(self.cfg, filename)
+        ev = [('note', err)] if err else []
+        if self.looks:
+            ev.append(('note', 'look points: ' + ', '.join(f'z {p["z"]:g} mm ({p["note"]})'
+                                                           for p in self.looks)))
+        return ev
+
+    def look(self, st, printing):
+        '''
+        Send "look now" once for each look point the nozzle has reached.
+        While the slicer's layer count shows the first layer has not started
+        (nozzle clean and bed probe), heights are not counted.
+
+        Args:
+            st       (dict): printer objects from the snapshot
+            printing (bool): print_stats state is printing
+
+        Returns:
+            list: (look, text, subject) events.
+        '''
+        z = ((st.get('toolhead') or {}).get('position') or [None] * 3)[2]
+        if not printing or not self.looks or z is None:
+            return []
+        info = self.ps.get('info') or {}
+        if info.get('total_layer') and (info.get('current_layer') or 0) < 1:
+            return []
+        due        = [p for p in self.looks if z >= p['z']]
+        self.looks = [p for p in self.looks if z < p['z']]
+        return [('look', f'look now: {p["note"]} (nozzle at z {z:.1f} mm, {self.where()})',
+                 f'look now: {p["note"]}') for p in due]
 
     def heaters(self, st, t, printing):
         '''
@@ -482,7 +569,7 @@ class Notifier:
 
         Args:
             t     (float): [s] event time
-            level (str):   alert, info or note
+            level (str):   alert, look, info or note
             text  (str):   event text
         '''
         now  = self.stamp(t)
@@ -495,7 +582,7 @@ class Notifier:
 
     def handle(self, t, events, status_line=''):
         '''
-        Log every event and send one message for the alert and info lines.
+        Log every event and send one message for the alert, look and info lines.
 
         Args:
             t           (float): [s] snapshot time
@@ -512,10 +599,12 @@ class Notifier:
         subj = f'{self.cfg["name"]}: {top[2] if len(top) > 2 else top[1]}'
         subj = subj if len(subj) <= 140 else subj[:137] + '...'
         when = f'{self.stamp(t):%Y-%m-%d %H:%M:%S %Z}'
+        cam  = self.cfg.get('look_url') if any(e[0] == 'look' for e in out) else ''
         body = '\n'.join([when] + [f'{e[0].upper()}: {e[1]}' for e in out]
                          + ([status_line] if status_line else [])
+                         + ([f'camera: {cam}'] if cam else [])
                          + [f'printer: {self.cfg.get("web_url", "")}'])
-        prio = 1 if top[0] == 'alert' else 0
+        prio = 1 if any(e[0] in ('alert', 'look') for e in out) else 0
         self.send(t, subj, body, prio)
 
     def send(self, t, subj, body, prio, tries=0):
@@ -527,7 +616,7 @@ class Notifier:
             t     (float): [s] current time
             subj  (str):   subject or title
             body  (str):   message text
-            prio  (int):   1 for alerts, 0 for info lines
+            prio  (int):   1 for alerts and look points, 0 for info lines
             tries (int):   earlier attempts of this message
         '''
         self.sent = [s for s in self.sent if t - s < 3600]

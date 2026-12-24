@@ -17,5 +17,7 @@
     "tz"             : "America/Denver",
     "mail_from_name" : "SV06 print watcher",
     "notify_env"     : [],
-    "logdir"         : "logs"
+    "logdir"         : "logs",
+    "look_file"      : "",
+    "look_url"       : "http://camera.example/"
 }
