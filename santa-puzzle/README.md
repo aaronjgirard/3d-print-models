@@ -1,6 +1,6 @@
 # Santa maze box
 
-Updated 2026-12-23 14:19 MST
+Updated 2026-12-23 21:51 MST
 
 A Santa that hides rolled money in a maze tube inside his body. It is my own design, made after printing KL Worx's Snowman Maze Box (`../snowman-puzzle/`): the same kind of gift, with different puzzles of about the same difficulty and an easier maze. Nothing is taken from the snowman's files; every part is generated from `config.json` by `santa.py`.
 
@@ -11,7 +11,7 @@ The assembly guide for printing, putting him together and opening him again, wit
 ## Status
 
 - 2026-12-20 12:40 MST: designed, checked (`check.py`, all checks pass) and sliced; nothing printed yet. Print the fit plate first (below) and adjust the clearances before the long plates.
-- Colours are from the spools on hand: UJOY3D Hyper PLA+ Red, Cream White and Black, and Levemaker Matte Almond Yellow for the face, buckle, key and cap (the nearest to skin and gold). Any skin or gold colour will do.
+- Colours are from the spools on hand: UJOY3D Hyper PLA+ Red, Cream White, Black and Grey (the buckle, as silver), and Levemaker Matte Almond Yellow for the face, key and cap (the nearest to skin and gold). Any skin or gold colour will do.
 - 2026-12-20 14:23 MST: MAXIM engraved under the body, as MIHAI is on the snowman: Arial Bold, 11 mm tall (49 mm long), 0.6 mm deep (three layers), mirrored so it reads from below with Santa's back at the top; the bore floor keeps 2.4 mm above the letters (`body.name`, `name_cap`, `name_depth`). Red plate resliced: 4 h 41 min, the swap 44 min in.
 - 2026-12-20 14:28 MST: red plate (`santa_red_4h41m.gcode`) started without the fit plate (the snowman's 11:58 assembly check covers the bore, thread and key clearances; the hat lock is the untried fit, and a hat-only reprint is 39 min). Starts Cream White; PAUSE for Red about 50 min in (near 15:20 MST); expected to finish near 19:15 MST.
 - 2026-12-20 20:31 MST: red plate completed at 19:03 MST (Moonraker history: 4 h 35 min with the pause). Next: white, black, gold, nose (3 h 43 min in all); the hat lock gets tried once the head (white) and gravity pin (black) are printed.
@@ -24,6 +24,7 @@ The assembly guide for printing, putting him together and opening him again, wit
 - 2026-12-23 07:52 MST: the buckle is very loose in the body. Its shaft measures 13.3 (drawn 13.6) and its hole 14.2 across (drawn 14.4), 0.45 per side, and nothing else holds it, so tipped forward it can drop out and the key is not needed. `buckle_test.py` makes a plate of three buckles with shafts of 14.2, 14.3 and 14.4 (1, 2 and 3 dots on the shoulder at the shaft's end; 0.15, 0.1 and 0.05 per side if the shaft again prints 0.3 under): `santa_buckle_test_30m.gcode` (30 min, 8.7 g). Keep the one that slides in snugly, stays in with Santa tipped face down and still pulls out with the key, then set `buckle.shaft_d` to its size.
 - 2026-12-23 07:58 MST: the buckle changes from Almond Yellow to Grey (UJOY3D Hyper PLA+), a silver buckle: in the face's colour it looked wrong. The buckle test is resliced labelled Grey (`--filament Grey --colour '#8a8a8a'`; same toolpaths) and goes on the printer in Grey after the snowman's orange maze tube.
 - 2026-12-23 14:19 MST: buckle test printed in Grey (started 11:51 MST). The 1-dot buckle, shaft 14.2, is the one that fits, and it goes into Santa as printed; the buckle is not reprinted. `buckle.shaft_d` is set to 14.2 so a rebuild makes that buckle; all checks pass and every plate is resliced (gold plate `santa_gold_25m.gcode`, 25 min).
+- 2026-12-23 21:51 MST: the buckle moves off the gold plate onto its own `grey` plate (`santa_grey_17m.gcode`, 17 min, 3.0 g), so a rebuild prints it in Grey; the gold plate is now key, cap and face (`santa_gold_10m.gcode`, 10 min). All checks pass, every plate is resliced, and the renders show the grey buckle.
 
 ## The puzzle
 
@@ -31,7 +32,7 @@ Opening, in order:
 
 1. **Stand Santa on his head.** The hat is on a bayonet (an eighth of a turn), and a loose square pin in the hat drops into a hole in the head when Santa stands up, so the hat does not turn. Upside down, the pin slides back into the hat and the hat comes off.
 2. **The key.** A gold key stands in a slot on top of the head, under the hat; it falls out when the hat comes off.
-3. **The buckle is a lock pin.** The gold buckle's face is flush and has nothing to grip. The key's T-shaped tip goes through the slot in the buckle, turns a quarter turn in a chamber behind it and hooks the face, and the buckle pulls out on a 27 mm pin that held the maze tube.
+3. **The buckle is a lock pin.** The buckle's face is flush and has nothing to grip. The key's T-shaped tip goes through the slot in the buckle, turns a quarter turn in a chamber behind it and hooks the face, and the buckle pulls out on a 27 mm pin that held the maze tube.
 4. **The maze.** Santa's head is glued on the maze tube and is the handle: turn it and pull it up through a blind maze of 11 moves, one of them a push back in.
 5. **The cap.** The same key unscrews the flush cap at the tube's end, and the money tips out.
 
@@ -58,14 +59,15 @@ The maze was picked to match the snowman's on numbers measured from its tube (wa
 
 | plate | parts | filament | time | g |
 |---|---|---|---|---|
-| `fit` | 18 short pieces cut from the real parts | any PLA | 2 h 34 min | 52 |
+| `fit` | 18 short pieces cut from the real parts | any PLA | 2 h 35 min | 52 |
 | `red` | body (coat, MAXIM underneath) and hat | Cream White, then Red from 8.8 mm (PAUSE before layer 44) | 4 h 41 min | 106 |
 | `white` | head with beard and collar, maze tube, pom-pom | Cream White | 2 h 34 min | 46 |
 | `black` | belt, 2 boots, 2 mittens, 3 buttons, 2 eyes, gravity pin | Black | 32 min | 11 |
-| `gold` | buckle, key, cap, face | Almond Yellow | 25 min | 5 |
+| `gold` | key, cap, face | Almond Yellow | 10 min | 2.3 |
+| `grey` | buckle | Grey | 17 min | 3.0 |
 | `nose` | nose | Red | 3 min | 0.3 |
 
-`out/santa_all_plates.3mf` holds all six plates in one OrcaSlicer project (added 2026-12-20 14:06 MST), each plate on the filament slot of its colour (Cream White, Red, Black, Almond Yellow) so the 3D view shows Santa's colours, with the red plate's swap; `build_project.py --all` slices every plate of it and runs the same checks (no tool change commands, no M600). The per-plate projects and the G-code in `out/gcode` are the same prints.
+`out/santa_all_plates.3mf` holds all seven plates in one OrcaSlicer project (added 2026-12-20 14:06 MST), each plate on the filament slot of its colour (Cream White, Red, Black, Almond Yellow, Grey) so the 3D view shows Santa's colours, with the red plate's swap; `build_project.py --all` slices every plate of it and runs the same checks (no tool change commands, no M600). The per-plate projects and the G-code in `out/gcode` are the same prints.
 
 Times are the Klipper planner estimate with margin (`../cli_slice/klipper_time.py`). Settings (the `project` block in `config.json`, over the `track_pla` presets): 0.20 mm layers, 3 walls, 15% gyroid, retract and lift on every travel and 5000 mm/s2 travel acceleration (the snowman body's layer shift), seam at the back (Santa faces the front of the bed), no supports, a 5 mm outer brim on the maze tube, pom-pom, belt and the small parts. OrcaSlicer gives no warning on any plate (`build_project.py` stops on one). The red plate's swap is written into the project (`Metadata/custom_gcode_per_layer.xml`), so Orca's preview shows the white hem and hat band.
 

@@ -86,7 +86,7 @@
     },
 
     "buckle"  : {
-        "_note"      : "the gold buckle is the lock pin: face in a seat between the belt ends, shaft through the body, tip into the tube's pocket. The key's T bar goes through the slot, turns a quarter turn in the chamber and pulls the buckle out",
+        "_note"      : "the buckle is the lock pin: face in a seat between the belt ends, shaft through the body, tip into the tube's pocket. The key's T bar goes through the slot, turns a quarter turn in the chamber and pulls the buckle out",
         "face_w"     : 20.0,
         "face_h"     : 16.0,
         "face_t"     : 3.6,
@@ -337,7 +337,8 @@
         "white"   : {"label": "head with beard and collar, maze tube, pom-pom", "parts": ["head", "tube", "pompom"], "filament": "Cream White", "colour": "#efe6d2", "brim": ["tube", "pompom"]},
         "black"   : {"label": "belt, 2 boots, 2 mittens, 3 buttons, 2 eyes, gravity pin", "parts": ["belt", "boot_l", "boot_r", "mitten_l", "mitten_r", "button1", "button2", "button3", "eye_l", "eye_r", "gravity_pin"],
                      "filament": "Black", "colour": "#1a1a1a", "brim": ["belt", "button1", "button2", "button3", "eye_l", "eye_r", "gravity_pin"]},
-        "gold"    : {"label": "buckle, key, cap, face", "parts": ["buckle", "key", "cap", "face"], "filament": "Almond Yellow", "colour": "#d8b45a", "brim": ["key", "cap", "face"]},
+        "gold"    : {"label": "key, cap, face", "parts": ["key", "cap", "face"], "filament": "Almond Yellow", "colour": "#d8b45a", "brim": ["key", "cap", "face"]},
+        "grey"    : {"label": "buckle", "parts": ["buckle"], "filament": "Grey", "colour": "#8a8a8a", "brim": []},
         "nose"    : {"label": "nose", "parts": ["nose"], "filament": "Red", "colour": "#c8102e", "brim": ["nose"]}
     }
 }

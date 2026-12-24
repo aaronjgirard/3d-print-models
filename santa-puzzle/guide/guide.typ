@@ -43,7 +43,7 @@
     a hidden maze, and Santa's head is the handle that pulls it out.
 
     Before the maze, two locks have to be found: Santa's hat only comes off when he stands on his head, and
-    the gold belt buckle is a lock pin that only the key under the hat can pull out.
+    the belt buckle is a lock pin that only the key under the hat can pull out.
 
     This guide shows how to print the parts, put Santa together, and open him again.
 
@@ -69,7 +69,7 @@ Filament for Santa, by colour (the fit test not included):
   ..d.colours.map(r => (r.filament, r.grams)).flatten())
 
 The red plate starts in Cream White for the white hem of the coat and the white band of the hat, then pauses at
-#d.swap_z mm (layer #d.swap_layer) to change to Red. Any skin colour will do for the face, and any gold or yellow for the buckle, key and cap.
+#d.swap_z mm (layer #d.swap_layer) to change to Red. Any skin colour will do for the face, any gold or yellow for the key and cap, and any grey or silver for the buckle.
 
 #text(fill: red, size: 11.5pt)[Print the fit test first]
 

@@ -868,7 +868,7 @@ def parts(cfg):
     cp = cap(cfg)
     add('cap', cp.translate((0, 0, tz)), cp, '#d8b45a', 'gold')
     bk = buckle(cfg)
-    add('buckle', bk, bk.rotate((90, 0, 0)).translate((0, 0, -(cfg['buckle']['seat_y'] - cfg['buckle']['face_t']))), '#d8b45a', 'gold')
+    add('buckle', bk, bk.rotate((90, 0, 0)).translate((0, 0, -(cfg['buckle']['seat_y'] - cfg['buckle']['face_t']))), '#8a8a8a', 'grey')
     fp = face_plate(cfg)
     add('face', fp.translate((0, 0, hz)), fp.rotate((-90, 0, 0)).translate((0, 0, cfg['head']['face_floor_y'])), '#e8c9a0', 'gold')
     ky = key(cfg)
