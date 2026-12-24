@@ -1,6 +1,6 @@
 # 3D print models
 
-Updated 2026-12-22 00:54 MST
+Updated 2026-12-23 23:48 MST
 
 Models, generator scripts, slicer presets and printer notes from my Sovol SV06 ACE.
 
@@ -32,6 +32,7 @@ I bought a Sovol SV06 ACE (Klipper, 220 x 220 mm bed) that I am learning to use,
 | `VLAD_4in_quarter_thick.3mf` | small name plate |
 | `cli_slice/` | OrcaSlicer command-line presets, plus a Klipper-accurate print-time estimator |
 | `sv06.sh` | run the printer from a terminal through Moonraker (`3dprint`, `3dstatus`, ...) |
+| `printwatch/` | print-failure watchers for the SV06 ACE on a home server: a Moonraker telemetry watcher that alerts by email or Pushover on Klipper errors, failed jobs, heater faults, stalls and runout; a self-hosted Obico that pauses the print when the camera sees spaghetti; a cleanup that deletes timelapses after 3 weeks; and a step-by-step guide to set them up for your own printer (`SETUP.md`) |
 | `Printer_Fix/` | longboard pads, a fix Sovol suggested that helped |
 | `printer_diagnostics/`, `maintenance/` | input shaping, cruise ratio and camera-light fixes, with before and after configs |
 

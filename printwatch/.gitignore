@@ -1,0 +1,4 @@
+telemetry/logs/
+cleanup/logs/
+obico/test/frames_*/
+__pycache__/

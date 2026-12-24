@@ -1,0 +1,7 @@
+[Unit]
+Description=Delete SV06 timelapses older than keep_days (timelapse_prune)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/printwatch/cleanup/timelapse_prune.py

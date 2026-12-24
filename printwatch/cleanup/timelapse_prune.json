@@ -1,0 +1,8 @@
+{
+    "host"      : "PRINTER_IP:7125",
+    "root"      : "timelapse",
+    "keep_days" : 21,
+    "timeout"   : 10,
+    "tz"        : "America/Denver",
+    "logdir"    : "~/printwatch/cleanup/logs"
+}

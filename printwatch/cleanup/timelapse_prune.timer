@@ -1,0 +1,9 @@
+[Unit]
+Description=Run timelapse_prune at 03:15 and 15:15
+
+[Timer]
+OnCalendar=*-*-* 03,15:15:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
