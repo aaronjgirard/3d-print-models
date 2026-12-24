@@ -1,0 +1,11 @@
+[Unit]
+Description=SV06 print telemetry watcher (printwatch)
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/printwatch/telemetry/printwatch.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

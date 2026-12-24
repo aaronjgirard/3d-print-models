@@ -1,0 +1,27 @@
+## Copyright 2026 Aaron Girard
+## SPDX-License-Identifier: Apache-2.0
+##
+## Obico server on agirard-gpu, sized to stay out of the way of other work:
+## the failure-detection model runs on the CPU from Obico's prebuilt onnx
+## image (no GPU, so it never takes memory on the Quadro), every container has
+## a cpu and memory cap, and the model api is reachable only from this host
+## (127.0.0.1:3333) for the frame-scoring test. Copied to ~/obico-server/.
+services:
+  ml_api:
+    build: !reset null
+    image: ghcr.io/thespaghettidetective/obico-ml-api-cpu:release
+    cpus: 2.0
+    mem_limit: 2g
+    ports:
+      - "127.0.0.1:3333:3333"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  web:
+    cpus: 2.0
+    mem_limit: 2g
+  tasks:
+    cpus: 2.0
+    mem_limit: 2g
+  redis:
+    cpus: 1.0
+    mem_limit: 512m

@@ -1,0 +1,21 @@
+{
+    "name"           : "SV06",
+    "host"           : "192.168.86.229:7125",
+    "web_url"        : "http://192.168.86.229/",
+    "interval"       : 5,
+    "timeout"        : 5,
+    "unreach_s"      : 60,
+    "stall_s"        : 600,
+    "heaters"        : {"extruder": 10, "heater_bed": 5},
+    "heat_grace_s"   : 60,
+    "heatup_s"       : 900,
+    "sensor"         : "filament_switch_sensor filament_sensor",
+    "repeat_s"       : 1800,
+    "max_per_hour"   : 20,
+    "retries"        : 10,
+    "retry_s"        : 60,
+    "tz"             : "America/Denver",
+    "mail_from_name" : "SV06 print watcher",
+    "notify_env"     : ["~/.config/home_upkeep/notify.env", "~/.config/printwatch/pushover.env"],
+    "logdir"         : "~/printwatch/telemetry/logs"
+}

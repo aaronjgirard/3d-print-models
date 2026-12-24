@@ -1,0 +1,18 @@
+[server]
+url = http://192.168.86.87:3334
+
+[moonraker]
+host = 127.0.0.1
+port = 7125
+
+[webcam]
+disable_video_streaming = False
+snapshot_url = http://127.0.0.1:8080/?action=snapshot
+stream_url = http://127.0.0.1:8080/?action=stream
+
+[logging]
+path = /home/sovol/printer_data/logs/moonraker-obico.log
+level = ERROR
+
+[tunnel]
+
