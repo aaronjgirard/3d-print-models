@@ -1,6 +1,6 @@
 # printwatch: two print-failure watchers for the SV06 ACE
 
-Updated 2026-12-23 23:45 MST
+Updated 2026-12-23 23:57 MST
 
 To set up the same watchers for your own Klipper printer, follow [`SETUP.md`](SETUP.md). This
 README describes the setup for my SV06 ACE.
@@ -151,6 +151,30 @@ systemctl --user list-timers timelapse_prune.timer     # next run
 python3 ~/printwatch/cleanup/timelapse_prune.py --dry  # list what would go, delete nothing
 python3 ~/printwatch/cleanup/timelapse_prune.py --days 0   # delete every timelapse now
 cd ~/printwatch/cleanup && python3 -m unittest discover -s tests   # 6 tests
+```
+
+## Obico agent log copy
+
+The printer's Obico agent logs at `INFO` to `~/printer_data/logs/moonraker-obico.log` on the
+printer only, where it caps the log at 30 MB and a power cut can lose the last lines.
+`agentlog/agentlog.py` keeps a safe copy on agirard-gpu: a systemd timer runs it every 5 minutes,
+and each run reads only the bytes added since the last one through Moonraker's read-only log root
+(HTTP range requests), hides the printer's Obico token, and appends the complete lines to
+`~/printwatch/agentlog/archive/moonraker-obico_YYYY-MM-DD.log` (named by the day they were
+copied; files older than 365 days are deleted). It follows the agent's own rotation and changes
+nothing on the printer. The agent writes its times in UTC, and right after a boot, until the
+printer's clock syncs, its lines carry a 2023 date.
+
+The first run, 2026-12-23 23:56 MST, copied the agent's whole log, which begins 2026-01-08 (14047 lines, 278 of them dated 2023 from boots before the clock synced),
+into `moonraker-obico_2026-12-23.log`, identical to the printer's apart from the hidden token.
+
+On agirard-gpu:
+```
+systemctl --user list-timers agentlog.timer            # next run
+systemctl --user disable --now agentlog.timer          # stop copying
+systemctl --user enable --now agentlog.timer           # start again
+tail -f ~/printwatch/agentlog/archive/moonraker-obico_$(date +%F).log
+cd ~/printwatch/agentlog && python3 -m unittest discover -s tests   # 8 tests
 ```
 
 ## Notes

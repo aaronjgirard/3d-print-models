@@ -1,0 +1,7 @@
+[Unit]
+Description=Copy new lines of the SV06 Obico agent log to agirard-gpu (agentlog)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/printwatch/agentlog/agentlog.py

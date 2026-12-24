@@ -1,4 +1,5 @@
 telemetry/logs/
 cleanup/logs/
+agentlog/archive/
 obico/test/frames_*/
 __pycache__/

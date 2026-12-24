@@ -1,0 +1,11 @@
+{
+    "host"        : "192.168.86.229:7125",
+    "root"        : "logs",
+    "file"        : "moonraker-obico.log",
+    "archive"     : "~/printwatch/agentlog/archive",
+    "state"       : "~/printwatch/agentlog/archive/.state.json",
+    "keep_days"   : 365,
+    "timeout"     : 30,
+    "tz"          : "America/Denver",
+    "redact_keys" : ["auth_token", "api_key"]
+}
