@@ -90,6 +90,12 @@ mom-planter/slice/filament.json
 ## filament sensor report: the draft message to Sovol stays local
 maintenance/2026-12-02_filament_sensor/sovol_report/email_to_sovol.md
 
+## snowman-puzzle: KL Worx's Snowman Maze Box (MakerWorld, Standard Digital File License) and everything built from it stay local; only the README and the scripts are published
+snowman-puzzle/*.3mf
+snowman-puzzle/plate/
+snowman-puzzle/out/
+snowman-puzzle/slice/
+
 ## santa-puzzle: the mesh cache, the sliced projects (they carry G-code), the slicer's scratch folder and the guide's data file are rebuilt by the scripts
 santa-puzzle/cache/
 santa-puzzle/out/slice/

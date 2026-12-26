@@ -1,0 +1,43 @@
+{
+    "_about": "The snowman's key, a fat plus, and its socket in the four parts it goes into. All lengths in mm. Read by plus_key.py and plate.py.",
+    "key": {
+        "id"      : "30",
+        "wide"    : 19.6,
+        "thick"   : 5.0,
+        "corner"  : 1.5,
+        "fillet"  : 3.0,
+        "chamfer" : 0.6,
+        "exposed" : 12.0,
+        "small"   : 0.1
+    },
+    "clear": {
+        "slide" : 0.3,
+        "glue"  : 0.2,
+        "flare" : 0.5
+    },
+    "cross": {
+        "radius" : 7.5,
+        "extra"  : 0.4
+    },
+    "parts": {
+        "neck_screw"  : {"id": "22", "face": "top",    "depth": 7.0,  "cross_depth": 3.0,  "fit": "slide", "window": false},
+        "small_screw" : {"id": "32", "face": "top",    "depth": 2.2,  "cross_depth": 3.0,  "fit": "slide", "window": true},
+        "head"        : {"id": "34", "face": "top",    "depth": 13.2, "cross_depth": 11.4, "fit": "slide", "window": false},
+        "hat_bottom"  : {"id": "26", "face": "bottom", "depth": 8.9,  "cross_depth": 8.9,  "fit": "glue",  "window": false}
+    },
+    "check": {
+        "walls"      : [1.0, 1.2, 1.5, 1.6, 1.8, 2.0, 2.5, 3.0],
+        "floors"     : [0.8, 1.0, 1.2, 1.5, 2.0, 3.0, 5.0],
+        "min_wall"   : 1.5,
+        "max_radius" : 10.8,
+        "air_step"   : 0.08,
+        "max_play"   : 6.0,
+        "tau"        : 20.0,
+        "segs"       : 96
+    },
+    "stack": {
+        "thread_start" : 95.9,
+        "body_rim"     : 107.2,
+        "small_thick"  : 3.0
+    }
+}
