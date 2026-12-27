@@ -35,7 +35,7 @@ from easy_maze.py (--tube); it stops on any OrcaSlicer warning.
 Writes <out>/<name>_<time>.gcode (time from the Klipper planner) and <out>/<name>.3mf (the
 Orca project, which carries the sliced plate). Nothing is sent to the printer.
 
-Usage: python plate.py [--plate white|body|black|green|red|key|hat|orange|maze] [--small-key] [--text MIHAI] [--support none|designer] [--tube out/snowman_maze_tube_easy1.ply] [--no-slice]
+Usage: python plate.py [--plate white|body|black|green|red|key|hat|orange|maze] [--small-key] [--text NAME] [--support none|designer] [--tube out/snowman_maze_tube_easy1.ply] [--no-slice]
 '''
 import argparse
 import json
@@ -500,7 +500,7 @@ def main():
     parser.add_argument('--presets', default=os.path.join(here, 'slice'),                         help='folder with the preset json files')
     parser.add_argument('--out',     default=os.path.join(here, 'out'),                           help='output folder')
     parser.add_argument('--plate',   default='white', choices=list(plates),                        help='which plate')
-    parser.add_argument('--text',    default='MIHAI',                                             help='engraved on the body bottom, empty for none')
+    parser.add_argument('--text',    default='NAME',                                              help='engraved on the body bottom, empty for none')
     parser.add_argument('--font',    default='/System/Library/Fonts/Supplemental/Arial Bold.ttf', help='ttf of the engraved text')
     parser.add_argument('--cap',     default=11.0, type=float,                                    help='[mm] capital letter height')
     parser.add_argument('--depth',   default=0.65, type=float,                                    help='[mm] engraving depth (3 layers of 0.25, 0.2, 0.2)')
