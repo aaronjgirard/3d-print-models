@@ -1,6 +1,6 @@
 # Set up your own print-failure watchers for a Klipper printer
 
-Updated 2026-12-24 16:01 MST
+Updated 2026-12-26 23:56 MST
 
 This guide sets up the two watchers in this folder on your own hardware. It is written so that a
 person can follow it, or an AI agent can carry it out with the printer's owner. Every step ends
@@ -119,7 +119,11 @@ python3 -m unittest discover -s tests
 alert, using their own settings (`tests/fixtures/printwatch_test.json`), so they pass before and
 after you edit `printwatch.json`, and they never read your alert keys.
 
-Now edit `printwatch.json`:
+Now make your settings file and edit it. `printwatch.json` is git-ignored, so your own addresses
+stay out of the repo:
+```
+cp printwatch.example.json printwatch.json
+```
 
 | key | set it to |
 |---|---|
@@ -316,7 +320,8 @@ mkdir -p ~/printwatch && cp -r ~/3d-print-models/printwatch/cleanup ~/printwatch
 cd ~/printwatch/cleanup
 python3 -m unittest discover -s tests
 ```
-Edit `timelapse_prune.json`: `host` (`PRINTER_IP:7125`), `keep_days`, `tz`, `logdir`. Then:
+Copy `timelapse_prune.example.json` to `timelapse_prune.json` and edit it: `host` (`PRINTER_IP:7125`),
+`keep_days`, `tz`, `logdir`. Then:
 ```
 python3 timelapse_prune.py --dry
 ln -s ~/printwatch/cleanup/timelapse_prune.service ~/printwatch/cleanup/timelapse_prune.timer ~/.config/systemd/user/
@@ -336,7 +341,8 @@ cp -r ~/3d-print-models/printwatch/agentlog ~/printwatch/
 cd ~/printwatch/agentlog
 python3 -m unittest discover -s tests
 ```
-Edit `agentlog.json`: `host` (`PRINTER_IP:7125`), `tz`, `archive`, `keep_days`. Then:
+Copy `agentlog.example.json` to `agentlog.json` and edit it: `host` (`PRINTER_IP:7125`), `tz`,
+`archive`, `keep_days`. Then:
 ```
 python3 agentlog.py
 ln -s ~/printwatch/agentlog/agentlog.service ~/printwatch/agentlog/agentlog.timer ~/.config/systemd/user/

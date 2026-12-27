@@ -1,6 +1,6 @@
 # Point the printer's Obico agent at the self-hosted server
 
-Updated 2026-12-23 23:25 MST
+Updated 2026-12-26 23:56 MST
 
 Run these yourself, on the printer, only while it is idle. Nothing here was run by Claude.
 

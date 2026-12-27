@@ -3,3 +3,7 @@ cleanup/logs/
 agentlog/archive/
 obico/test/frames_*/
 __pycache__/
+## your own settings, each copied from the *.example.json next to it
+telemetry/printwatch.json
+agentlog/agentlog.json
+cleanup/timelapse_prune.json
