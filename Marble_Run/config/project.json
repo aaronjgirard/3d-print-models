@@ -7,7 +7,7 @@
         "tube_src"    : "pieces/tubes"
     },
     "pieces": {
-        "_note"                : "STL name -> folder holding its printable STL, a preview subfolder, its slice presets and the local G-code; pieces of one family share a folder. pieces/ holds the pieces made ready to print, concepts/ the concept pieces (an STL and a preview each). src/project.py piece_dir, prev_dir and stl_path read this; a generated piece not listed here gets a folder of its own name in dirs.pieces. The fit ladder (tests/fit_ladder/) and the Epitrochoid (pieces/epitrochoid/, paths in epi_keel, epi_short, epi_top) have folders too",
+        "_note"                : "STL name -> folder holding its printable STL, a preview subfolder, its slice presets and the local G-code; pieces of one family share a folder. pieces/ holds the pieces made ready to print, concepts/ the concept pieces (an STL and a preview each), marble_formulas/ the formula pieces, built by the scripts of that folder (see its README). src/project.py piece_dir, prev_dir and stl_path read this; a generated piece not listed here gets a folder of its own name in dirs.pieces. The fit ladder (tests/fit_ladder/) and the Epitrochoid (pieces/epitrochoid/, paths in epi_keel, epi_short, epi_top) have folders too",
         "tube_1_v2"            : "pieces/tubes",
         "tube_2_v2"            : "pieces/tubes",
         "tube_3_v2"            : "pieces/tubes",
@@ -33,6 +33,8 @@
         "eight_short_l"        : "pieces/figure_eight",
         "clicky_5_half_l"      : "pieces/clicky_ramp",
         "twopost_1loop_l"      : "pieces/two_post_loop",
+        "marble_butterfly"     : "marble_formulas",
+        "marble_clover"        : "marble_formulas",
         "finish_raised"        : "concepts/race_finish",
         "finish_inset"         : "concepts/race_finish",
         "bucket_kid"           : "concepts/buckets",
@@ -42,7 +44,10 @@
         "merge_opp"            : "concepts/merges",
         "plinko_1out"          : "concepts/peg_trays",
         "plinko_2out"          : "concepts/peg_trays",
-        "cascade"              : "concepts/cascade"
+        "cascade"              : "concepts/cascade",
+        "marble_cardioid"      : "marble_formulas/stl",
+        "marble_fermat"        : "marble_formulas/stl",
+        "marble_galaxy"        : "marble_formulas/stl"
     },
     "tubes": {
         "tube_single.stl" : "tube_1.stl",
@@ -94,7 +99,12 @@
         "loop_tower_l"         : "Loop the loop with an escape lane, long span, inlet post a tower from the bed",
         "eight_l"              : "Wavy figure of eight, long span, two tall",
         "eight_short_l"        : "Wavy figure of eight, long span, second tower one tall",
-        "whirl_l"              : "Whirl: once, twice and once round two towers, long span, two tall"
+        "whirl_l"              : "Whirl: once, twice and once round two towers, long span, two tall",
+        "marble_butterfly"     : "Butterfly, formula piece, inlet at the third level",
+        "marble_clover"        : "Clover, formula piece, two tall",
+        "marble_cardioid"      : "Cardioid, formula concept",
+        "marble_fermat"        : "Fermat spiral, formula concept",
+        "marble_galaxy"        : "Archimedes splitter, formula concept"
     },
     "printed": {
         "_note"                             : "the list behind the Actually printed section of ref/catalog.png (python src/catalog.py), where these pieces are shown first: STL name (looked up in the piece folders and the stl folders) or path from the project root -> day of its last finished print",

@@ -62,6 +62,16 @@ Marble_Run/pieces/epitrochoid/Epitrochoid_keel_v4.stl
 Marble_Run/pieces/epitrochoid/Epitrochoid_keel_v5.stl
 Marble_Run/pieces/epitrochoid/epitrochoid_*_matte.3mf
 
+## Marble_Run formula pieces: the working notes and the chat record stay local; an old copy of the project's scripts, superseded builds, the placed copies of the models in the slice folders (code/slice_prep.py and code/slice_stairs.py rebuild them), the compiled renderer and the picture sheets are not needed or are rebuilt
+Marble_Run/marble_formulas/CLAUDE.md
+Marble_Run/marble_formulas/chat.md
+Marble_Run/marble_formulas/Marble_Run/
+Marble_Run/marble_formulas/stl/marble_butterfly.stl
+Marble_Run/marble_formulas/stl/marble_clover.stl
+Marble_Run/marble_formulas/slice/*/stl/
+Marble_Run/marble_formulas/code/ras.so
+Marble_Run/marble_formulas/pictures/
+
 ## train-connectors: sliced plate project (carries G-code), regenerable slicer inputs and the flattened stock Orca profiles (slice/fetch_profiles.py, slice/make_presets.py, slice/plate.py rebuild them)
 train-connectors/out/package/black_pla_plate.3mf
 train-connectors/slice/plate/

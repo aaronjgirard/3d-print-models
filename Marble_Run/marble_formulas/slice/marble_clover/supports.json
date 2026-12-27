@@ -1,0 +1,33 @@
+{
+    "_note": "code/slice_prep.py: marble_clover turned 45.0 deg, centred on the bed; blockers over both posts from the bed, ridge enforcer as on whirl_l; presets from slice/presets, process changes []",
+    "posts": [
+        {
+            "xy": [
+                184.53,
+                166.145
+            ],
+            "z": [
+                0.0,
+                105.9
+            ]
+        },
+        {
+            "xy": [
+                53.857,
+                35.471
+            ],
+            "z": [
+                0.0,
+                58.6
+            ]
+        }
+    ],
+    "r": 17.8,
+    "ridge": {
+        "creep": 0.6,
+        "grow": 0.8,
+        "post_r": 19.0,
+        "min_area": 0.1
+    },
+    "license": "Apache-2.0"
+}
