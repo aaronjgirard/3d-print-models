@@ -30,7 +30,7 @@
         "pin_ang"    : 90.0,
         "pin_w"      : 3.2,
         "pin_tip_r"  : 11.6,
-        "name"       : "MAXIM",
+        "name"       : "NAME",
         "name_font"  : "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
         "name_cap"   : 11.0,
         "name_depth" : 0.6
