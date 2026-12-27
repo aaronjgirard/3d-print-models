@@ -26,7 +26,7 @@ First tower axis at (0, 0), second at (span, 0), z = 0 at the bottom of both.
 
 Usage:
     python src/eight.py [--name eight_l] [--out DIR] [--png] [--short] [--test]
-    python src/eight.py --short --name eight_short_l --test    # also eight_short_l/test/eight_short_l_entry.stl, the entry alone for a test print
+    python src/eight.py --short --name eight_short_l --test    # also pieces/figure_eight/test/eight_short_l_entry.stl, the entry alone for a test print
 '''
 import argparse
 import copy

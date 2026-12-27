@@ -5,7 +5,7 @@ sloped away from the post, slot open from floor to shoulder, bore-wide at the po
 larger bottom curve at the far end, rounded rim with inward lip, flared base.
 
 Usage:
-    python src/bucket_v2.py [--out bucket_side2] [--prev bucket_side2/preview] [--post_h 47.3] [--w 145.4] [--tilt 6] [--r_end 45] [--fil_rise 25]
+    python src/bucket_v2.py [--out pieces/bucket] [--prev pieces/bucket/preview] [--post_h 47.3] [--w 145.4] [--tilt 6] [--r_end 45] [--fil_rise 25]
 """
 import argparse, os, sys, numpy as np, trimesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

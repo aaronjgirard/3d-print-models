@@ -1,8 +1,8 @@
 {
-    "_note": "spacers_x2 plate, two each of spacer_s, spacer_m, spacer_l and spacer_xl, in Hyper PLA+ blue. Same as tubes/slice/dual_plug_x2 under another name (base: the config block of tubes/tubes_2x3_4x2_matte_PLA_0.20mm_4h50m.gcode, whose plugs and sockets fit the set, via cli_slice/presets_from_gcode.py; Hyper PLA+ blue filament values): no supports (nothing on a spacer starts in the air), an outer brim, 5 mm, no gap, as on the tube plates that printed (the two rings get none, per object, in the plate), 3 walls, 1 mm travel lift",
+    "_note": "dual_plug_x2 plate, two dual_plug, in Hyper PLA+ blue. Same as pieces/plinko/slice/plinko_out_ext (base: the settings of the tube plate, whose plugs and sockets fit the set; Hyper PLA+ blue filament values): no supports (nothing on the piece starts in the air, and nothing above the first 0.44 mm is flatter than 45 deg), an outer brim, 5 mm, no gap, as on the tube plates, 3 walls, 1 mm travel lift",
     "process": {
-        "name"              : "0.20mm Spacers @Sovol SV06 ACE",
-        "print_settings_id" : "0.20mm Spacers @Sovol SV06 ACE",
+        "name"              : "0.20mm Dual plug @Sovol SV06 ACE",
+        "print_settings_id" : "0.20mm Dual plug @Sovol SV06 ACE",
         "wall_loops"        : "3",
         "enable_support"    : "0",
         "brim_type"         : "outer_only",

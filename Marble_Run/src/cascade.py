@@ -10,7 +10,7 @@ post needs support. Both windows are open to the top: from their widest point
 the sides run straight up through the shoulder and the plug, which is a C ring.
 
 Usage:
-    python src/cascade.py [--span 183.8] [--out cascade_l] [--prev cascade_l/preview] [--name cascade_l]
+    python src/cascade.py [--span 183.8] [--out pieces/cascade] [--prev pieces/cascade/preview] [--name cascade_l]
 '''
 import argparse
 import os

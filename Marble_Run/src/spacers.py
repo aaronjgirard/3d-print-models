@@ -163,7 +163,7 @@ def main():
     ap  = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--sizes', nargs='+', default=list(par['sizes']))          # size keys to build
     ap.add_argument('--out'  , default=None)                                   # printable STLs, default the piece folder in the config
-    ap.add_argument('--png'  , default=None)                                   # picture, e.g. tubes/preview/spacers.png
+    ap.add_argument('--png'  , default=None)                                   # picture, e.g. pieces/tubes/preview/spacers.png
     a = ap.parse_args()
     parts = []
     for key in a.sizes:

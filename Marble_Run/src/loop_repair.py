@@ -225,8 +225,8 @@ def main():
     cfg  = load_cfg()
     name = cfg['loop_repair']['name']
     ap   = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--loop', default=None)                                   # the loop's STL, default loop_l/loop_l.stl
-    ap.add_argument('--out' , default=None)                                   # default loop_l/repair
+    ap.add_argument('--loop', default=None)                                   # the loop's STL, default pieces/loop/loop_l.stl
+    ap.add_argument('--out' , default=None)                                   # default pieces/loop/repair
     ap.add_argument('--png' , action='store_true')                            # picture in the loop's preview folder
     a    = ap.parse_args()
     loop = to_manifold(trimesh.load(a.loop or stl_path('loop_l', cfg)))

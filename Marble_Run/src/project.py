@@ -47,7 +47,8 @@ def out_dirs(cfg=None):
 def piece_rel(name, cfg=None):
     '''
     Folder of a piece relative to the project root: the folder listed for it
-    under "pieces" in the config, else a folder of its own name.
+    under "pieces" in the config, else a folder of its own name in the pieces
+    folder ("pieces" under "dirs").
 
     Args:
         name (str): piece (STL) name
@@ -58,13 +59,14 @@ def piece_rel(name, cfg=None):
     '''
     cfg = cfg or load_cfg()
     own = None if name.startswith('_') else cfg.get('pieces', {}).get(name)
-    return own or name
+    return own or os.path.join(cfg.get('dirs', {}).get('pieces', ''), name)
 
 
 def piece_dir(name, cfg=None):
     '''
     Folder a piece's printable STL goes to, created if missing: the folder
-    listed for it under "pieces" in the config, else a folder of its own name.
+    listed for it under "pieces" in the config, else a folder of its own name
+    in the pieces folder.
 
     Args:
         name (str): piece (STL) name

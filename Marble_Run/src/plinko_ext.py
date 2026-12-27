@@ -19,7 +19,7 @@ windows are open to the top, so nothing starts in the air and the piece prints
 without support.
 
 Usage:
-    python src/plinko_ext.py [--out plinko] [--prev plinko/preview] [--name plinko_out_ext]
+    python src/plinko_ext.py [--out pieces/plinko] [--prev pieces/plinko/preview] [--name plinko_out_ext]
         [--reach MM] [--png FILE]
 '''
 import argparse

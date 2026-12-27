@@ -9,7 +9,7 @@ nothing to hold. Both go into the piece's Orca project with its placed STL, and 
 project is sliced.
 
 Run after src/plate.py has placed the piece:
-    python src/post_supports.py --dir liss_pretzel_l/slice --name liss_pretzel_l
+    python src/post_supports.py --dir pieces/pretzel/slice --name liss_pretzel_l
 
 Reads <dir>/supports.json and the presets in <dir> ("more" there lists further blockers or
 enforcers already in <dir>/stl, made by the piece's own script); writes <dir>/stl/block_post_<i>.stl,

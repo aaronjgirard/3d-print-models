@@ -273,7 +273,7 @@ def main():
     ap.add_argument('--tubes', type=int, default=par['tubes'])                 # pitches the finished tube stands
     ap.add_argument('--name' , default='dual_plug')
     ap.add_argument('--out'  , default=None)                                   # printable STL, default the piece folder in the config
-    ap.add_argument('--png'  , default=None)                                   # picture, e.g. tubes/preview/dual_plug.png
+    ap.add_argument('--png'  , default=None)                                   # picture, e.g. pieces/tubes/preview/dual_plug.png
     ap.add_argument('--joint', default=None)                                   # picture of the joint on the glued tube
     a = ap.parse_args()
     par.update(have=a.have, tubes=a.tubes, pitch=cfg['tube_pitch'])

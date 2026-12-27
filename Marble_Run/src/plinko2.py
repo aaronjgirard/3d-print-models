@@ -18,7 +18,7 @@ Every window is open to the top through the shoulder and a C plug, its top
 corners rounded.
 
 Usage:
-    python src/plinko2.py [--out plinko] [--prev plinko/preview] [--name plinko_2out_v2]
+    python src/plinko2.py [--out pieces/plinko] [--prev pieces/plinko/preview] [--name plinko_2out_v2]
         [--levels N] [--png FILE] [--check]
 '''
 import argparse

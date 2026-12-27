@@ -21,7 +21,7 @@ Inlet post axis at (0, 0), outlet post axis at (span, 0), z = 0 at the bottom of
 Usage:
     python src/loop.py [--name loop_l] [--out DIR] [--png]
     python src/loop.py --block loop_l      # after src/plate.py: the support blocker for the top of the loop
-    python src/loop.py --test              # also loop_l/test/loop_l_bottom.stl, the bottom of the loop for a test print
+    python src/loop.py --test              # also pieces/loop/test/loop_l_bottom.stl, the bottom of the loop for a test print
 '''
 import argparse
 import os
