@@ -1,12 +1,12 @@
 # ʻOumuamua
 
-Updated 2026-12-15 20:06 MST
+Updated 2026-12-26 22:40 MST
 
 ʻOumuamua, the first interstellar object seen passing through the Solar System, at 1:2000, made from ESO's artist's 3D model, with a name and scale plaque and a display stand. ESO gives its length as about 400 m, so the rock is 200 mm long (40 x 34 mm across). The OrcaSlicer project `oumuamua.3mf` has three plates:
 
-1. **Rock**: prints lying on its back (the side that faces away from the viewer on the stand goes on the bed, 40 mm tall), turned 45 degrees to fit the bed (143 x 149 mm footprint), on organic tree supports (set on this object only). That way the underside that sits in the stand cups and the top both print as walls: only 6% of the cup contact area lands on supports and 9% in the 30 to 50 degree droop range, against 47% and 31% printed bottom down, while the top and front stay at 3% and 7%. Printed upside down the cups would be perfect but 32% of the top and front would sit on supports.
+1. **Rock**: prints lying on its back (the side that faces away from the viewer on the stand goes on the bed, 40 mm tall), turned 45 degrees to fit the bed (143 x 149 mm footprint), on organic tree supports (set on this object only). That way the underside that rests in the stand cups and the top both print as walls: only 6% of the cup contact area is on supports and 9% in the 30 to 50 degree droop range, against 47% and 31% printed bottom down, while the top and front stay at 3% and 7%. Printed upside down the cups would be perfect but 32% of the top and front would be on supports.
 2. **Plaque**: 64 x 32 mm (2.5 x 1.25 in) with raised "ʻOumuamua" and "1:2000" (Gill Sans SemiBold, face 4 of the macOS `GillSans.ttc`; that face has no ʻokina, U+02BB, so `glyph_sub` in `plaque.json` draws it with the face's left single quote, U+2018, the same turned comma. `glyph_face` can instead take single glyphs from another face of the collection). The project pauses after layer 12 and before layer 13 (Z 2.65 mm, the first layer above the plate face) prints, so the text and border print in the swapped filament.
-3. **Stand** (white PLA): a 200 x 48 mm base, as long as the rock and 4 mm wider each side, with two posts 110 mm apart whose tops are cups cast from the rock's underside, 0.3 mm clearance, and only as high as the rock can lift straight out of. The rock sits 32 mm above the base. Between the posts, under the rock, a 3 mm deep slot holds the plaque at 60 degrees with a small prop behind it; the plaque top clears the rock by 5.7 mm. Turned 45 degrees on its plate.
+3. **Stand** (white PLA): a 200 x 48 mm base, as long as the rock and 4 mm wider each side, with two posts 110 mm apart whose tops are cups cast from the rock's underside, 0.3 mm clearance, and only as high as the rock can lift straight out of. The rock rests 32 mm above the base. Between the posts, under the rock, a 3 mm deep slot holds the plaque at 60 degrees with a small prop behind it; the plaque top clears the rock by 5.7 mm. Turned 45 degrees on its plate.
 
 | file | what |
 |---|---|
@@ -28,7 +28,7 @@ conda run -n 3d-print-models python make_stand.py                 # after make_s
 conda run -n 3d-print-models python -I build_project.py
 ../cli_slice/slice.sh relief oumuamua.3mf 1 out                    # plates 1, 2, 3
 ```
-Sliced 2026-11-23 (Klipper estimates with margin):
+The slice (Klipper estimates with margin):
 
 | plate | layers | filament | time |
 |---|---|---|---|
@@ -38,14 +38,7 @@ Sliced 2026-11-23 (Klipper estimates with margin):
 
 At the plaque pause, swap the filament, then `RESUME`.
 
-## Printed
-All three parts printed by 2026-12-15, from the G-code sliced 2026-11-23 (sliced again from the project on 2026-12-15, the printing commands were unchanged):
-
-| part | colour | result |
-|---|---|---|
-| rock | grey PLA | printed; the organic trees (support threshold 30 degrees) felt like far more than needed. For a reprint, try a lower threshold: on the marble run pretzel, 25 instead of 30 left one tree in place of a row of them |
-| plaque | black, letters and border white | swapped at the layer 13 pause |
-| stand | black PLA (not the white planned above) | printed |
+The rock's organic trees use a support threshold of 30 degrees (`support_threshold_angle` in `project.json`), which gives far more trees than the rock needs. A lower threshold thins them out: on another model, 25 instead of 30 left one tree in place of a row of them.
 
 ## Source and license
 Model: ESO/M. Kornmesser, ʻOumuamua (3D model), European Southern Observatory, https://www.eso.org/public/products/models3d/oumuamua/ (downloaded 2026-11-23). Put into `raw/`: the OBJ and Cinema 4D zips and the TIFF render from that page.

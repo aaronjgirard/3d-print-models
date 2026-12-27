@@ -1,29 +1,25 @@
-# Train coupler (swivel and hinged hook arm)
+# Train coupler, two-part snap-in version (swivel and hinged hook arm)
 
-Updated 2026-11-24 14:55 MST
+Updated 2026-12-26 22:38 MST
 
 Replacement for the red hook that couples the battery Christmas-train cars. Every car has a black tab with
-a 4.5 mm hole at its front and a black loop at its back; the hook snaps into the tab hole and reaches
-into the loop of the car ahead (the tender's hook goes into the locomotive's loop). The original broke twice
-at the corner above its drop leg. This version is two printed parts per coupler plus a short piece of
-1.75 mm filament as the hinge pin, and it couples to the original loops, so it works with every car.
-Everything is generated in `coupler.py`.
+a hole at its front (taken here as 4.5 mm round) and a black loop at its back; the hook snaps into the tab
+hole and reaches into the loop of the car ahead (the tender's hook goes into the locomotive's loop). The
+original breaks at the corner above its drop leg. This coupler is two printed parts plus a short piece of
+1.75 mm filament as the hinge pin; it snaps into the tab hole from below and couples to the cars' original
+loops. Everything is generated in `coupler.py`. The three-part coupler with a kingpin is in the parent
+folder; its README describes it.
 
-## Brief and status
-
-- Aaron's brief (Nov 23 2026): a better hook and clamp, like a real train connector, that gets stronger as
-  it is pulled and has a little joint; PETG or ABS; two of them. All cars are the same.
-- Status (Nov 24 2026): designed and checked in code; nothing printed. Measurement 9 (spacing) not taken.
-- Next: print one set and fit it to a car (see Fit test), then take measurement 9 and set `X_I`.
+Known limit: the tab hole is 4.7 x 5.3 with rounded ends, not 4.5 round, so the snap peg (4.1 x 2.5 as
+printed) is loose in it and does not hold; and the 7.6 mm arm does not go into the engine's 6.2 mm wide
+loop opening, and only just into the cars' 10 mm one.
 
 ## Where things are
 
-- Local folder `~/3d-print-models/train-connectors`: this README, the four scripts, print files in
-  `out/package`, renders in `out/renders`, source photos in `photos/`.
-- The claude.ai "3D printing" project holds the README and scripts under `train-coupler/` (text only, no
-  print files or photos). When one copy changes, update the other.
-- The printed track is in `train-track/` in the project (`~/3d-print-models/train-rails` locally). Its
-  curves are 380 mm radius at the centerline, rail tops 7.0 above the table, ties 2.2, joint blocks 3.0.
+- This folder: this README and the four scripts. `export.py` writes the print files to `out/package` and
+  `render.py` the renders to `out/renders`; the source photos are in `../photos/`.
+- The printed track is in `../../train-rails`. Its curves are 412.3 mm radius at the centerline, rail tops
+  7.0 above the table, ties 2.2, joint blocks 3.0.
 
 ## Conventions
 
@@ -41,20 +37,20 @@ profiles extruded across y and print on their side.
   so when the train pulls, the loop's end bar is drawn into the throat and clamped between the arm's
   underside and the raked face. The clamp force is about 0.6 times the pull, so it grips harder the harder
   the train pulls.
-- The hinge sits level with the pull (0.5 mm above the contact), so pulling puts almost no vertical force
+- The hinge is level with the pull (0.5 mm above the contact), so pulling puts almost no vertical force
   on either car (about 0.01 times the pull). The arm rides up and down with the loop, which keeps the clamp
   seated over track joints and uneven floors; uncoupled, it rests on a stop 15 degrees down.
 - **Couple**: lift the arm, set the leg into the opening, let go, then pull the cars apart a little.
   **Uncouple**: push the cars about 2 mm together and lift the arm about 25 degrees.
-- Why the original broke: a rod about 2.7 mm thick that rises about 13 mm and drops about 18 mm, so every pull bent
-  the corner above the leg. The new arm is 7.6 x 3.5 mm in section, the pull runs nearly straight through
-  it, and both parts print on their side, so no layer line crosses a bend.
+- Why the original breaks: a rod about 2.7 mm thick that rises about 13 mm and drops about 18 mm, so every
+  pull bends the corner above the leg. The arm is 7.6 x 3.5 mm in section, the pull runs nearly straight
+  through it, and both parts print on their side, so no layer line crosses a bend.
 
-## Measured on the cars (Nov 23 2026, cars on the track)
+## Measured on the cars (cars on the track)
 
 | Feature | mm |
 |---|---|
-| Tab: hole diameter, thickness at the hole | 4.5, 1.5 |
+| Tab: hole (taken as round), thickness at the hole | 4.5, 1.5 |
 | Tab: width, reach past the hole center | 16, 6 |
 | Tab: top above the table | 27.0 |
 | Loop: opening along the track x across | 7.5 x 10 |
@@ -62,15 +58,15 @@ profiles extruded across y and print on their side.
 | Loop: top above the table | 27.5 |
 | Loop: sticks out from the car's end wall | 12 |
 
-## Measurement 9 (spacing), not taken yet
+## Measurement 9 (spacing)
 
 `X_I` is the distance from the tab hole center to the loop's end-bar inner edge when the train pulls. It
-sets only the gap between cars. Until measured it is 22.0, from the glued original (its leg sits 22 to 24 mm
+sets only the gap between cars. It is 22.0, read off the original hook on a car (its leg is 22 to 24 mm
 past the hole in photos 06 and 07).
 
-To measure: hooks off, both cars on a curve, pushed together until something touches; distance from the
+To measure it: hooks off, both cars on a curve, pushed together until something touches; distance from the
 tab hole center to the center of the loop's opening (call it d9; a ruler is fine). Then set `X_I = d9 + 2`.
-Pulling, the opening's center sits at `X_I + 3.75`; pushed fully together the leg travels 3.65 mm and brings
+Pulling, the opening's center is at `X_I + 3.75`; pushed fully together the leg travels 3.65 mm and brings
 it to `X_I + 0.1`, so `d9 + 2` keeps about 2 mm before anything touches on a curve even when pushed, and
 about 5.7 mm when pulling. Then re-run `check.py`, `export.py` and `render.py`.
 
@@ -87,9 +83,9 @@ about 5.7 mm when pulling. Then re-run `check.py`, `export.py` and `render.py`.
 Red rod about 2.7 mm thick. A plate under the tab carries a split snap peg up through the hole, with barbs
 front and back about 5.8 mm across and 3.5 mm above the tab. About 11 mm past the hole a riser climbs about
 13 mm, a top bar runs about 12 mm, and a drop leg falls about 18 mm to a hook about 3.7 mm long pointing back
-toward its own car. Its leg sat 22 to 24 mm past the hole (photo 06 gives 21.8, photo 07 gives 24.3). The top
-bar cleared the loop by about 6 mm and the hook hung about 5 mm under it, so it was a loose catch rather than
-a clamp. It broke at the corner between the top bar and the drop leg, twice. All of this is read off photos,
+toward its own car. Its leg is 22 to 24 mm past the hole (photo 06 gives 21.8, photo 07 gives 24.3). The top
+bar clears the loop by about 6 mm and the hook hangs about 5 mm under it, so it is a loose catch rather than
+a clamp. It breaks at the corner between the top bar and the drop leg. All of this is read off photos,
 about 10 % either way.
 
 ## Printed values and clearances
@@ -98,6 +94,7 @@ about 10 % either way.
 |---|---|
 | Swivel thickness | 2.4 (the peg is a 4.2 circle cut to this, so the barbs stand out about evenly all round the hole) |
 | Peg, barbs | 4.2 in the 4.5 hole; barbs 5.1 across, 0.30 over the hole edge on the centerline and 0.35 at the corners |
+| Peg as printed (on its side, in PETG) | 4.1 x 2.5 against the modelled 4.2 x 2.4 |
 | Play at the tab | 0.15 above and below; plate top 25.35, barb undersides 27.15 |
 | Snap | front prong is part of the plate and takes the pull; the back prong is a 7.7 mm finger that bends 0.69 mm (about 3.6 % strain) to let both barbs through |
 | Pin holes | arm 2.3 (grips the filament once it prints a little small), swivel knuckle 2.6 (turns freely) |
@@ -113,18 +110,18 @@ about 10 % either way.
   slot is the swivel's profile swept from `SWEEP_DOWN` (-10.5 degrees) to `PHI_UP` (40) plus `SWEEP_CLR`
   (0.3); that clearance adds about 4.5 degrees, which puts the stop at -15. Changing any of these, or the
   hinge, moves the stop: re-run `check.py` and retune `SWEEP_DOWN`.
-- `KZ` (26.5) sits 0.5 above the bar's bottom inner corner (`LOOP_TOP - LOOP_T` = 26.0), which is what makes
+- `KZ` (26.5) is 0.5 above the bar's bottom inner corner (`LOOP_TOP - LOOP_T` = 26.0), which is what makes
   pulling put almost no vertical force on either car; `check.py` prints that force. If `LOOP_TOP` changes,
   move `KZ` with it.
-- The arm's underside sits at `LOOP_TOP`; the swivel's plate top and barb undersides follow `TAB_TOP`, `TAB_T`
+- The arm's underside is at `LOOP_TOP`; the swivel's plate top and barb undersides follow `TAB_TOP`, `TAB_T`
   and `CLR`.
 - The pin holes are oversized on purpose (`ARM_HOLE` 1.15 and `K_HOLE` 1.3 are radii, so 2.3 and 2.6
-  holes): Aaron's printer prints small holes under size (his marble-run fit test came out 0.3 to 0.6 mm
+  holes): the printer (a Sovol SV06 ACE) prints small holes under size (a fit test came out 0.3 to 0.6 mm
   small on bores with X-Y hole compensation 0.1). Keep hole compensation at 0.1 with these sizes.
 - The barbs (`BARB_R` 2.55) allow for outer edges printing up to 0.15 mm small per side with contour
   compensation 0. Larger barbs bend the back finger further; `check.py` prints the strain (keep it under 4 %).
 
-## Checks (`check.py`, Nov 24 2026, in code; nothing printed yet)
+## Checks (`check.py`, about 2.5 minutes)
 
 - Both parts are single closed solids.
 - Swivel clears the tab turned up to 25 degrees; arm clears the swivel over its whole travel and meets
@@ -139,10 +136,9 @@ about 10 % either way.
 
 ## Print
 
-**Filament: PETG**, solid color (any of the PETG on hand). It bends instead of cracking, which the snap
-finger needs (0.7 mm to go in) and the hook wants under a yank. ABS would also do it but warps and splits on
-the open printer; both cost about $20/kg, and two sets weigh about 2 g, so cost does not decide it.
-**Nozzle**: 0.4 mm brass.
+**Filament: PETG**, solid color. It bends instead of cracking, which the snap finger needs (0.7 mm to go
+in) and the hook wants under a yank. ABS would also do it but warps and splits on an open printer; both
+cost about $20/kg, and two sets weigh about 2 g, so cost does not decide it. **Nozzle**: 0.4 mm brass.
 
 Printer `Sovol SV06 ACE 0.4 nozzle`. Filament `Generic PETG @Sovol SV06 ACE`, then (stock in parentheses):
 
@@ -165,11 +161,12 @@ Process `0.20mm Standard @Sovol SV06 ACE` (or the saved standard preset), then:
 
 No supports, no brim. Wipe the nozzle tip before printing (it is the bed probe). PETG grabs smooth PEI, so
 use glue stick on the smooth side, or the textured side, and let the bed cool before taking the parts off.
-These values are starting points, untested on this printer.
+These values are starting points. The arm's upper cheek bridges about 5 mm over the slot, and the hinge
+hole on that side can fill with PETG strings: cut them out before fitting the pin.
 
-Files (`out/package`), in print orientation on their side: `coupler_plate_2_sets.3mf` (two arms and two
-swivels, centered on the bed), `coupler_arm.3mf`, `coupler_swivel.3mf`, and STLs of the same in `stl/`.
-About 2 g of PETG for both sets.
+Files (`out/package`, written by `export.py`), in print orientation on their side:
+`coupler_plate_2_sets.3mf` (two arms and two swivels, centered on the bed), `coupler_arm.3mf`,
+`coupler_swivel.3mf`, and STLs of the same in `stl/`. About 2 g of PETG for both sets.
 
 ## Assembly
 
@@ -211,7 +208,7 @@ python3 render.py     # previews and side sections in out/renders
   across the track (the peg is revolved and cut to the swivel's thickness), the arm's slot made by sweeping
   the swivel's profile over the arm's travel, and stand-ins of the tab and loop.
 - `check.py`, `export.py`, `render.py`.
-- `photos/` (Aaron's, Nov 23 2026; local folder only):
+- `../photos/`: the source photos, numbered as the text cites them.
   - `01_loco_tender_broken_hook.jpg`: locomotive's loop and tender's tab, broken hook on the counter
   - `02_broken_hook_flat.jpg`, `03_broken_hook_angle.jpg`: the broken hook, its drop leg missing
   - `04_glued_hook_top.jpg`: the glued hook on a car, from above
@@ -220,10 +217,3 @@ python3 render.py     # previews and side sections in out/renders
     the camera is a little in front, so lengths along the track read short)
   - `07_glued_hook_side_caliper.jpg`: side view, caliper held behind the hook (about 25.1 px/mm on its
     scale; the scale is farther away, so lengths read long)
-
-## Not yet done
-
-- Nothing printed. Print one set and fit it first.
-- Measurement 9 (spacing) not taken; `X_I` comes from photos 06 and 07 of the glued original.
-- The loop's end bar width, the tab's ridges and the half-round ends come from photos.
-- The arm's upper cheek bridges about 5 mm over the slot; untested on this printer.

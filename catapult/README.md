@@ -1,27 +1,13 @@
 # Candy cane catapult
 
-Updated 2026-12-15 10:21 MST
+Updated 2026-12-26 22:40 MST
 
-A rolling catapult for Vlad that throws mini candy canes, after the cart-catapult in his Christmas
-book: a box cart on four wheels, two towers, and a throwing arm with an oval spoon. A rubber band on
-the arm's tail powers it. Everything is generated from `config.json` by `catapult.py`.
+A rolling catapult that throws mini candy canes (about 65 mm, 5 g), after the cart catapult in a
+Christmas book: a box cart on four wheels, two towers, and a throwing arm with an oval spoon. A rubber
+band on the arm's tail powers it. Everything is generated from `config.json` by `catapult.py`.
 
 ![cocked, with a mini candy cane in the spoon](out/renders/cocked_three_quarter.png)
 ![the name side](out/renders/cocked_name_side.png)
-
-## Status
-
-- 2026-12-11: designed, checked in code and sliced; not printed yet.
-- Aaron's picks: mini candy canes (about 65 mm, 5 g), rubber band power, rolling wheels.
-- 2026-12-11 12:29 MST: raised "VLAD" on the right-hand side wall (seen from behind), at Aaron's request; the `main`
-  plate needs re-slicing for it (the fit coupon is unchanged).
-- 2026-12-11 12:47 MST: fit coupon printed. The rod turned best in the 2-notch hole (0.35, the design value, kept)
-  and pressed best into the 4-notch collar, so `press_clr` went from 0.08 to 0.24. Rebuilt, checked
-  and re-sliced: `main` 3 h 45 min, 112 g; `wheels` 1 h 07 min, 21 g.
-- 2026-12-11 12:49 MST: `main` plate started printing; it finished about 16:30 MST.
-- 2026-12-11 16:33 MST: `wheels` plate started printing.
-- 2026-12-11 17:42 MST: `wheels` plate finished (printer job history, read 2026-12-15).
-- Next: assemble, fit the band.
 
 ## How it works
 
@@ -36,7 +22,7 @@ the arm's tail powers it. Everything is generated from `config.json` by `catapul
 
   ![where the band goes (cutaway): under the anchor bar front to back, both ends over one tail notch](out/renders/band_side.png)
 - The arm can only touch the base at the back wall and the stop bar, so fingers stay clear of the
-  pivot as long as he holds the spoon end.
+  pivot as long as the hand that cocks it holds the spoon end.
 
 ## Parts and printing
 
@@ -52,14 +38,15 @@ flanks, and the rods have a flat at 45 degrees so they print lying down.
 
 ## Fit coupon (print this first)
 
-Bores printed 0.3 to 0.6 mm small on the marble-run fit test, so the pin fits are set from a coupon.
-The notches count the step (1 notch = first value):
+Printed bores come out 0.3 to 0.6 mm small (measured on the marble run fit test), so the pin fits are
+set from a coupon. The notches count the step (1 notch = first value):
 
 - **Block holes** (towers, base, arm: the rod must turn freely): radial clearance 0.25 / 0.35 / 0.45 /
-  0.55 mm. Set `hole_clr` to the smallest one the rod turns in freely. Design value 0.35; the print chose 0.35.
+  0.55 mm. Set `hole_clr` to the smallest one the rod turns in freely. `config.json` has 0.35, the
+  2-notch hole.
 - **Collars** (wheels and caps: must press on and stay): 0.00 / 0.08 / 0.16 / 0.24 mm. Set
-  `press_clr` to the one that presses on by hand and does not pull off. Design value 0.08; the print chose 0.24. If the
-  wheels end up loose, a drop of CA glue on the axle end holds them.
+  `press_clr` to the one that presses on by hand and does not pull off. `config.json` has 0.24, the
+  4-notch collar. If the wheels end up loose, a drop of CA glue on the axle end holds them.
 
 ## Assembly
 
@@ -77,8 +64,9 @@ The notches count the step (1 notch = first value):
 - Arm 12 x 12; spoon 100 from the pivot, 72 x 32 outside, bowl 66 x 26 x 10 deep; tail 38 long with
   notches at 22, 28 and 34. Stop bar touches the arm 32 from the pivot.
 - Name: "VLAD" in Courier Prime Bold (from `../mom-planter/fonts`, SIL Open Font License 1.1), capital
-  height 11, raised 1.0 on the outside of the right-hand wall between the wheels; `name_*` in
-  `config.json` (empty `name_text` leaves it off). Needs `uharfbuzz` and `fonttools`.
+  height 11, raised 1.0 on the outside of the right-hand wall (seen from behind) between the wheels;
+  `name_*` in `config.json` (set `name_text` to another name; empty leaves it off). Needs `uharfbuzz`
+  and `fonttools`.
 - Rods: 6 across with a flat at 2.12 below the axis. Loose holes 6.7 (teardrop), press holes 6.48.
 
 ## Checks (`check.py`)

@@ -1,21 +1,11 @@
 # I ♥ MOM planter (Thanksgiving 2026)
 
-Updated 2026-11-26 12:59 MST
+Updated 2026-12-26 22:40 MST
 
 A 4 inch planter with arms and print-in-place legs.
 The front carries a raised "I ♥ / MOM" (letters painted black, heart red), the back an inset "From / Vlad &
 Dad" (painted white), and the bottom "THANKSGIVING / 2026", made only by the toolpaths of the bottom layers.
 Blue HyperPLA+. Everything is generated in `planter.py`.
-
-## Status
-
-- Designed, checked in code and sliced (Nov 26 2026); not printed yet.
-- Nov 26: the hands were swapped (thumbs pointed away from the pot); fixed, both thumbs now point in
-  toward the pot, as for hands lying palm down.
-- Aaron's picks: front Courier Prime Bold (I♥NY layout, "I ♥" over "MOM"); back Sriracha; bottom Courier
-  Prime Bold in two straight lines.
-- Sliced: `out/package/mom_planter_HyperPLA.3mf` (Orca project with the modifier, sliced) and `.gcode`:
-  3 h 50 min, 115.8 g, 440 layers, High Temp Plate. Starts with `START_PRINT`, ends with `END_PRINT`, no `G28`.
 
 ## Design
 
@@ -23,17 +13,19 @@ Blue HyperPLA+. Everything is generated in `planter.py`.
   bottom + 5 top layers, all solid). Bottom edge: 5 mm round whose lowest part is a 45 degree chamfer, so
   nothing overhangs; flat bottom face 87.6 across. Inside: 88 across at the floor, 96 at the rim, 85.75
   deep. No drainage hole: it is a cachepot, and the bottom text is there.
-- Front: Courier Prime Bold, capital height 16 (MOM 49 wide); heart 21.6 wide; all 1.6 proud of the wall.
+- Front: Courier Prime Bold in the I♥NY layout ("I ♥" over "MOM"), capital height 16 (MOM 49 wide); heart
+  21.6 wide; all 1.6 proud of the wall.
 - Back: Sriracha, "Vlad & Dad" 72 wide, "From" at 0.8 of that size, cut 1.0 deep (1.6 of wall behind).
-- Bottom text: Courier Prime Bold, capitals 6.15 and 9.8, inside a 39 radius. It is mirrored in the model so
-  it reads with the pot upside down and the heart facing you ("THANKSGIVING" on the back half; turned 180
-  degrees on Nov 26 at Aaron's request). A modifier
-  volume (z 0 to 1.25, the 6 bottom layers) sets Bottom surface pattern and Internal solid infill pattern to
-  Concentric; the rest of the bottom stays Monotonic lines at 45 degrees, so the letters show as loops that
-  follow their outlines against straight lines. Modifier regions differ only in fill, so Orca merges their
-  perimeters and the letters get no outline walls (`Layer::is_perimeter_compatible` in Orca 2.5.0).
+- Bottom text: Courier Prime Bold in two straight lines, capitals 6.15 and 9.8, inside a 39 radius. It is
+  mirrored in the model so it reads with the pot upside down and the heart facing you ("THANKSGIVING" on the
+  back half). A modifier volume (z 0 to 1.25, the 6 bottom layers) sets Bottom surface pattern and Internal
+  solid infill pattern to Concentric; the rest of the bottom stays Monotonic lines at 45 degrees, so the
+  letters show as loops that follow their outlines against straight lines. Modifier regions differ only in
+  fill, so Orca merges their perimeters and the letters get no outline walls
+  (`Layer::is_perimeter_compatible` in Orca 2.5.0).
 - Arms: sphere-hull tubes 8.2 to 7.0 thick from shoulders at +-82 degrees, 36 high, to hands flat on the bed
-  (3.6 thick, top edge rounded). The arms slope at least 55 degrees, so no supports.
+  (3.6 thick, top edge rounded), both thumbs pointing in toward the pot, as for hands lying palm down. The
+  arms slope at least 55 degrees, so no supports.
 - Legs: centered at x = +-19, 13 wide, 9 tall, three links on hinges 14 apart; feet 18 x 20 x 6. The hip
   axis is 49.5 in front of the pot's axis, 5.6 past the edge of the bottom face, so hanging legs clear a
   shelf edge. Hinges: knuckle radius 4.5, 0.55 radial and 0.45 side clearance, 45 degree cone pins (2.2 base,
@@ -51,8 +43,9 @@ Blue HyperPLA+. Everything is generated in `planter.py`.
 
 ## Print
 
-Sliced with the OrcaSlicer 2.5.0 command line from the stock SV06 ACE presets (`slice/`). Changes, stock in
-parentheses:
+Sliced with the OrcaSlicer 2.5.0 command line from the stock SV06 ACE presets (`slice/`): 440 layers, about
+116 g and 3 h 50 min. The G-code starts with `START_PRINT` and ends with `END_PRINT`, with no `G28`. Changes,
+stock in parentheses:
 
 - Filament `HyperPLA+ @Sovol SV06 ACE` from `Generic PLA @Sovol SV06 ACE`: nozzle 225 first layer, 220
   other layers (235, 210); fan 80 / 100 % (50 / 80).
@@ -87,20 +80,15 @@ Each font's license text is next to it (`OFL-CourierPrime.txt`, `OFL-Sriracha.tx
 
 ## Files
 
-Local folder `~/3d-print-models/mom-planter`:
-
 - `planter.py` (all geometry), `text2d.py` (HarfBuzz-shaped text to 2D), `check.py`, `export.py` (STLs on
   the bed), `render.py` (painted previews), `gcode_check.py` (toolpath plots), `fonts/`.
 - `slice/`: `fetch_profiles.py`, `make_presets.py`, `build_3mf.py`, and the presets they wrote
   (`machine.json`, `process.json`, `filament.json`, `changes_from_stock.json`).
-- `out/package/`: `mom_planter_HyperPLA.3mf` (sliced Orca project) and `mom_planter_HyperPLA.gcode`.
+- `out/package/`: `mom_planter_HyperPLA.3mf`, the sliced Orca project with the modifier.
 - `out/stl/`: `planter_pot.stl`, `planter_legs.stl`, `bottom_text_modifier.stl` in print position.
 - `out/renders/`: `front.png`, `back.png`, `shelf.png`, `bottom_view_sim.png`, `gcode_layers.png`, and
-  `font_options/` (the sheets the fonts were picked from).
+  `font_options/` (comparison sheets of candidate fonts for the front, back and bottom text).
 
-Not in the repository (`.gitignore`): the sliced `out/package/mom_planter_HyperPLA.3mf` and `.gcode` (`slice/build_3mf.py` rebuilds them), `out/stl/shift.npy`
-(`export.py`), and the preset files `slice/machine.json`, `process.json` and `filament.json`
-(`slice/make_presets.py`).
-
-The claude.ai "3D printing" project holds the README and scripts under `mom-planter/` (no print files,
-fonts or images). When one copy changes, update the other.
+Not in the repository (`.gitignore`): the sliced `out/package/mom_planter_HyperPLA.3mf` (`slice/build_3mf.py`
+rebuilds it), `out/stl/shift.npy` (`export.py`), and the preset files `slice/machine.json`, `process.json` and
+`filament.json` (`slice/make_presets.py`).

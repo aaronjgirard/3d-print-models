@@ -1,6 +1,6 @@
 # Spiky twisty sphere (3DMakerSpace), sliced for the SV06 ACE
 
-Updated 2026-11-27 11:46 MST
+Updated 2026-12-26 22:41 MST
 
 A print-in-place twisty ball: 15 spiral segments, 0.5 mm apart, covered in prismatic spikes, flat at both
 poles. It prints with supports. This folder holds the presets, the slicing and checking scripts and this
@@ -16,24 +16,12 @@ README. The model itself is not here.
   download is named `shapr3d_export_2026-02-22_00h05m.3mf`). The scripts and this README are mine,
   Apache-2.0.
 
-## Status
-
-- Nov 26 2026: sliced with the OrcaSlicer 2.5.0 command line on the Mac (its first use there), checked,
-  and opened in OrcaSlicer in preview-only mode. Not printed yet. Nothing was sent to the printer.
-- Nov 27 2026 11:44 MST: sliced a second time for HyperPLA+ (Aaron's choice of spool). Only the filament
-  preset differs, by one value: Other layers nozzle temperature 220 instead of 210. Same toolpaths, same
-  check results, opened in OrcaSlicer in preview-only mode. Not printed yet. Nothing was sent to the
-  printer.
-
 ## The slice
 
-Two slices, one per filament, each with its Orca project next to it (the ball with the designer's support
-blocker, the presets below and the sliced plate):
-
-- Basic PLA: `out/spiky_twisty_sphere.gcode` and `out/spiky_twisty_sphere.3mf`
-- HyperPLA+: `out/spiky_twisty_sphere_HyperPLA.gcode` and `out/spiky_twisty_sphere_HyperPLA.3mf`
-
-The numbers below are the same for both.
+The scripts make two slices, one for basic PLA and one for HyperPLA+, and write each to `out/` as G-code
+with its Orca project next to it (the ball with the designer's support blocker, the presets below and the
+sliced plate). Only the filament preset differs, by one value: Other layers nozzle temperature 220
+instead of 210. The toolpaths and the numbers below are the same for both.
 
 | | |
 |---|---|
@@ -46,8 +34,8 @@ The numbers below are the same for both.
 Orca's footer line says 385 layers because the model is 77.02 mm tall. The last two would only hold
 spike tips too small to print, so the G-code has 383 layer changes.
 
-Look at it before it goes to the printer: `open -a OrcaSlicer out/spiky_twisty_sphere.gcode` (or
-`out/spiky_twisty_sphere_HyperPLA.gcode`) opens it in preview-only mode. Sending it is a separate step.
+Look at it before it goes to the printer: the last line of each block under Rebuild opens the G-code in
+OrcaSlicer in preview-only mode. Sending it is a separate step.
 
 ## Settings
 
@@ -67,10 +55,8 @@ Filament, HyperPLA+ (`HyperPLA+ @Sovol SV06 ACE`): as basic PLA except
 
 - `Filament settings > Filament > Print temperature > Nozzle`: First layer = 220 (235), Other layers = 220 (210)
 
-The 220 on the other layers is the value of the Hyper PLA+ red marble run slice printed Nov 26 2026
-(`Marble_Run/README.md`). The planter's HyperPLA+ preset (`mom-planter/`) has 225 on the first layer; 220
-is kept here, the first layer value Aaron gave for this model. Untested on this model: if strings
-between the spikes are heavy, try 210 on the other layers.
+The 220 on the other layers is the value of the Hyper PLA+ marble run slices (`../Marble_Run/README.md`).
+It is untested on this model: if strings between the spikes are heavy, try 210 on the other layers.
 
 Process, standing changes
 
@@ -119,20 +105,20 @@ speeds stay at the ACE stock values (80 mm/s; the designer's 150 is for the P1S)
 
 ### First layer: what differs from the designer and why
 
-The check below found brim and support lines between the segments on the first layer, in three trial
-slices:
+Brim or support lines between the segments on the first layer join them. What the check below finds
+for three settings:
 
-1. Stock brim (Auto, Brim-object gap 0): brim lines ran down every 0.5 mm gap between the segments and
-   would have joined them on the first layer.
-2. The designer's brim (Outer brim only, 5 mm, Brim-object gap 0.2): the radial gaps came out clear, but
-   brim rings filled the hole on the axis, and brim and support lines sat in slots under 1 mm wide between
+1. Stock brim (Auto, Brim-object gap 0): brim lines run down every 0.5 mm gap between the segments and
+   join them on the first layer.
+2. The designer's brim (Outer brim only, 5 mm, Brim-object gap 0.2): the radial gaps are clear, but
+   brim rings fill the hole on the axis, and brim and support lines lie in slots under 1 mm wide between
    a segment and its neighbor's spike tips (216 sampled points).
 3. Brim off and `Support/object first layer gap = 0.5`, the clearance the segments have from each other:
    nothing in the gaps. This is the slice above. The support's first layer surrounds the base of the
-   ball anyway, so the brim was adding little.
+   ball anyway, so the brim adds little.
 
-Untested on the SV06 ACE: all of it. The support values are the designer's and were made for a Bambu
-P1S. Brim off and the 0.5 mm first layer gap are my changes and have not been printed by anyone.
+The support values are the designer's and were made for a Bambu P1S. Brim off and the 0.5 mm first layer
+gap are changes from the designer's profile and are untested.
 
 ## Checks
 
@@ -165,8 +151,8 @@ The picture shows a side view, a vertical cut through the axis, a plan view and 
 ## After printing
 
 1. Let the bed cool, then take the ball off.
-2. Take the supports off slowly, a tree at a time, so the spike tips survive. The first layer of the
-   supports is one sheet around the base, 0.5 mm clear of it.
+2. Take the supports off slowly, a tree at a time, so the spike tips do not break. The first layer of
+   the supports is one sheet around the base, 0.5 mm clear of it.
 3. Then twist the segments free.
 
 ## Rebuild
@@ -191,7 +177,7 @@ open -a OrcaSlicer out/$name.gcode
 ```
 
 Notes on the OrcaSlicer 2.5.0 command line on the Mac
-(`/Applications/OrcaSlicer.app/Contents/MacOS/OrcaSlicer`), first used Nov 26 2026:
+(`/Applications/OrcaSlicer.app/Contents/MacOS/OrcaSlicer`):
 
 - It works. A slice of this model takes about 10 s.
 - The stock presets inside the app are packed (`Resources/profiles/Sovol.opc`), so `fetch_profiles.py`

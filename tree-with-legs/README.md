@@ -1,6 +1,6 @@
 # Christmas tree with articulated legs: long legs, 1.5x, star
 
-Updated 2026-12-05 18:22 MST
+Updated 2026-12-26 22:19 MST
 
 [Christmas tree with Articulated legs](https://www.printables.com/model/1443668-christmas-tree-with-articulated-legs) by InfinaPrint (CC BY 4.0), itself a remix of two MakerWorld trees ([800476](https://makerworld.com/models/800476-christmas-tree), [756284](https://makerworld.com/models/756284-christmas-tree)), remixed here: 4 more links per leg, scaled 1.5x, a star on top, and the lowest needles cleared away from the hip hinges.
 
@@ -27,7 +27,7 @@ Sitting on its pot the tree is 112.5 mm (4.4 in) tall, 126.5 mm (5.0 in) with th
 ## Slicing
 Presets: printer and process from `cli_slice/track_pla` (`0.20mm Standard @Sovol SV06 ACE`), filament `HyperPLA+ Christmas Green` from `cli_slice/relief`, with `slice/overrides.json`: 0.3 mm layers and first layer, 2 walls, 15% lightning infill, no brim, no supports, slowest overhangs 10 mm/s, part fan 100%. Lightning was picked over crosshatch (99.6 g, 3 h 42 min) and adaptive cubic (93.6 g, 3 h 30 min): the needles hang off the walls, so infill only has to hold the tops.
 
-Last slice (2026-12-05): 89.9 g, about 3 h 30 min with the Klipper estimate and 5% margin, 0 floating islands, both hip links free on every layer.
+The slice: 89.9 g, about 3 h 30 min with the Klipper estimate and 5% margin, 0 floating islands, both hip links free on every layer.
 
 `slice/check_islands.py` lists any piece of a layer that rests on nothing in the layer below; run it on every new slice.
 

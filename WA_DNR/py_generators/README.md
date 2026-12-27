@@ -1,6 +1,6 @@
 # Horse Heaven Hills survey, 3D print
 
-Updated 2026-10-29 23:13 MDT
+Updated 2026-12-26 22:19 MST
 
 Terrain of the WA DNR 3D survey area cut to `9_Sq_Mi_3D_Boundary.kmz`, with a
 blind hole at each of the 145 recovered passive receivers for paint.
@@ -18,11 +18,11 @@ blind hole at each of the 145 recovered passive receivers for paint.
 Run under conda `base` (needs `pip install manifold3d`):
 `python make_print.py && python preview.py`.
 
-## Build of 2026-10-29 23:11 MDT (holes 3.0 to 1.5 mm)
+## Build
 
 - DEM: USGS 3DEP 1 m lidar, WA_FEMAHQ_2018 tiles x26y510 and x27y510; WA_ColumbiaValley_2018 x27y510 fills any gaps. Read as windowed remote reads.
 - Model: 170.0 x 190.0 x 34.9 mm, map scale 1:29,422, vertical exaggeration 3. Ground 247 to 441 m becomes 15.0 mm (thinnest terrain) to 34.9 mm.
-- Holes: 1.5 mm diameter (3.0 mm in the 22:51 build, judged too big), 2.0 mm deep below the lowest point of each rim, so the floors sit at 14.0 mm or above.
+- Holes: 1.5 mm diameter, 2.0 mm deep below the lowest point of each rim, so the floors are at 14.0 mm or above.
 - Receivers: `receivers_post_plot_deployed.csv` (150 deployed) less the 5 not recovered (1019, 1063, 1084, 1090, 1148), which gives 145. 1138 is kept: it was recovered with a failed drive.
 - 12 holes within 1.55 mm of the edge (0.75 mm radius plus 0.8 mm wall) were moved inward, by at most 1.6 mm (46 m ground). 1149 lies 0.7 m outside the polygon. The shifts are in the receivers CSV.
 - Checks: manifold status NoError, genus 0, STL has every edge shared by exactly two triangles, 1.34 M triangles, 681 cm^3.
