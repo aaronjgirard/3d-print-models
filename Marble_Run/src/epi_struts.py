@@ -12,7 +12,7 @@ its bottom edge is made a chain of 45 deg arches between struts, so every layer
 of fin, ridge and V grows out of the one below by no more than a layer height.
 
 Each strut stands on the back of the outer (tall, curled) wall of a lower turn,
-outside the C so the marble channel stays clear (Aaron 2026-11-25), or on the
+outside the C so the marble channel stays clear, or on the
 bed. It leans no more than lean_deg, its last few mm are vertical, and its
 bottom follows the top of the wall under it, so it joins only the wall.
 
@@ -324,8 +324,8 @@ def strut_mesh(st, c, xs, ys, U, end=True):
 def sleeves(m, runs, c, post_ro):
     '''
     Tapered sleeves around every freestanding column (bed tree, strut) taller than
-    c['sleeve']['warn'] (Aaron 2026-11-25: three 4.8 mm bed trees 68+ mm tall were
-    knocked over by the nozzle in the v4 print). The piece is cut every dz mm; an
+    c['sleeve']['warn'] (bed trees 4.8 mm across and 68 mm tall get knocked over by
+    the nozzle). The piece is cut every dz mm; an
     island is part of a column while it is small (under big mm2) and sits on exactly
     one small island. Each column of height H gets a cone from r_base = H / slender
     (clamped to r_min..r_max) at its foot to r_top at its top, following its centre,

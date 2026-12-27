@@ -1,0 +1,10 @@
+{
+    "_note": "src/post_supports.py, as for trefoil_l. posts: axis on the bed (placed STL, turned 45 deg) and the height range of each support blocker, a cylinder of radius r over post, bore and windows; both posts stand on the bed, so both blockers start there. ridge: the keel ridge enforcer. license: the project License field (the whirl is generated, Apache-2.0)",
+    "posts"  : [
+        {"xy": [48.018, 48.021], "z": [0.0, 106.0]},
+        {"xy": [178.692, 178.694], "z": [0.0, 106.0]}
+    ],
+    "r"      : 17.8,
+    "ridge"  : {"creep": 0.6, "grow": 0.8, "post_r": 19.0, "min_area": 0.1},
+    "license": "Apache-2.0"
+}

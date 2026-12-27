@@ -28,6 +28,7 @@ from scipy import ndimage
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from parts import POST_OD, POST_ID, PLUG_ID, PLUG_LEN, SHOULDER, Piece, cyl, union, add_plug
 from project import load_cfg, out_dirs, piece_dir, prev_dir, stl_path
+import blunt
 import sweep
 import trim
 
@@ -442,6 +443,12 @@ def refit(path, piece, span, pitch, rf):
         m = m + keel(m, pa, u, span, r_post, rf['keel'])
     ## drop slivers left where the cuts meet the source surface
     m = max(m.decompose(), key=lambda p: p.volume())
+    if made:
+        ## no sharp corners where an opening runs to the top of a post: the two ends of its C rounded as seen from above (blunt.py)
+        made['sharp_mm3'] = []
+        for c, zb, zt in made['slots']:
+            m, shp = blunt.slot_ends(m, c, zb, zt, r_post=r_post)
+            made['sharp_mm3'].append(shp)
     return m, dict(posts=[tuple(np.round(p['xy'], 2)) for p in posts], span=span, pitch=pitch,
                    levels=[p['levels'] for p in posts], cut=[p['cut'] for p in posts],
                    track=made,

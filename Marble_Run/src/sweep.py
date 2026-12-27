@@ -649,7 +649,7 @@ def track(m, piece, posts, pa, u, span, rf):
     Returns:
         tuple: (Manifold, dict: length, drop, slope deg, tightest radius, clearance to the towers, feet (post
                axis, side, direction deg, height) of the ties, roof (Manifold to cut from the piece once its
-               connectors are on))
+               connectors are on), slots (post axis, bottom, post top) of the openings that run to the top)
     '''
     tr, cl = rf['track'], rf['clear']
     r_post = rf['src_od'] / 2
@@ -686,7 +686,7 @@ def track(m, piece, posts, pa, u, span, rf):
     kc, fill, gaps = tunnels(st, tr, n, keep[1:])
     kcut   = union(kc + keep[1:])
     keep   = union(keep)
-    add, cut, feet, roof = [], [], [], []
+    add, cut, feet, roof, slots = [], [], [], [], []
     for o, (p, far) in enumerate(zip(posts, (st['s'] > st['s'][-1] / 2, st['s'] < st['s'][-1] / 2))):
         c    = np.array(p['xy'])
         tube = tube - cyl(300.0, bore + tr['lap'], c[0], c[1], -50.0)
@@ -699,6 +699,7 @@ def track(m, piece, posts, pa, u, span, rf):
             a = np.radians(tr['open'])
             roof.append(slot_cutter(0, r_post + 1, 0, z[j] + tr['r_in'] * (1 + np.cos(a)), p['z1'] + PLUG_LEN, 2 * tr['r_in'] * np.sin(a), PLUG_SLOT_R)
                         .rotate((0, 0, float(np.degrees(np.arctan2(*(xy[j] - c)[::-1]))))).translate((c[0], c[1], 0)))
+            slots.append(((float(c[0]), float(c[1])), float(z[j] + tr['r_in'] * (1 + np.cos(a))), float(p['z1'])))
         else:
             ## the wall goes on above the opening: its 45 deg point is kept through whatever is put on the post afterwards
             roof.append(loft(sec['roof'], st, near[0], near[-1]) ^ cyl(300.0, r_post + tr['skin'] + tr['lap'], c[0], c[1], -50.0))
@@ -716,7 +717,7 @@ def track(m, piece, posts, pa, u, span, rf):
     far    = [np.linalg.norm(xy[p['far']] - np.array(p['xy']), axis=1).min() - tr['r_in'] - tr['wall'] for p in posts]
     return out, dict(length=round(float(sb - sa), 1), drop=round(float(za - zb), 2), slope=round(float(np.degrees(np.arctan((za - zb) / (sb - sa)))), 2),
                      radius=round(float(st['rad'].min()), 1), clear=[round(float(q), 2) for q in far], gaps=[round(q, 2) for q in gaps],
-                     feet=feet, roof=union(roof))
+                     feet=feet, roof=union(roof), slots=slots)
 
 
 def floor_line(tm, ends, tc):

@@ -232,8 +232,8 @@ def build(g):
     pc.cut.append(cyl(zt + 1 - se + 20, rb, 0, 0, se - 20) ^ Manifold.hull_points(np.array(hp, float)))
     wp = [(x, y, z) for x in (0.0, rp + 0.5) for y in (-w / 2, w / 2) for z in (fl(x), zt + 1)]
     pc.cut.append(Manifold.hull_points(np.array(wp, float)))
-    ## at the marble the window is widened so its edges sit win_up further uphill (Aaron: the post wall was
-    ## closing around the ball at the exit); win_h above the sill a 45 deg top narrows it back to the slot
+    ## at the marble the window is widened so its edges are win_up further uphill (the post wall would
+    ## close around the ball at the exit); win_h above the sill a 45 deg top narrows it back to the slot
     ww, zw = g['ww'], se + g['win_h']
     wp = [(x, sy * hy, z) for x in (0.0, rp + 0.5) for sy in (-1, 1)
           for hy, z in ((ww, fl(x)), (ww, zw), (w / 2, zw + ww - w / 2))]

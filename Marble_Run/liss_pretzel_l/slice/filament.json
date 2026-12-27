@@ -201,7 +201,7 @@
         "nil"
     ],
     "filament_retract_lift_enforce": [
-        "Top Only"
+        "All Surfaces"
     ],
     "filament_retract_restart_extra": [
         "nil"

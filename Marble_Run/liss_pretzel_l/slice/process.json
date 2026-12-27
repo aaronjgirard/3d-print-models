@@ -72,7 +72,7 @@
     "center_of_surface_pattern": "each_surface",
     "separated_infills": "0",
     "minimum_sparse_infill_area": "10",
-    "reduce_infill_retraction": "1",
+    "reduce_infill_retraction": "0",
     "internal_solid_infill_pattern": "monotonic",
     "gap_fill_target": "nowhere",
     "ironing_type": "no ironing",
@@ -136,7 +136,7 @@
         "200"
     ],
     "travel_speed": [
-        "600"
+        "250"
     ],
     "travel_speed_z": [
         "0"
@@ -339,7 +339,7 @@
     "relative_bridge_angle": "0",
     "filter_out_gap_fill": "0",
     "travel_acceleration": [
-        "10000"
+        "3000"
     ],
     "inner_wall_acceleration": [
         "8000"

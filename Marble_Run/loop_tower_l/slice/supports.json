@@ -1,0 +1,40 @@
+{
+    "_note": "src/post_supports.py, as for loop_l. posts: axis on the bed (placed STL, turned 45 deg) and the height range of each support blocker, a cylinder of radius r over post, bore and window; here the inlet post is a tower from the bed, so its blocker runs from the bed, and the outlet post stands on the bed. ridge: the keel ridge enforcer. license: the project License field (generated, Apache-2.0). more: the blocker for the top of the loop, written by python src/loop.py --block loop_tower_l. ridge.min_area 1.0 (loop_l 0.1): at 0.1 the enforcer caught a 0.1 mm3 sliver in a crease of the tent at z 18.7 and the slicer grew a 19 mm tree for it",
+    "posts": [
+        {
+            "xy": [
+                44.658,
+                44.658
+            ],
+            "z": [
+                0.0,
+                153.2
+            ]
+        },
+        {
+            "xy": [
+                175.331,
+                175.331
+            ],
+            "z": [
+                0.0,
+                58.6
+            ]
+        }
+    ],
+    "r": 17.8,
+    "ridge": {
+        "creep": 0.6,
+        "grow": 0.8,
+        "post_r": 19.0,
+        "min_area": 1.0
+    },
+    "license": "Apache-2.0",
+    "more": [
+        {
+            "file": "block_loop.stl",
+            "kind": "support_blocker",
+            "name": "support blocker, inside the top of the loop"
+        }
+    ]
+}

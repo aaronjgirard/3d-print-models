@@ -42,6 +42,8 @@ from rounds import slot_cutter
 from sweep import sections, sweep, loft, tunnels, collar
 from drain import inlet, export
 from project import load_cfg, piece_dir, prev_dir
+import blunt
+import entry
 
 R_POST, R_BORE = POST_OD / 2, POST_ID / 2
 
@@ -195,6 +197,8 @@ def build(cfg, span):
     m     = m + pc.late[0].rotate((0, 0, hd)) + pc.late[1].translate((-span, 0, 0)).rotate((0, 0, hb)).translate((span, 0, 0))
     ## the outlet bore is cleared again only up to the plug's 45 deg shoulder, which stays
     m     = m - slot - cyl(pitch - SHOULDER + 0.01, R_BORE, span, 0, -1)
+    ## no sharp corners at the slot: the two ends of the inlet post's C rounded as seen from above (blunt.py)
+    m, shp = blunt.slot_ends(m, (0.0, 0.0), z_sl, 2 * pitch)
     ## room for the marble: a ball rolled along the floor must touch nothing
     rm    = cfg['marble'] / 2
     ball  = sweep([np.c_[(rm + 0.4) * np.cos(np.linspace(0, 2 * np.pi, 25)[:-1]), rm + 0.6 + (rm + 0.4) * np.sin(np.linspace(0, 2 * np.pi, 25)[:-1])]],
@@ -203,7 +207,11 @@ def build(cfg, span):
     info  = dict(length=round(float(st['s'][ib] - st['s'][ia]), 1), drop=round(float(z[ia] - z[ib]), 1),
                  slope=round(float(np.degrees(np.arctan((z[ia] - z[ib]) / (st['s'][ib] - st['s'][ia])))), 2),
                  radius=round(float(st['rad'][ia:ib].min()), 1), crossings=cr, dz_min=round(dzmin, 1),
-                 ball_hits_mm3=round(float((m ^ ball).volume()), 2), heading_in=round(hd, 1), heading_out=round(hb, 1))
+                 ball_hits_mm3=round(float((m ^ ball).volume()), 2), sharp_mm3=shp, heading_in=round(hd, 1), heading_out=round(hb, 1))
+    ## the way out of the inlet post, from its axis (entry.py): the track beside the inlet floor's line, and what a
+    ## marble rolled down the middle of that floor and out through the wall touches
+    chk   = entry.check(m, st['xy'], st['tg'], z_w, kn['rise'], float(np.arctan((z[ia] - z[ib]) / (st['s'][ib] - st['s'][ia]))), rm)
+    info.update(entry_side=chk['entry_side'], entry_hits_mm3=chk['entry_hits_mm3'])
     return m, info
 
 

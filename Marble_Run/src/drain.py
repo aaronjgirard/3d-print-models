@@ -27,6 +27,7 @@ from rounds import slot_cutter
 from sweep import sections, sweep
 from rounding import round_edges
 from project import load_cfg, piece_dir, prev_dir, stl_path
+import entry
 
 R_POST, R_BORE = POST_OD / 2, POST_ID / 2
 
@@ -239,7 +240,7 @@ def build(cfg, span):
     ## inside the bowl wall the bowl carries everything; the chute's keel would only hang below its cone there
     chute  = chute - cyl(400, p['R'] + t - 0.3, span, 0, -50)
     ## the bowl's outer wall comes straight down to just under the chute's keel where the chute meets it, so the
-    ## keel runs into the wall instead of hanging beside the bowl's cone (Aaron 2026-12-05: grow it up from below)
+    ## keel runs into the wall instead of hanging beside the bowl's cone: it grows up from below
     k_c    = int(np.argmax(np.linalg.norm(xy - (span, 0), axis=1) < p['R'] + t))
     z_k    = z[k_c] - (2 * t + ri + 1.0) - 1.5
     cs, z_c = bowl_profile(p, ri, t, z_hole, zo=z_k)
@@ -285,6 +286,12 @@ def build(cfg, span):
                 rim_deg=float(np.degrees(np.arctan(p['A'] / w['r_c'] ** 2))), z_floor=z_w, headroom=2 * pitch - z_w,
                 chute=float(s[-1] - s[i_w]), slope_in=p['slope'][0], slope_out=p['slope'][1], tightest=float(rad[i_w:n - 3].min()),
                 clear=float(out[i_w:][far[i_w:]].min()) if far[i_w:].any() else 0.0)
+    ## the way out of the inlet post, from its axis (entry.py): the chute beside the inlet floor's line, and what a
+    ## marble rolled down the middle of that floor and out through the wall touches; the chute's floor is level
+    ## through the wall and falls from the post's outside
+    tg   = np.c_[w['nrm'][:, 1], -w['nrm'][:, 0]]
+    zf   = lambda d: np.where(d < R_BORE, entry.floor(d, z_w, p['rise'], 0.0), chute_z(d, s[i_w], s[-1] - s[i_w], z_w, p['slope']))
+    info.update(entry.check(m, xy, tg, z_w, p['rise'], float(np.radians(p['slope'][0])), cfg['marble'] / 2, zf=zf))
     return m, info
 
 
@@ -362,7 +369,7 @@ def main():
     t   = export(m, os.path.join(out, a.name + '.stl'))
     print(f"{a.name}: watertight {t.is_watertight}, bodies {len(t.split(only_watertight=False))}, "
           f"extents {np.round(t.extents, 1).tolist()}, {t.volume / 1000:.1f} cm3")
-    print({k: round(float(v), 1) for k, v in info.items()})
+    print({k: round(float(v), 1) if np.isscalar(v) else v for k, v in info.items()})
     if a.png:
         png = os.path.join(prev_dir(a.name, cfg), a.name + '.png')
         render(png, t, info, cfg, cfg['spans']['long']['fit'])

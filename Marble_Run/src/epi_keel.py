@@ -14,7 +14,7 @@ room over a channel floor, a hood, a lower turn); where it would, that cell keep
 its old underside. Trees from the bed taller than keep_top and every tree that
 does not reach the bed are dropped unless keep_struts.
 
-A keel bottom must never start in midair (Aaron 2026-11-25, the v3 print). Every
+A keel bottom must never start in midair. Every
 point of it is raised, where needed, until it can be reached from an anchor (the
 bed, the post, a kept tree) along its own layer while only climbing, by at least
 rise mm per mm, so each printed layer grows out of the one below; an underside

@@ -1,5 +1,5 @@
 {
-    "_note": "plinko_2tube_tubes plate in Hyper PLA+ blue (Aaron 2026-11-28): plinko_2out_v2_2tube at 45 deg with three tube_3_v2, laid out by src/plate.py. Same as slice/plinko_2out_v2 except a brim on every object (Aaron: \"add a brim to the piece too\"): outer only, 5 mm, no gap, as on the 2026-11-24 tube plate; the plinko's own 8 mm is a per-object setting in the Orca project made by src/plate.py. The plinko stands on two thin post rings and the divider wall; turned 45 deg it is 185 x 185, so the brim fits",
+    "_note": "plinko_2tube_tubes plate in Hyper PLA+ blue: plinko_2out_v2_2tube at 45 deg with three tube_3_v2, laid out by src/plate.py. Same as slice/plinko_2out_v2 except a brim on every object: outer only, 5 mm, no gap, as on the tube plates; the plinko's own 8 mm is a per-object setting in the Orca project made by src/plate.py. The plinko stands on two thin post rings and the divider wall; turned 45 deg it is 185 x 185, so the brim fits",
     "process": {
         "name": "0.20mm Plinko brim @Sovol SV06 ACE",
         "print_settings_id": "0.20mm Plinko brim @Sovol SV06 ACE",

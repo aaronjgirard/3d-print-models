@@ -1,0 +1,40 @@
+{
+    "_note": "src/post_supports.py, as for trefoil_l and whirl_l. posts: axis on the bed (placed STL, turned 45 deg) and the height range of each support blocker, a cylinder of radius r over post, bore and window; the inlet post is in the air on two tubes' height, and its blocker starts just above its bottom ring so the tree under that ring is kept; the outlet post stands on the bed. ridge: the keel ridge enforcer. license: the project License field (the loop is generated, Apache-2.0). more: the blocker for the top of the loop, where the channel faces down, written by python src/loop.py --block loop_l: no support on the surface the marble runs on",
+    "posts": [
+        {
+            "xy": [
+                44.658,
+                44.658
+            ],
+            "z": [
+                94.9,
+                153.2
+            ]
+        },
+        {
+            "xy": [
+                175.331,
+                175.331
+            ],
+            "z": [
+                0.0,
+                58.6
+            ]
+        }
+    ],
+    "r": 17.8,
+    "ridge": {
+        "creep": 0.6,
+        "grow": 0.8,
+        "post_r": 19.0,
+        "min_area": 0.1
+    },
+    "license": "Apache-2.0",
+    "more": [
+        {
+            "file": "block_loop.stl",
+            "kind": "support_blocker",
+            "name": "support blocker, inside the top of the loop"
+        }
+    ]
+}

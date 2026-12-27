@@ -26,6 +26,7 @@ from rounds import slot_cutter
 from parts import POST_OD, POST_ID, PLUG_OD, PLUG_ID, PLUG_LEN, PLUG_SLOT_R, SHOULDER, SOCKET, MARBLE, CH_R, CH_WALL, CH_H
 from parts import Piece, cyl, box, union, export
 from project import load_cfg, piece_dir, prev_dir
+import blunt
 
 RO = CH_R + CH_WALL     # [mm] outer radius of the channel round
 
@@ -280,11 +281,15 @@ def cascade(par):
     plug_open(pc, S, P, -1, w)
 
     m  = pc.build() ^ box(-50, S + 50, -50, 50, 0, 400)
+    ## no sharp corners at the windows, both open to the top: the two ends of each post's C rounded as seen from above
+    ## (blunt.py), from the sill of the emit window and from where the sides of the receive window are straight
+    m, sh_e = blunt.slot_ends(m, (0.0, 0.0), se, zt, under=0.0)
+    m, sh_r = blunt.slot_ends(m, (S, 0.0), sr + w / 2, P, under=0.0)
     mr = MARBLE / 2
     lift = lambda f: f + mr
     mb = [(60.0, 0.0, lift(f1(60.0))), (xT, 0.0, (f1(xT) + f2(xT)) / 2 + 2), (100.0, 0.0, lift(f2(100.0))), (130.0, 0.0, lift(f3(130.0)))]
     info = {'k_deg': np.degrees(np.arctan(k)), 'xT': xT, 'xB': xB, 'sill_e': se, 'sill_r': sr, 'z0e': z0e,
-            'f1T': f1(xT), 'f2T': f2(xT), 'f2B': f2(xB), 'f3B': f3(xB), 'top': zt + PLUG_LEN}
+            'f1T': f1(xT), 'f2T': f2(xT), 'f2B': f2(xB), 'f3B': f3(xB), 'top': zt + PLUG_LEN, 'sharp_e': sh_e, 'sharp_r': sh_r}
     return m, mb, info
 
 

@@ -2,7 +2,7 @@
 ## SPDX-License-Identifier: Apache-2.0
 '''
 Shorter Epitrochoid ("epi_short" in config/project.json): fewer loops, plug top
-on a smaller whole number of tube pitches (Aaron 2026-11-25: 3 tubes tall, 4 loops).
+on a smaller whole number of tube pitches (3 tubes tall, 4 loops).
 
 The track is one loop repeated: turning the piece by loop_deg about the post axis
 and raising it by loop_dz puts every loop on the one above it (measured from the

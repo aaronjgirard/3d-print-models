@@ -11,7 +11,9 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def load_cfg(path=None):
     '''
-    Load the project config.
+    Load the project config. Plates of pieces that live outside this project can be given in a file of
+    their own, a JSON object of plates named by the environment variable MARBLE_RUN_PLATES: they are added
+    to "plates".
 
     Args:
         path (str): config file, default config/project.json
@@ -20,7 +22,12 @@ def load_cfg(path=None):
         dict: the parsed config
     '''
     with open(path or os.path.join(root, 'config', 'project.json')) as f:
-        return json.load(f)
+        cfg = json.load(f)
+    more = os.environ.get('MARBLE_RUN_PLATES')
+    if more:
+        with open(more) as f:
+            cfg.setdefault('plates', {}).update(json.load(f))
+    return cfg
 
 
 def out_dirs(cfg=None):

@@ -1,0 +1,34 @@
+{
+    "_note": "src/post_supports.py, as for loop_l and whirl_l. posts: both towers of the wavy figure of eight (the second one tube tall, eight_short_l) stand on the bed; the second blocker also covers the sleeve and the space of the stacked tube (placed STL, turned 45 deg); a support blocker of radius r over each, bed to top, so no support grows in a bore. ridge: the keel ridge enforcer. license: the project License field (the piece is generated, Apache-2.0). Sliced for Hyper PLA+",
+    "posts": [
+        {
+            "xy": [
+                32.778,
+                32.778
+            ],
+            "z": [
+                0.0,
+                105.6
+            ]
+        },
+        {
+            "xy": [
+                163.452,
+                163.451
+            ],
+            "z": [
+                0.0,
+                105.6
+            ]
+        }
+    ],
+    "r": 17.8,
+    "ridge": {
+        "creep": 0.6,
+        "grow": 0.8,
+        "post_r": 19.0,
+        "min_area": 0.1
+    },
+    "license": "Apache-2.0",
+    "more": []
+}

@@ -1,5 +1,5 @@
 {
-    "_note": "plinko_2out_v2_1tube in Hyper PLA+ blue (Aaron 2026-11-28). Same as slice/plinko_2out_v2 except the tree branches lean at 45 deg (Aaron: \"couldn't the trees run at 45deg\" so the space under the inlet end of the tray stays empty): branch angle 45 (40), preferred branch angle 45 (25), diameter angle 5 (10). The tray is 17.7 deg, so its whole underside needs trees; with these about 6% of the support sits below the 45 deg line from the tray's inlet end (16% with the plinko_2out_v2 settings), 12 trunks 11 to 14 mm across, 171 g and 7 h 20 min instead of 230 g and 9 h 43 min",
+    "_note": "plinko_2out_v2_1tube in Hyper PLA+ blue. Same as slice/plinko_2out_v2 except the tree branches lean at 45 deg (so the space under the inlet end of the tray stays empty): branch angle 45 (40), preferred branch angle 45 (25), diameter angle 5 (10). The tray is 17.7 deg, so its whole underside needs trees; with these about 6% of the support is below the 45 deg line from the tray's inlet end (16% with the plinko_2out_v2 settings), 12 trunks 11 to 14 mm across, 171 g and 7 h 20 min",
     "process": {
         "name": "0.20mm Plinko 45 @Sovol SV06 ACE",
         "print_settings_id": "0.20mm Plinko 45 @Sovol SV06 ACE",

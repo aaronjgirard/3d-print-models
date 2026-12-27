@@ -1,5 +1,5 @@
 {
-    "_note": "liss_pretzel_l in silk PLA green-purple, 2026-12-13 20:59 MST (Aaron: NOT droopy or bendy, supports come off easily, more supports if needed; bottom connections only; never inside a post). process.json is the 2026-11-30 Pretzel process with these changes; filament.json is Hyper PLA+ Blue with the dragon egg's silk changes. Blockers and the keel ridge enforcer come from src/post_supports.py and supports.json. Open liss_pretzel_l.3mf, not the STL",
+    "_note": "liss_pretzel_l in silk PLA: firm supports that come off easily, standing on the bed only and never inside a post. process.json: organic trees from the bed at threshold 40 with two interface layers, an 8 mm outer brim, slow overhangs and bridges. filament.json: PLA+ values with the changes for silk (225 then 220 C, 7 mm3/s, retraction 1 mm, outer walls not slowed for cooling). Blockers and the keel ridge enforcer come from src/post_supports.py and supports.json. Open liss_pretzel_l.3mf, not the STL",
     "process": {
         "name": "0.20mm Pretzel silk firm @Sovol SV06 ACE",
         "print_settings_id": "0.20mm Pretzel silk firm @Sovol SV06 ACE",

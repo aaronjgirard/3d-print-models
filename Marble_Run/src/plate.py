@@ -10,6 +10,10 @@ its object there (per-object settings, such as its own brim width). Checks: ever
 brim, and every keep circle (a support tree, its own brim included), stays margin inside the bed and
 gap from the others. Slice the project with cli_slice/slice.sh and --arrange 0.
 
+A plate with a "base" starts from that Orca project (a piece with its support blockers and enforcers,
+from src/post_supports.py), unmoved and with the presets in its folder; the items are added as objects
+of their own. The base is not in the footprint checks: check the sliced G-code with src/plate_gcode.py.
+
 Usage:
     python src/plate.py --plate plinko_2tube_tubes [--out DIR] [--presets DIR] [--orca PATH] [--stl-only]
 '''
@@ -139,8 +143,10 @@ def main():
     if not ok:
         sys.exit(1)
     if not a.stl_only:
-        dst = os.path.join(pdir, a.plate + '.3mf')
-        orca_project(a.orca, a.presets or pdir, stls, sets, dst, a.license)
+        dst  = os.path.join(pdir, a.plate + '.3mf')
+        ## a base project goes in first, as it is, and its folder holds the presets
+        base = [os.path.join(root, pl['base'])] if pl.get('base') else []
+        orca_project(a.orca, a.presets or (os.path.dirname(base[0]) if base else pdir), base + stls, sets, dst, a.license)
         print('wrote', dst, ''.join(f'; {n}: {kv}' for n, kv in sets.items()))
 
 

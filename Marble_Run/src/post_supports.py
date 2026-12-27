@@ -11,7 +11,8 @@ project is sliced.
 Run after src/plate.py has placed the piece:
     python src/post_supports.py --dir liss_pretzel_l/slice --name liss_pretzel_l
 
-Reads <dir>/supports.json and the presets in <dir>; writes <dir>/stl/block_post_<i>.stl,
+Reads <dir>/supports.json and the presets in <dir> ("more" there lists further blockers or
+enforcers already in <dir>/stl, made by the piece's own script); writes <dir>/stl/block_post_<i>.stl,
 <dir>/stl/enforce_ridge.stl, the project <dir>/<name>.3mf and <dir>/out/plate_1.gcode.
 '''
 import argparse
@@ -135,9 +136,16 @@ def main():
     for i, b in enumerate(blockers(cfg['posts'], cfg['r']), 1):
         f = f'block_post_{i}.stl'
         b.export(os.path.join(sd, f)); files.append(f); kinds.append((f, 'support_blocker', f'support blocker, post {i}'))
+    ## more parts already in the stl folder, made by the piece's own script: file, kind, name
+    for f in cfg.get('more', []):
+        files.append(f['file']); kinds.append((f['file'], f['kind'], f['name']))
     e = ridge(t, cfg['posts'], cfg['ridge'], float(pr['layer_height']))
-    e.export(os.path.join(sd, 'enforce_ridge.stl')); files.append('enforce_ridge.stl')
-    kinds.append(('enforce_ridge.stl', 'support_enforcer', 'support enforcer, keel ridge'))
+    ## no ridge to hold: no enforcer (Orca will not load an empty STL)
+    if len(e.faces):
+        e.export(os.path.join(sd, 'enforce_ridge.stl')); files.append('enforce_ridge.stl')
+        kinds.append(('enforce_ridge.stl', 'support_enforcer', 'support enforcer, keel ridge'))
+    elif os.path.exists(os.path.join(sd, 'enforce_ridge.stl')):
+        os.remove(os.path.join(sd, 'enforce_ridge.stl'))
 
     with tempfile.TemporaryDirectory() as tmp:
         orca(a.orca, ['--assemble', '--arrange', '0', '--outputdir', tmp, '--export-3mf', 'assembled.3mf'] + sets
@@ -147,7 +155,7 @@ def main():
     shutil.rmtree(out, ignore_errors=True)
     orca(a.orca, ['--slice', '0', '--outputdir', out] + sets + [os.path.join(a.dir, f'{a.name}.3mf')])
     g = open(os.path.join(out, 'plate_1.gcode')).read().splitlines()
-    print(f'enforcer: {len(e.split(only_watertight=False))} prisms; blockers: {len(cfg["posts"])}')
+    print(f'enforcer: {len(e.split(only_watertight=False)) if len(e.faces) else 0} prisms; blockers: {len(cfg["posts"])}')
     for key in ('; total filament used [g]', '; estimated printing time (normal mode)', '; total layers count'):
         print(next((l for l in g if l.startswith(key)), key + ' ?'))
     print(next((l.split()[2] for l in g if l.startswith('EXCLUDE_OBJECT_DEFINE')), 'no EXCLUDE_OBJECT_DEFINE'))
