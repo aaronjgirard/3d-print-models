@@ -36,7 +36,7 @@ where it has them, and its G-code (local, git-ignored). File names in the notes 
 | `liss_pretzel_l/` | Lissajous Pretzel, long span, one-tube posts |
 | `drain_funnel_l/` | Funnel drain: chute into a round coin-funnel bowl over the drain post, in place of the set's swirl drains |
 | `trefoil_l/` | Trefoil: an overhand knot tied in the track, long span, one-tube posts |
-| `loop_l/` | Loop the loop with an escape lane, long span, inlet on two tubes |
+| `loop_l/` | Loop the loop with an escape lane, long span, inlet on two tubes; `repair/`, a cup for a loop with a broken inlet post |
 | `loop_tower_l/` | the same loop with its inlet post a tower from the bed |
 | `whirl_l/` | Whirl, long span, two tall: the set's two S ramps as one piece, once, twice and once round the two towers |
 | `eight_l/` | Wavy figure of eight, long span, two tall |
@@ -435,6 +435,35 @@ python src/post_supports.py --dir loop_l/slice --name loop_l
 python3 -I ../cli_slice/klipper_time.py loop_l/slice/out/plate_1.gcode --write --pad 0.5
 python src/loop.py --test                 # also the test piece, loop_l/test/loop_l_bottom.stl
 OPEN=0 bash ../cli_slice/slice.sh ../Marble_Run/loop_l/slice loop_l/test/loop_l_bottom.stl 0 loop_l/test/out
+```
+
+### Repair cup for a loop with a broken inlet post (`loop_l/repair`)
+
+The loop's inlet post starts in the air and prints on a support tree. If that tree lets go during the print, the top of
+the post (shoulder, plug, window and floor) still prints on the slide, with a ragged underside, and the lower half of
+the post is lost. This piece replaces the lower half: a new post bottom with its own socket and a cup on top. The
+printed top comes down into the cup from above and is glued in, and the track leaves through a notch. `src/loop_repair.py`,
+all values in `loop_repair` in `config/project.json`. Picture: `loop_l/preview/loop_l_inlet_cup.png`.
+
+- Fit it to your print: measure the clean wall at the back of the printed top, from its shoulder down, not counting
+  the plug, and set `loop_repair.clean` (17 mm here). The cup floor is a plane from 1.5 mm under the keel, where it
+  meets the post, to 3 mm under the end of that clean wall at the back, so the glue is a thin layer and not a wedge.
+- Cup: 34.8 mm across with a 2.2 mm wall, 0.4 mm of room round the post and 0.8 mm round the ragged band above the
+  floor. The notch is 0.6 mm clear of the track and its keel and open to the top. The rim stops 0.5 mm under the
+  shoulder, so a tube plugged on top seats as before. The rim and the ends of the wall at the notch are rounded
+  0.8 mm.
+- Print: standing on its socket, no supports; 34.8 x 34.8 x 46.8 mm, 12.8 cm3. The presets in `loop_l/repair/slice`
+  are for silk PLA: 5 walls, 40 % gyroid, a 6 mm outer brim, slow walls and a lift on every travel; about 13 g and
+  1 h.
+- Assemble: snap off the brim. Trim the loose strands from the underside of the printed top until it drops into the
+  cup. Stand the loop on a flat table with the cup on two tubes under it, and check that the loop's feet and outlet
+  post are flat on the table; if they lift, the top is resting on the cup floor, so trim the high spot. Then put
+  5-minute epoxy on the cup floor and round the inside of the wall, lower the top in, and leave it standing on the
+  table until it has set: the table and the two tubes set the height.
+
+```bash
+python src/loop_repair.py --png          # loop_l/repair/loop_l_inlet_cup.stl and its picture
+OPEN=0 bash ../cli_slice/slice.sh ../Marble_Run/loop_l/repair/slice loop_l/repair/loop_l_inlet_cup.stl 0 loop_l/repair/slice/out
 ```
 
 ## Whirl (`whirl_l`)
