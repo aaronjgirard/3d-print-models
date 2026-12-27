@@ -1,6 +1,6 @@
 # Colorado relief (125 mm, VE 10x, four colours)
 
-Updated 2026-12-17 20:49 MST (190 mm files removed; 20:48 square-root heights tried and rejected, linear 10x kept; 20:47 square-root option added to make_colorado.py; 20:40 colours now olive, almond from 2000 m, brown from 3000 m, white; 20:36 brown and olive swapped, then put back; 20:34 made 125 mm wide, base raised to 6 mm for more wall around the name; 19:47 first version at 190 mm)
+Updated 2026-12-26 22:41 MST
 
 A relief of the whole state, 125 mm across the south line, with vertical exaggeration 10x, "COLORADO" recessed into the south wall, and four colours from filament swaps at set elevations: olive for the plains and the low western valleys, almond for the foothills, parks and mesas, brown for the high country, and white for the summits. Built by `make_colorado.py` from `config.json`; every number below comes from that config.
 
@@ -23,15 +23,18 @@ Each band starts at the layer boundary nearest its elevation (0.25 mm first laye
 | brown | 3000 m | 10.05 mm | 51 | 10.5% | 0.9 g |
 | white | 3600 m | 11.25 mm | 57 | 1.7% | 0.03 g |
 
-The snow line is at 3600 m (about 11,800 ft, just above treeline), so the white covers the crest of every main range. At 3800 m it covered only 0.4% of the map at 190 mm and showed as specks, because the nodes average the summits down. The almond tongue reaching east onto the plains is the Palmer Divide (Black Forest, above 2000 m), and the almond dot near the southeast corner is Mesa de Maya; both are real. The text lies wholly in the olive base band.
+The snow line is at 3600 m (about 11,800 ft, just above treeline), so the white covers the crest of every main range. A snow line at 3800 m shows only as specks, because the nodes average the summits down. The almond tongue reaching east onto the plains is the Palmer Divide (Black Forest, above 2000 m), and the almond dot near the southeast corner is Mesa de Maya; both are real. The text lies wholly in the olive base band.
 
 ## Print
-- `colorado_125mm_10x_4color_PLAplus_0.20mm_2h49m.gcode` (local only, G-code is not committed): sliced 2026-12-17 with `../cli_slice` (style `relief`: 0.20 mm layers, 15% adaptive cubic, 5 mm brim, PLA+ 2.0 preset at 220/210 C first/other layers), then the three pauses added with `add_color_pauses.py`. 61 layers, 12.25 mm, 44.2 g. Klipper estimate 2h49m with margin, plus the time at the three swaps.
-- At each pause the screen shows "Load almond", "Load brown" or "Load white". Start the print with olive loaded. Unload, load that colour, extrude until it runs clean, pull the strand off the nozzle, then Resume in Mainsail. A `PAUSE` rather than a colour change (`M600`), as on the advent calendar fronts: `PAUSE` is the ACE preset's own pause command, the one Klipper runs on a filament runout.
+- `build_project.py` writes the OrcaSlicer project `colorado_125mm_10x.3mf`: the STL at the bed centre, the `../cli_slice/relief` settings (0.20 mm layers, 15% adaptive cubic, 5 mm brim, PLA+ 2.0 preset at 220/210 C first/other layers) laid over `../secret_drawers/project_settings_base.json`, and a colour change with the band's colour at the first layer of almond, brown and white. It slices the project with the Orca command line and checks the G-code: the `cli_slice` checks, the object at 110, 110, the layer lines Mainsail reads, and each swap right before its band's first layer. Then `../cli_slice/klipper_time.py` rewrites the time lines. Both 3MFs are git-ignored and rebuilt by the script.
+- The slice: 61 layers, 12.25 mm, 44.2 g. Klipper estimate 2h49m with margin, plus the time at the three swaps. The G-code is not committed; the script writes it next to the STL.
+- `colorado_125mm_10x_4color_PLAplus_0.20mm_sliced.3mf`: the same slice saved inside the project, to look at. Open it in OrcaSlicer, go to Preview and pick Filament in the legend's menu (top right of the 3D view). The bands show in their colours, with the swaps on the layer slider.
+- How the swaps are written (OrcaSlicer 2.5.0): Orca writes no G-code of its own for a colour change on a single-extruder printer (that code is compiled out in its `GCode.cpp`), and writes the entry's text instead. So each entry's text is Orca's colour change tag, `M117 Load <band>` and `PAUSE` (`swap_gcode` in `config.json`), and the build stops if the G-code after a tag reads anything else. The Orca command line also rebuilds each preset from the system one plus the keys the project lists as changed, so the script lists every key of the style files; without that, the relief style's layer lines and end G-code are dropped.
+- At each pause the screen shows "Load almond", "Load brown" or "Load white". Start the print with olive loaded. Unload, load that colour, extrude until it runs clean, pull the strand off the nozzle, then Resume in Mainsail. A `PAUSE` rather than a colour change (`M600`): `PAUSE` is the ACE preset's own pause command, the one Klipper runs on a filament runout.
 - The white band is only the top 5 layers of the highest ridges (0.03 g), so nearly all the white at that swap goes to the purge.
 
-## 190 mm version (superseded)
-The first build, 190.0 x 137.1 mm (1:3,279,432), base 6 mm, 7 mm text at z 1.5 to 8.5 mm, top 15.69 mm, 233.6 cm3; bands start at layers 46, 61 and 70; 106.2 g and 6h50m. Its files were removed on 2026-12-17 (the names stay git-ignored); `python make_colorado.py --config config_190mm.json --render` rebuilds the STL and renders.
+## 190 mm version
+`config_190mm.json` builds the map at 190.0 x 137.1 mm (1:3,279,432): base 6 mm, 7 mm text at z 1.5 to 8.5 mm, top 15.69 mm, 233.6 cm3; bands start at layers 46, 61 and 70; 106.2 g and 6h50m. Its STL is not in the repo; `python make_colorado.py --config config_190mm.json --render` builds the STL and renders.
 
 ## Data
 SRTM15+ V2.7 at 15 arc-seconds (SRTM on land), read through the GMT remote data server with pygmt (`igpp` 15s) and cached in `dem/` (git-ignored):
@@ -43,10 +46,12 @@ conda activate 3d-print-models
 python make_colorado.py --render                              # STL, band table, colour preview PNGs
 python make_colorado.py --config config_190mm.json --render   # the 190 mm version
 python make_colorado.py --vexag 15 --name colorado_125mm_15x  # another exaggeration
-python make_colorado.py --zmode sqrt --sqrt-zero 1000 --name colorado_125mm_sqrt1000   # square-root heights (tried, not used)
-cd ../cli_slice && OPEN=0 ./slice.sh relief ../Colorado/colorado_125mm_10x.stl 0 ../Colorado/slice
-cd ../Colorado && python add_color_pauses.py slice/plate_1.gcode    # same --config and --vexag as the build
+python make_colorado.py --zmode sqrt --sqrt-zero 1000 --name colorado_125mm_sqrt1000   # square-root heights
+python build_project.py                                       # project 3MF, slice, checks, G-code and sliced 3MF
+python build_project.py --open                                # and open the sliced 3MF in OrcaSlicer
+python build_project.py --no-slice                            # the project 3MF only
 ```
-Square-root heights (`z_mode sqrt`, as on Anson Liu's USA of Plastic maps) were tried on 2026-12-17, with the root taken from sea level and from 1000 m and the top matched to 10x: they stretch the plains and flatten the mountains, the opposite of what this map is for, so it stays linear.
+`build_project.py` takes the same `--config`, `--vexag`, `--zmode`, `--sqrt-zero` and `--name` as the model build, and they must match it.
+Heights are linear. Square-root heights (`z_mode sqrt`, as on Anson Liu's USA of Plastic maps), with the root taken from sea level or from 1000 m and the top matched to 10x, stretch the plains and flatten the mountains, the opposite of what this map is for.
 
-The colour bands, base, text and scale are all in `config.json`. `add_color_pauses.py` reads the band heights from the config and finds each band's first layer in the G-code by its height, so rebuild and re-slice before re-adding the pauses after changing a band, the base or the exaggeration.
+The colour bands, base, text and scale are all in `config.json`, and the project settings in its `project` block. `build_project.py` reads the band heights from the config and puts each colour change at the top of the band's first layer, so after changing a band, the base or the exaggeration, rebuild the STL with `make_colorado.py` and then run `build_project.py`.

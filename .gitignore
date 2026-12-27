@@ -39,6 +39,8 @@ Kilauea/kilauea_190mm_4x_dots0p9.stl
 Kilauea/kilauea_relief_receiver_holes_190mm_NEW.3mf
 Colorado/colorado_190mm_10x.stl
 Colorado/colorado_190mm_10x_*.png
+## Colorado: the Orca project and its sliced copy (it carries G-code), rebuilt by build_project.py
+Colorado/*.3mf
 
 ## local only: originals and backups brought in from ~/3Dprinting (2026-11-22)
 Kilauea/source/
