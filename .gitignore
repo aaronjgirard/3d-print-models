@@ -136,3 +136,10 @@ santa-puzzle/out/renders/step8_hat.png
 
 ## ten-year-wall: kept local, never published
 ten-year-wall/
+
+## tongue-planter: sliced projects (they carry G-code), generated presets and slicer work files
+tongue-planter/out/package/*.3mf
+tongue-planter/slice/printer.json
+tongue-planter/slice/process.json
+tongue-planter/slice/filament.json
+tongue-planter/slice/work/
